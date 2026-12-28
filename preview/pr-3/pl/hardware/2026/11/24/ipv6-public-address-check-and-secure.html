@@ -18,7 +18,7 @@
   <meta name="author" content="Waldemar Wosiński">
   <meta name="keywords" content="scala, hocon, big data, software development, hardware, operating systems, waldemar wosinski">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="canonical" href="/preview/pr-3/pl/hardware/2026/11/24/ipv6-public-address-check-and-secure.html?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1"><link rel="alternate" hreflang="en" href="https://blog.ww86.eu/preview/pr-3/hardware/2026/11/24/ipv6-public-address-check-and-secure.html">
+  <link rel="canonical" href="/preview/pr-3/pl/hardware/2026/11/24/ipv6-public-address-check-and-secure.html?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1"><link rel="alternate" hreflang="en" href="https://blog.ww86.eu/preview/pr-3/hardware/2026/11/24/ipv6-public-address-check-and-secure.html">
   <link rel="alternate" hreflang="pl" href="https://blog.ww86.eu/preview/pr-3/pl/hardware/2026/11/24/ipv6-public-address-check-and-secure.html">
   <link rel="alternate" hreflang="x-default" href="https://blog.ww86.eu/preview/pr-3/hardware/2026/11/24/ipv6-public-address-check-and-secure.html">
   <title>{ IT blog - Waldemar Wosiński } | Masz publiczny adres IPv6 i nie wiesz o tym. Poradnik: sprawdź i zabezpiecz</title>
@@ -28,7 +28,7 @@
         integrity="sha512-Dop/vW3iOtayerlYAqCgkVr2aTr2ErwwTYOvRFUpzl2VhCMJyjQF0Q9TjUXIo6JhuM/3i0vVEt2e/7QQmnHQqw==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <!-- Custom CSS -->
-  <link href="/preview/pr-3/css/grayscale.css?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1" rel="stylesheet">
+  <link href="/preview/pr-3/css/grayscale.css?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" rel="stylesheet">
   
 
   <!-- Custom Fonts -->
@@ -36,9 +36,9 @@
         integrity="sha512-SfTiTlX6kk+qitfevl/7LibUOeJWlt9rbyDn92a1DqWOw9vWG2MFoays0sgObmWazO5BQPiFucnnEAjpAB+/Sw==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
   <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
-  <link rel="stylesheet" href="/preview/pr-3/css/rrssb.css?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1" />
+  <link rel="stylesheet" href="/preview/pr-3/css/rrssb.css?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" />
   
-    <link rel="shortcut icon" type="image/x-icon" href="/preview/pr-3/img/favicon.ico?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1">
+    <link rel="shortcut icon" type="image/x-icon" href="/preview/pr-3/img/favicon.ico?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">
   
 
   
@@ -49,16 +49,16 @@
   <!-- iOS Web App mode -->
 
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <link rel="apple-touch-icon" sizes="36x36" href="/preview/pr-3/img/web-app/icon-36p.png?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1">
-  <link rel="apple-touch-icon" sizes="48x48" href="/preview/pr-3/img/web-app/icon-48p.png?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1">
-  <link rel="apple-touch-icon" sizes="72x72" href="/preview/pr-3/img/web-app/icon-72p.png?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1">
-  <link rel="apple-touch-icon" sizes="96x96" href="/preview/pr-3/img/web-app/icon-96p.png?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1">
-  <link rel="apple-touch-icon" sizes="144x144" href="/preview/pr-3/img/web-app/icon-144p.png?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1">
-  <link rel="apple-touch-icon" sizes="192x192" href="/preview/pr-3/img/web-app/icon-192p.png?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1">
+  <link rel="apple-touch-icon" sizes="36x36" href="/preview/pr-3/img/web-app/icon-36p.png?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">
+  <link rel="apple-touch-icon" sizes="48x48" href="/preview/pr-3/img/web-app/icon-48p.png?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">
+  <link rel="apple-touch-icon" sizes="72x72" href="/preview/pr-3/img/web-app/icon-72p.png?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">
+  <link rel="apple-touch-icon" sizes="96x96" href="/preview/pr-3/img/web-app/icon-96p.png?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">
+  <link rel="apple-touch-icon" sizes="144x144" href="/preview/pr-3/img/web-app/icon-144p.png?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">
+  <link rel="apple-touch-icon" sizes="192x192" href="/preview/pr-3/img/web-app/icon-192p.png?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">
 
   <!-- Android Web App mode -->
 
-  <link rel="manifest" href="/preview/pr-3/manifest.json?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1">
+  <link rel="manifest" href="/preview/pr-3/manifest.json?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">
 
 
 
@@ -84,14 +84,14 @@
 
 
 
-<meta name="preview-build" content="371758ea942316b392791afefc832d9c4de36d84-52384834123-1">
+<meta name="preview-build" content="567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">
 <style>
 body { padding-bottom: 90px; }
 #preview-status { position: fixed; bottom: 0; left: 0; right: 0; z-index: 10000; padding: 10px 16px; background: #222; color: #fff; border-top: 1px solid #00cdff; font: 14px/1.5 Arial, sans-serif; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
 #preview-status a, #preview-status button { color: #00cdff; }
 #preview-status button { background: transparent; border: 1px solid #00cdff; padding: 4px 10px; }
 </style>
-<script defer src="/preview/pr-3/preview-status.js?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1"></script>
+<script defer src="/preview/pr-3/preview-status.js?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1"></script>
 </head>
 
 <!-- HEAD End -->
@@ -109,11 +109,11 @@ body { padding-bottom: 90px; }
         <i class="fa fa-bars"></i>
       </button>
       
-        <a class="navbar-brand" href="/preview/pr-3/?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1">
+        <a class="navbar-brand" href="/preview/pr-3/?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">
       
           <div>
             
-              <img src="/preview/pr-3/img/black-lab-glass.ico?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1" alt="">
+              <img src="/preview/pr-3/img/black-lab-glass.ico?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" alt="">
             
             { IT blog - Waldemar Wosiński }
           </div>
@@ -127,27 +127,27 @@ body { padding-bottom: 90px; }
           
             <li>
             
-                <a href="/preview/pr-3/?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1#about"> About </a>
+                <a href="/preview/pr-3/?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1#about"> About </a>
             
             </li>
           
             <li>
             
               
-                <a href="/preview/pr-3/blog/?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1"> Blog </a>
+                <a href="/preview/pr-3/blog/?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1"> Blog </a>
               
             
             </li>
           
             <li>
             
-                <a href="/preview/pr-3/?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1#timeline"> Timeline </a>
+                <a href="/preview/pr-3/?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1#timeline"> Timeline </a>
             
             </li>
           
             <li>
             
-                <a href="/preview/pr-3/?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1#contact"> Contact </a>
+                <a href="/preview/pr-3/?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1#contact"> Contact </a>
             
             </li>
           
@@ -192,17 +192,17 @@ body { padding-bottom: 90px; }
             <strong>24 Nov 2026</strong>
             <small>
               . category:
-              <a class="category" href="/preview/pr-3/categories/hardware.html?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1">
+              <a class="category" href="/preview/pr-3/categories/hardware.html?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">
                 hardware
               </a>.
-              <a href="/preview/pr-3/pl/hardware/2026/11/24/ipv6-public-address-check-and-secure.html?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1#disqus_thread">Comments</a>
+              <a href="/preview/pr-3/pl/hardware/2026/11/24/ipv6-public-address-check-and-secure.html?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1#disqus_thread">Comments</a>
               <br />
               
-                <a class="tag" href="/preview/pr-3/tags/ipv6.html?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1">#ipv6</a>
+                <a class="tag" href="/preview/pr-3/tags/ipv6.html?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">#ipv6</a>
               
-                <a class="tag" href="/preview/pr-3/tags/security.html?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1">#security</a>
+                <a class="tag" href="/preview/pr-3/tags/security.html?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">#security</a>
               
-                <a class="tag" href="/preview/pr-3/tags/networking.html?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1">#networking</a>
+                <a class="tag" href="/preview/pr-3/tags/networking.html?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">#networking</a>
               
             </small>
           </h4>
@@ -210,7 +210,7 @@ body { padding-bottom: 90px; }
           <div style="text-align: left">
 
           
-            <nav class="post-language-switch" aria-label="Language / Język"><a href="/preview/pr-3/hardware/2026/11/24/ipv6-public-address-check-and-secure.html?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1" lang="en" hreflang="en" data-post-title="You have a public IPv6 address and don&#39;t know it: how to check and secure it">English</a>
+            <nav class="post-language-switch" aria-label="Language / Język"><a href="/preview/pr-3/hardware/2026/11/24/ipv6-public-address-check-and-secure.html?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" lang="en" hreflang="en" data-post-title="You have a public IPv6 address and don&#39;t know it: how to check and secure it">English</a>
   <a href="#polski" lang="pl" hreflang="pl" data-post-title="Masz publiczny adres IPv6 i nie wiesz o tym. Poradnik: sprawdź i zabezpiecz">Polski</a></nav>
 
           
@@ -238,8 +238,8 @@ netsh interface ipv6 show addresses
 
     <p>Look for an address that starts with <code>2</code> or <code>3</code> (for example <code>2001:db8:1:2:a1b2:c3d4:e5f6:7a8b</code>): that is a global, public address. Addresses starting with <code>fe80::…</code> (link-local) and <code>fd…</code>/<code>fc…</code> (ULA, for local networks) do not count; the latter cannot be reached from the internet. If there is no global address, your provider apparently does not offer IPv6. In Poland, according to forum posts, that includes Netia (“In short, no”, a forum reply and not an official position) and Plus (according to an unofficial community forum; I found no official statement). Operators whose help pages and blogs say they do offer IPv6 include Orange, Play and T-Mobile, and independent test statistics add UPC.</p>
 
-    <p><img src="/preview/pr-3/img/ipv6-2026-b/ipv6-address.svg?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1" alt="The structure of an IPv6 address" />
-<em>Figure 1. The structure of a global IPv6 address: a network prefix assigned by the provider plus the device’s interface identifier. Source: Wikimedia Commons (public domain, user Indeterminate), retrieved 2026-10-23; details in /img/ipv6-2026-b/ATTRIBUTION.md.</em></p>
+    <p><img src="/preview/pr-3/img/ipv6-2026-b/ipv6-address.svg?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" alt="The structure of an IPv6 address" />
+<em>The structure of a global IPv6 address: a network prefix assigned by the provider plus the device’s interface identifier. Source: Wikimedia Commons (public domain, user Indeterminate), retrieved 2026-10-23; details in /img/ipv6-2026-b/ATTRIBUTION.md.</em></p>
 
     <p>Next, go to <code>https://test-ipv6.com</code>. The dual-stack test is the most important one there: it checks whether your connections can really use IPv6, not just whether you have an address. The page also shows inconsistencies, such as a tunnel from a different country than your provider’s.</p>
 
@@ -252,8 +252,8 @@ netsh interface ipv6 show addresses
 
     <p>According to APNIC Labs, about 19.7% of users in Poland are IPv6 “capable” (30-day average on 2026-10-20), compared with 71.5% in Belgium, 72.5% in Germany and 85.8% in France. Orange launched IPv6 for its Neostrada service on 15 November 2013 as an <em>opt-in</em>, announced on its press office blog and not in a campaign. Play describes IPv6 on a help page, and T-Mobile explained it on its consumer blog in May 2026. Free in France and Telenet in Belgium moved their markets only when IPv6 became the default for subscribers, not when users asked for it.</p>
 
-    <p><img src="/preview/pr-3/img/ipv6-2026-b/rys1-timeline-en.svg?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1" alt="Timeline: share of users with IPv6 in Poland and three Western European countries (APNIC Labs, 2026-10-23)" />
-<em>Figure 2. Share of IPv6 “capable” users (APNIC Labs 30-day average; data retrieved 2026-10-23). Source: data1.labs.apnic.net/v6stats/v6economy/{PL,BE,DE,FR}.json.</em></p>
+    <p><img src="/preview/pr-3/img/ipv6-2026-b/rys1-timeline-en.svg?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" alt="Timeline: share of users with IPv6 in Poland and three Western European countries (APNIC Labs, 2026-10-23)" />
+<em>Share of IPv6 “capable” users (APNIC Labs 30-day average; data retrieved 2026-10-23). Source: data1.labs.apnic.net/v6stats/v6economy/{PL,BE,DE,FR}.json.</em></p>
 
     <p>Why did you not notice? Because IPv6 arrives as <em>dual stack</em>: everything still works over IPv4 as before, and IPv6 runs alongside it whenever a site answers over it (the “Happy Eyeballs” mechanism, RFC 8305). There is no moment of switching over, so there is no news either. That is my conclusion from the mechanisms described, not a quote from a study.</p>
 
@@ -263,10 +263,10 @@ netsh interface ipv6 show addresses
 
   <p>In IPv4 the router’s NAT hid your devices as a side effect. In IPv6 every device has its own global address, and the firewall on the router decides alone who can reach it.</p>
 
-  <p><img src="/preview/pr-3/img/ipv6-2026-b/rys2-nat-vs-firewall-en.svg?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1" alt="Diagram: IPv4 behind NAT and IPv6 with a firewall on the router" />
-<em>Figure 3. In IPv4 the router hid the LAN behind one address through NAT. In IPv6 every device has a global address, and the router’s firewall (its default policy for incoming traffic) decides everything. Source: own diagram; filtering recommendation: RFC 6092.</em></p>
+  <p><img src="/preview/pr-3/img/ipv6-2026-b/rys2-nat-vs-firewall-en.svg?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" alt="Diagram: IPv4 behind NAT and IPv6 with a firewall on the router" />
+<em>In IPv4 the router hid the LAN behind one address through NAT. In IPv6 every device has a global address, and the router’s firewall (its default policy for incoming traffic) decides everything. Source: own diagram; filtering recommendation: RFC 6092.</em></p>
 
-  <p>“Nobody can scan 2^64 addresses” is only half true. A blind scan really is hopeless, but scanners do not guess. They take addresses from DNS, from public certificate logs and from your devices’ own traffic, and they try predictable ones such as <code>::1</code>.</p>
+  <p>“Nobody can scan 2^64 addresses” is only half true. A blind scan really is hopeless, but scanners do not guess blindly. They take addresses from DNS, from public certificate logs and from your devices’ own traffic, and they try predictable ones such as <code>::1</code>.</p>
 
   <details>
     <summary>For geeks: what the RFCs and studies say about scanning and router defaults</summary>
@@ -284,8 +284,8 @@ netsh interface ipv6 show addresses
 
     <p>The second key point: <strong>default router settings vary</strong>. RFC 6092 recommends that a home IPv6 router by default let in only “solicited” traffic, meaning replies to connections started from inside. But the PAM 2021 study (Olson, Wampler, Shen, Scaife) examined ten popular home routers (CPE) and found systemic gaps in their default IPv6 firewall policies that left subscribers’ devices open to traffic from the internet. Do not take “my router already protects me” on trust; check it.</p>
 
-    <p><img src="/preview/pr-3/img/ipv6-2026-b/rys3-how-they-find-you-en.svg?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1" alt="How a scanner really finds a host in a /64: through leaks, not blind guessing" />
-<em>Figure 4. Why 2^64 addresses do not hide a host: a blind scan is infeasible, but DNS, CT logs, predictable addresses and the device’s own traffic lead to the target. Source: RFC 7707; Gasser et al. (arXiv:1806.01633).</em></p>
+    <p><img src="/preview/pr-3/img/ipv6-2026-b/rys3-how-they-find-you-en.svg?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" alt="How a scanner really finds a host in a /64: through leaks, not blind guessing" />
+<em>Why 2^64 addresses do not hide a host: a blind scan is infeasible, but DNS, CT logs, predictable addresses and the device’s own traffic lead to the target. Source: RFC 7707; Gasser et al. (arXiv:1806.01633).</em></p>
 
   </details>
 
@@ -429,8 +429,8 @@ netsh interface ipv6 show addresses
 
     <p>Interesuje cię adres zaczynający się od <code>2</code> lub <code>3</code> (np. <code>2001:db8:1:2:a1b2:c3d4:e5f6:7a8b</code>) — to adres globalny, publiczny. Adresy <code>fe80::…</code> (link-local) i <code>fd…</code>/<code>fc…</code> (ULA, sieci lokalne) nie liczą się: te drugie nie są osiągalne z internetu. Jeśli globalnego adresu nie ma, twój dostawca najwyraźniej nie daje IPv6 — w Polsce wg danych forumowych to m.in. Netia („Krótko, nie” — odpowiedź na forum, nie oficjalne stanowisko) czy Plus (wg nieoficjalnego forum społeczności; oficjalnego komunikatu nie znalazłem). Wśród operatorów, którzy IPv6 udostępniają, strony pomocy i blogi operatorów wymieniają dziś m.in. Orange, Play i T-Mobile, a statystyki niezależnych testów także UPC.</p>
 
-    <p><img src="/preview/pr-3/img/ipv6-2026-b/ipv6-address.svg?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1" alt="Budowa adresu IPv6" />
-<em>Rys. 1. Budowa adresu globalnego IPv6: prefiks sieci nadany przez dostawcę plus identyfikator interfejsu urządzenia. Źródło: Wikimedia Commons (domena publiczna, użytkownik Indeterminate), pobrane 2026-10-23 — szczegóły w /img/ipv6-2026-b/ATTRIBUTION.md.</em></p>
+    <p><img src="/preview/pr-3/img/ipv6-2026-b/ipv6-address.svg?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" alt="Budowa adresu IPv6" />
+<em>Budowa adresu globalnego IPv6: prefiks sieci nadany przez dostawcę plus identyfikator interfejsu urządzenia. Źródło: Wikimedia Commons (domena publiczna, użytkownik Indeterminate), pobrane 2026-10-23 — szczegóły w /img/ipv6-2026-b/ATTRIBUTION.md.</em></p>
 
     <p>Drugi krok: wejdź na <code>https://test-ipv6.com</code>. Najważniejszy jest tam test dual-stack: sprawdza, czy twoje połączenia naprawdę potrafią iść drogą IPv6, a nie tylko czy adres jest. Strona pokaże też niespójności (np. tunel z innego kraju niż dostawca).</p>
 
@@ -443,8 +443,8 @@ netsh interface ipv6 show addresses
 
     <p>W Polsce adresem IPv6 „capable” jest wg pomiarów APNIC Labs ok. 19,7% użytkowników (30-dniowa średnia na 2026-10-20) — dla porównania Belgia 71,5%, Niemcy 72,5%, Francja 85,8%. Orange uruchomił IPv6 dla Neostrady już 15.11.2013 jako usługę <em>opt-in</em> ogłoszoną na blogu biura prasowego, nie w kampanii; Play opisuje IPv6 na stronie pomocy, T-Mobile wyjaśnił go na blogu konsumenckim w maju 2026. Francuski Free czy belgijski Telenet przesunęły swoje rynki dopiero, gdy IPv6 stał się domyślny dla abonenta — nie wtedy, gdy użytkownicy o to prosili.</p>
 
-    <p><img src="/preview/pr-3/img/ipv6-2026-b/rys1-timeline.svg?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1" alt="Oś czasu: odsetek użytkowników z IPv6 w Polsce i trzech krajach Europy Zachodniej (APNIC Labs, 2026-10-23)" />
-<em>Rys. 2. Odsetek użytkowników „capable” IPv6 (30-dniowa średnia APNIC Labs; dane pobrane 2026-10-23). Źródło: data1.labs.apnic.net/v6stats/v6economy/{PL,BE,DE,FR}.json.</em></p>
+    <p><img src="/preview/pr-3/img/ipv6-2026-b/rys1-timeline.svg?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" alt="Oś czasu: odsetek użytkowników z IPv6 w Polsce i trzech krajach Europy Zachodniej (APNIC Labs, 2026-10-23)" />
+<em>Odsetek użytkowników „capable” IPv6 (30-dniowa średnia APNIC Labs; dane pobrane 2026-10-23). Źródło: data1.labs.apnic.net/v6stats/v6economy/{PL,BE,DE,FR}.json.</em></p>
 
     <p>Czemu tego nie zauważyłeś? Bo IPv6 przychodzi jako <em>dual stack</em>: wszystko działa po staremu po IPv4, a IPv6 jedzie obok, gdy strona na nim odpowiada (mechanizm „Happy Eyeballs”, RFC 8305). Nie ma „momentu przełączenia”, więc nie ma też newsa — to mój wniosek z opisanych mechanizmów, nie cytat z badania.</p>
 
@@ -454,10 +454,10 @@ netsh interface ipv6 show addresses
 
   <p>W IPv4 urządzenia ukrywał przy okazji NAT w routerze. W IPv6 każde urządzenie ma własny globalny adres i tylko zapora na routerze decyduje, kto może się z nim połączyć.</p>
 
-  <p><img src="/preview/pr-3/img/ipv6-2026-b/rys2-nat-vs-firewall.svg?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1" alt="Schemat: IPv4 za NAT a IPv6 z zaporą na routerze" />
-<em>Rys. 3. W IPv4 router ukrywał LAN za jednym adresem przez NAT; w IPv6 każde urządzenie ma adres globalny i o wszystkim decyduje firewall routera (domyślna polityka dla ruchu przychodzącego). Źródło: własny schemat; zalecenie filtrowania: RFC 6092.</em></p>
+  <p><img src="/preview/pr-3/img/ipv6-2026-b/rys2-nat-vs-firewall.svg?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" alt="Schemat: IPv4 za NAT a IPv6 z zaporą na routerze" />
+<em>W IPv4 router ukrywał LAN za jednym adresem przez NAT; w IPv6 każde urządzenie ma adres globalny i o wszystkim decyduje firewall routera (domyślna polityka dla ruchu przychodzącego). Źródło: własny schemat; zalecenie filtrowania: RFC 6092.</em></p>
 
-  <p>„Nikt nie przeskanuje 2^64 adresów” to półprawda. Skan w ciemno rzeczywiście nie ma szans, ale skanery nie zgadują. Biorą adresy z DNS, z publicznych logów certyfikatów i z ruchu samych urządzeń, a do tego próbują adresów łatwych do przewidzenia, takich jak <code>::1</code>.</p>
+  <p>„Nikt nie przeskanuje 2^64 adresów” to półprawda. Skan w ciemno rzeczywiście nie ma szans, ale skanery nie zgadują na ślepo. Biorą adresy z DNS, z publicznych logów certyfikatów i z ruchu samych urządzeń, a do tego próbują adresów łatwych do przewidzenia, takich jak <code>::1</code>.</p>
 
   <details>
     <summary>Dla dociekliwych: co o skanowaniu i ustawieniach routerów mówią RFC i badania</summary>
@@ -475,8 +475,8 @@ netsh interface ipv6 show addresses
 
     <p>Druga kluczowa rzecz: <strong>domyślne ustawienia routerów bywają różne</strong>. RFC 6092 zaleca, by domowy router IPv6 domyślnie przepuszczał do sieci tylko ruch „solicited” — odpowiedzi na połączenia zainicjowane od środka. Ale badanie PAM 2021 (Olson, Wampler, Shen, Scaife) przeanalizowało dziesięć popularnych routerów abonenckich (CPE) i wykazało systemowe braki w domyślnych politykach zapory IPv6, wystawiając urządzenia abonentów na ruch z internetu. Założenie „mój router już mnie chroni” trzeba sprawdzić, nie wierzyć na słowo.</p>
 
-    <p><img src="/preview/pr-3/img/ipv6-2026-b/rys3-how-they-find-you.svg?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1" alt="Jak skaner naprawdę znajduje host w /64: nie ślepym zgadywaniem, lecz wyciekami" />
-<em>Rys. 4. Dlaczego 2^64 adresów nie ukrywa hostu: ślepy skan jest niewykonalny, ale DNS, logi CT, wzorcowe adresy i własny ruch urządzenia prowadzą do celu. Źródło: RFC 7707; Gasser i in. (arXiv:1806.01633).</em></p>
+    <p><img src="/preview/pr-3/img/ipv6-2026-b/rys3-how-they-find-you.svg?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" alt="Jak skaner naprawdę znajduje host w /64: nie ślepym zgadywaniem, lecz wyciekami" />
+<em>Dlaczego 2^64 adresów nie ukrywa hostu: ślepy skan jest niewykonalny, ale DNS, logi CT, wzorcowe adresy i własny ruch urządzenia prowadzą do celu. Źródło: RFC 7707; Gasser i in. (arXiv:1806.01633).</em></p>
 
   </details>
 
@@ -728,7 +728,7 @@ $ORIGIN 2.0.0.0.1.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa.
 
           
           <div class="author row">
-            <img class="col-xs-4 col-sm-3 col-md-2" src="/preview/pr-3/img/author.png?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1" alt="Me" />
+            <img class="col-xs-4 col-sm-3 col-md-2" src="/preview/pr-3/img/author.png?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" alt="Me" />
             <p class="col-xs-8 col-sm-9 col-md-10">
               Waldemar Wosiński - Scala & Big Data engineer, father and motorcyclist ;)
             </p>
@@ -750,7 +750,7 @@ $ORIGIN 2.0.0.0.1.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa.
     
     <li><a href="https://github.com/kastoestoramadus" target="_blank"><i class="fa fa-github fa-fw"></i></a></li>
     
-    <li><a href="/preview/pr-3/feed.xml?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1" target="_blank"><i class="fa fa-rss fa-fw"></i></a></li>
+    <li><a href="/preview/pr-3/feed.xml?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" target="_blank"><i class="fa fa-rss fa-fw"></i></a></li>
     
     
 </ul>
@@ -808,7 +808,7 @@ $(window).scroll(toggleNavCollapse);$(function(){$("a.page-scroll").on("click",f
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/scala.min.js"
           integrity="sha512-QDjsxmhxTkR3eTrb+6avQGa8cm1A7MjYAt8kslf2yXKJpdpNtMcEF6l5SrCoeVzsJbUyR1j1y4ofU+QSLi0QXg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <!-- highlight.js has no HOCON grammar, this one registers `hocon` and `conf` -->
-  <script src="/preview/pr-3/js/highlight-hocon.js?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1"></script>
+  <script src="/preview/pr-3/js/highlight-hocon.js?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1"></script>
   <script>
     hljs.highlightAll();
   </script>
@@ -823,7 +823,7 @@ $(window).scroll(toggleNavCollapse);$(function(){$("a.page-scroll").on("click",f
 
   <!-- Share buttons Start -->
 
-  <script src="/preview/pr-3/js/rrssb.min.js?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1"></script>
+  <script src="/preview/pr-3/js/rrssb.min.js?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1"></script>
 
   <!-- Share buttons End -->
 
@@ -846,11 +846,11 @@ function addTohistory() {
 
 
     
-      <script src="/preview/pr-3/js/post-language-switch.js?preview=371758ea942316b392791afefc832d9c4de36d84-52384834123-1"></script>
+      <script src="/preview/pr-3/js/post-language-switch.js?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1"></script>
     
 
-  <aside id="preview-status" aria-label="Pull request preview" data-revision="371758ea942316b392791afefc832d9c4de36d84" data-repository="kastoestoramadus/blog-src" data-pr="3">
-  <span>Preview PR #3 · revision 371758e</span>
+  <aside id="preview-status" aria-label="Pull request preview" data-revision="567168d903b5e071d04dc72b3f29295237801b5c" data-repository="kastoestoramadus/blog-src" data-pr="3">
+  <span>Preview PR #3 · revision 567168d</span>
   <span id="preview-freshness" role="status">Freshness not checked (JavaScript required).</span>
   <button type="button" id="preview-refresh" hidden>Refresh preview</button>
 </aside>
