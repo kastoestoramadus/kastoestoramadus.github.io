@@ -18,17 +18,17 @@
   <meta name="author" content="Waldemar Wosiński">
   <meta name="keywords" content="scala, hocon, big data, software development, hardware, operating systems, waldemar wosinski">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="canonical" href="/preview/pr-3/pl/hardware/2026/11/24/ipv6-public-address-check-and-secure.html?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1"><link rel="alternate" hreflang="en" href="https://blog.ww86.eu/preview/pr-3/hardware/2026/11/24/ipv6-public-address-check-and-secure.html">
+  <link rel="canonical" href="/preview/pr-3/pl/hardware/2026/11/24/ipv6-public-address-check-and-secure.html?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1"><link rel="alternate" hreflang="en" href="https://blog.ww86.eu/preview/pr-3/hardware/2026/11/24/ipv6-public-address-check-and-secure.html">
   <link rel="alternate" hreflang="pl" href="https://blog.ww86.eu/preview/pr-3/pl/hardware/2026/11/24/ipv6-public-address-check-and-secure.html">
   <link rel="alternate" hreflang="x-default" href="https://blog.ww86.eu/preview/pr-3/hardware/2026/11/24/ipv6-public-address-check-and-secure.html">
-  <title>{ IT blog - Waldemar Wosiński } | Masz publiczny adres IPv6 i nie wiesz o tym. Poradnik: sprawdź i zabezpiecz</title>
+  <title>{ IT blog - Waldemar Wosiński } | Masz publiczny adres IPv6 i nikt ci o tym nie powiedział</title>
 
   <!-- Bootstrap Core CSS -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css"
         integrity="sha512-Dop/vW3iOtayerlYAqCgkVr2aTr2ErwwTYOvRFUpzl2VhCMJyjQF0Q9TjUXIo6JhuM/3i0vVEt2e/7QQmnHQqw==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <!-- Custom CSS -->
-  <link href="/preview/pr-3/css/grayscale.css?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" rel="stylesheet">
+  <link href="/preview/pr-3/css/grayscale.css?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1" rel="stylesheet">
   
 
   <!-- Custom Fonts -->
@@ -36,9 +36,9 @@
         integrity="sha512-SfTiTlX6kk+qitfevl/7LibUOeJWlt9rbyDn92a1DqWOw9vWG2MFoays0sgObmWazO5BQPiFucnnEAjpAB+/Sw==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
   <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
-  <link rel="stylesheet" href="/preview/pr-3/css/rrssb.css?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" />
+  <link rel="stylesheet" href="/preview/pr-3/css/rrssb.css?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1" />
   
-    <link rel="shortcut icon" type="image/x-icon" href="/preview/pr-3/img/favicon.ico?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">
+    <link rel="shortcut icon" type="image/x-icon" href="/preview/pr-3/img/favicon.ico?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1">
   
 
   
@@ -49,16 +49,16 @@
   <!-- iOS Web App mode -->
 
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <link rel="apple-touch-icon" sizes="36x36" href="/preview/pr-3/img/web-app/icon-36p.png?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">
-  <link rel="apple-touch-icon" sizes="48x48" href="/preview/pr-3/img/web-app/icon-48p.png?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">
-  <link rel="apple-touch-icon" sizes="72x72" href="/preview/pr-3/img/web-app/icon-72p.png?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">
-  <link rel="apple-touch-icon" sizes="96x96" href="/preview/pr-3/img/web-app/icon-96p.png?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">
-  <link rel="apple-touch-icon" sizes="144x144" href="/preview/pr-3/img/web-app/icon-144p.png?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">
-  <link rel="apple-touch-icon" sizes="192x192" href="/preview/pr-3/img/web-app/icon-192p.png?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">
+  <link rel="apple-touch-icon" sizes="36x36" href="/preview/pr-3/img/web-app/icon-36p.png?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1">
+  <link rel="apple-touch-icon" sizes="48x48" href="/preview/pr-3/img/web-app/icon-48p.png?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1">
+  <link rel="apple-touch-icon" sizes="72x72" href="/preview/pr-3/img/web-app/icon-72p.png?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1">
+  <link rel="apple-touch-icon" sizes="96x96" href="/preview/pr-3/img/web-app/icon-96p.png?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1">
+  <link rel="apple-touch-icon" sizes="144x144" href="/preview/pr-3/img/web-app/icon-144p.png?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1">
+  <link rel="apple-touch-icon" sizes="192x192" href="/preview/pr-3/img/web-app/icon-192p.png?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1">
 
   <!-- Android Web App mode -->
 
-  <link rel="manifest" href="/preview/pr-3/manifest.json?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">
+  <link rel="manifest" href="/preview/pr-3/manifest.json?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1">
 
 
 
@@ -84,14 +84,14 @@
 
 
 
-<meta name="preview-build" content="567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">
+<meta name="preview-build" content="b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1">
 <style>
 body { padding-bottom: 90px; }
 #preview-status { position: fixed; bottom: 0; left: 0; right: 0; z-index: 10000; padding: 10px 16px; background: #222; color: #fff; border-top: 1px solid #00cdff; font: 14px/1.5 Arial, sans-serif; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
 #preview-status a, #preview-status button { color: #00cdff; }
 #preview-status button { background: transparent; border: 1px solid #00cdff; padding: 4px 10px; }
 </style>
-<script defer src="/preview/pr-3/preview-status.js?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1"></script>
+<script defer src="/preview/pr-3/preview-status.js?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1"></script>
 </head>
 
 <!-- HEAD End -->
@@ -109,11 +109,11 @@ body { padding-bottom: 90px; }
         <i class="fa fa-bars"></i>
       </button>
       
-        <a class="navbar-brand" href="/preview/pr-3/?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">
+        <a class="navbar-brand" href="/preview/pr-3/?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1">
       
           <div>
             
-              <img src="/preview/pr-3/img/black-lab-glass.ico?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" alt="">
+              <img src="/preview/pr-3/img/black-lab-glass.ico?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1" alt="">
             
             { IT blog - Waldemar Wosiński }
           </div>
@@ -127,27 +127,27 @@ body { padding-bottom: 90px; }
           
             <li>
             
-                <a href="/preview/pr-3/?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1#about"> About </a>
+                <a href="/preview/pr-3/?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1#about"> About </a>
             
             </li>
           
             <li>
             
               
-                <a href="/preview/pr-3/blog/?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1"> Blog </a>
+                <a href="/preview/pr-3/blog/?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1"> Blog </a>
               
             
             </li>
           
             <li>
             
-                <a href="/preview/pr-3/?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1#timeline"> Timeline </a>
+                <a href="/preview/pr-3/?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1#timeline"> Timeline </a>
             
             </li>
           
             <li>
             
-                <a href="/preview/pr-3/?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1#contact"> Contact </a>
+                <a href="/preview/pr-3/?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1#contact"> Contact </a>
             
             </li>
           
@@ -187,22 +187,22 @@ body { padding-bottom: 90px; }
 <!-- Swipe Instructions End -->
 
 
-          <h1><strong>Masz publiczny adres IPv6 i nie wiesz o tym. Poradnik: sprawdź i zabezpiecz</strong></h1>
+          <h1><strong>Masz publiczny adres IPv6 i nikt ci o tym nie powiedział</strong></h1>
           <h4>
             <strong>24 Nov 2026</strong>
             <small>
               . category:
-              <a class="category" href="/preview/pr-3/categories/hardware.html?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">
+              <a class="category" href="/preview/pr-3/categories/hardware.html?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1">
                 hardware
               </a>.
-              <a href="/preview/pr-3/pl/hardware/2026/11/24/ipv6-public-address-check-and-secure.html?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1#disqus_thread">Comments</a>
+              <a href="/preview/pr-3/pl/hardware/2026/11/24/ipv6-public-address-check-and-secure.html?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1#disqus_thread">Comments</a>
               <br />
               
-                <a class="tag" href="/preview/pr-3/tags/ipv6.html?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">#ipv6</a>
+                <a class="tag" href="/preview/pr-3/tags/ipv6.html?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1">#ipv6</a>
               
-                <a class="tag" href="/preview/pr-3/tags/security.html?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">#security</a>
+                <a class="tag" href="/preview/pr-3/tags/security.html?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1">#security</a>
               
-                <a class="tag" href="/preview/pr-3/tags/networking.html?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1">#networking</a>
+                <a class="tag" href="/preview/pr-3/tags/networking.html?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1">#networking</a>
               
             </small>
           </h4>
@@ -210,18 +210,18 @@ body { padding-bottom: 90px; }
           <div style="text-align: left">
 
           
-            <nav class="post-language-switch" aria-label="Language / Język"><a href="/preview/pr-3/hardware/2026/11/24/ipv6-public-address-check-and-secure.html?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" lang="en" hreflang="en" data-post-title="You have a public IPv6 address and don&#39;t know it: how to check and secure it">English</a>
-  <a href="#polski" lang="pl" hreflang="pl" data-post-title="Masz publiczny adres IPv6 i nie wiesz o tym. Poradnik: sprawdź i zabezpiecz">Polski</a></nav>
+            <nav class="post-language-switch" aria-label="Language / Język"><a href="/preview/pr-3/hardware/2026/11/24/ipv6-public-address-check-and-secure.html?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1" lang="en" hreflang="en" data-post-title="You have a public IPv6 address and nobody told you">English</a>
+  <a href="#polski" lang="pl" hreflang="pl" data-post-title="Masz publiczny adres IPv6 i nikt ci o tym nie powiedział">Polski</a></nav>
 
           
 
           <div id="english" class="post-language" lang="en">
 
-  <p><strong>TLDR:</strong> Your home devices probably have public IPv6 addresses already, even if you pay extra for a public IPv4 one. NAT does not hide them, so the only thing between them and the internet is your router’s IPv6 firewall. Check that it blocks incoming traffic, then test it from your phone.</p>
+  <p><strong>TLDR:</strong> Your home devices probably have public IPv6 addresses already, even if you pay extra for a public IPv4 one. Nobody told you, because nothing changed on your screen. It matters, because only your router’s IPv6 firewall now stands between those devices and the internet, so check it and test it from your phone.</p>
 
-  <p>I found this out while securing my home network with an AI assistant. I had been paying for a public IPv4 address for years, and all that time IPv6 was handing out public addresses for free. A younger colleague, a penetration tester, first heard about it from me.</p>
+  <p>I found out by accident. I was securing my home NAS and network with an AI assistant, and it brought up IPv6. For years I had been paying extra for a public IPv4 address, while IPv6 was handing out public addresses for free. Later, at work, a younger colleague, a penetration tester, first heard about it from me.</p>
 
-  <h2 id="check-whether-you-have-ipv6">1. Check whether you have IPv6</h2>
+  <h2 id="check-whether-you-have-it">Check whether you have it</h2>
 
   <pre><code class="language-bash"># Linux
 ip -6 addr show scope global
@@ -238,32 +238,132 @@ netsh interface ipv6 show addresses
 
     <p>Look for an address that starts with <code>2</code> or <code>3</code> (for example <code>2001:db8:1:2:a1b2:c3d4:e5f6:7a8b</code>): that is a global, public address. Addresses starting with <code>fe80::…</code> (link-local) and <code>fd…</code>/<code>fc…</code> (ULA, for local networks) do not count; the latter cannot be reached from the internet. If there is no global address, your provider apparently does not offer IPv6. In Poland, according to forum posts, that includes Netia (“In short, no”, a forum reply and not an official position) and Plus (according to an unofficial community forum; I found no official statement). Operators whose help pages and blogs say they do offer IPv6 include Orange, Play and T-Mobile, and independent test statistics add UPC.</p>
 
-    <p><img src="/preview/pr-3/img/ipv6-2026-b/ipv6-address.svg?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" alt="The structure of an IPv6 address" />
+    <p><img src="/preview/pr-3/img/ipv6-2026-b/ipv6-address.svg?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1" alt="The structure of an IPv6 address" />
 <em>The structure of a global IPv6 address: a network prefix assigned by the provider plus the device’s interface identifier. Source: Wikimedia Commons (public domain, user Indeterminate), retrieved 2026-10-23; details in /img/ipv6-2026-b/ATTRIBUTION.md.</em></p>
 
     <p>Next, go to <code>https://test-ipv6.com</code>. The dual-stack test is the most important one there: it checks whether your connections can really use IPv6, not just whether you have an address. The page also shows inconsistencies, such as a tunnel from a different country than your provider’s.</p>
 
   </details>
 
-  <p>About 20% of users in Poland can use IPv6, compared with 72–86% in Belgium, Germany and France. You probably never heard of the change because nothing on your screen changed: IPv4 keeps working next to it.</p>
+  <h2 id="why-nobody-told-you">Why nobody told you</h2>
 
-  <details>
-    <summary>For geeks: the rollout in numbers, and why nobody noticed</summary>
-
-    <p>According to APNIC Labs, about 19.7% of users in Poland are IPv6 “capable” (30-day average on 2026-10-20), compared with 71.5% in Belgium, 72.5% in Germany and 85.8% in France. Orange launched IPv6 for its Neostrada service on 15 November 2013 as an <em>opt-in</em>, announced on its press office blog and not in a campaign. Play describes IPv6 on a help page, and T-Mobile explained it on its consumer blog in May 2026. Free in France and Telenet in Belgium moved their markets only when IPv6 became the default for subscribers, not when users asked for it.</p>
-
-    <p><img src="/preview/pr-3/img/ipv6-2026-b/rys1-timeline-en.svg?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" alt="Timeline: share of users with IPv6 in Poland and three Western European countries (APNIC Labs, 2026-10-23)" />
+  <p><img src="/preview/pr-3/img/ipv6-2026-b/rys1-timeline-en.svg?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1" alt="Timeline: share of users with IPv6 in Poland and three Western European countries (APNIC Labs, 2026-10-23)" />
 <em>Share of IPv6 “capable” users (APNIC Labs 30-day average; data retrieved 2026-10-23). Source: data1.labs.apnic.net/v6stats/v6economy/{PL,BE,DE,FR}.json.</em></p>
 
-    <p>Why did you not notice? Because IPv6 arrives as <em>dual stack</em>: everything still works over IPv4 as before, and IPv6 runs alongside it whenever a site answers over it (the “Happy Eyeballs” mechanism, RFC 8305). There is no moment of switching over, so there is no news either. That is my conclusion from the mechanisms described, not a quote from a study.</p>
+  <p>Orange launched IPv6 for home users in Poland in November 2013, but they had to switch it on themselves, and hardly anyone did. In Belgium and France the numbers jumped only when large operators made IPv6 the default. In Poland it stayed quiet for three reasons:</p>
+
+  <ul>
+    <li><strong>There was nothing to see.</strong> IPv6 runs next to IPv4, the browser picks one in the background, and pages load as before.</li>
+    <li><strong>The news went to the wrong places:</strong> a press office blog, a help page, forums. I found no advertising, and nothing on bills.</li>
+    <li><strong>There was nothing to sell.</strong> “Faster” is hard to promise, and operators charge extra for public IPv4. That they therefore keep quiet about the free alternative is my opinion; I found no proof.</li>
+  </ul>
+
+  <details>
+    <summary>For geeks: the measurements year by year, and what moved them</summary>
+
+    <p>The best-documented measurement comes from APNIC Labs: the share of users whose browsers can use IPv6 (30-day average). In October 2026 it stood at 85.8% in France, 72.5% in Germany, 71.5% in Belgium, 54.5% in the United Kingdom and 19.7% in Poland [fact; retrieved 2026-10-23, checked again 2026-10-24]. Poland was close to zero in 2013 and had only reached about 3% by 2016; Belgium and Germany were past 30% by then. That is a decade of difference.</p>
+
+    <div class="table-responsive">
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Year (June)</th>
+            <th>Poland</th>
+            <th>Belgium</th>
+            <th>Germany</th>
+            <th>France</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2013*</td>
+            <td>~0%</td>
+            <td>5.1% (Oct)</td>
+            <td>4.9% (Oct)</td>
+            <td>5.2% (Oct)</td>
+          </tr>
+          <tr>
+            <td>2016</td>
+            <td>~3%</td>
+            <td>~54%</td>
+            <td>~34%</td>
+            <td>~12%</td>
+          </tr>
+          <tr>
+            <td>2020</td>
+            <td>~14%</td>
+            <td>~60%</td>
+            <td>~50%</td>
+            <td>~43%</td>
+          </tr>
+          <tr>
+            <td>2024</td>
+            <td>~17%</td>
+            <td>~67%</td>
+            <td>~65%</td>
+            <td>~68%</td>
+          </tr>
+          <tr>
+            <td>2026 (Oct)</td>
+            <td><strong>19.7%</strong></td>
+            <td><strong>71.5%</strong></td>
+            <td><strong>72.5%</strong></td>
+            <td><strong>85.8%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+    <p>* The first day of the APNIC series (8 October 2013, a raw one-day value). The other rows are 30-day averages for June, except 2026, which is for October.</p>
+
+    <p>Poland had its starting moment earlier than some of the leaders. Orange Polska launched IPv6 for home users of its Neostrada service on 15 November 2013, as an opt-in in the Livebox 2.0, and mobile IPv6 in September 2013: “We were the first in the Orange group and among the first in all of Europe to roll it out for mobile” [fact; Orange press office, translated from Polish]. Nothing came of it. Between October 2013 and January 2015 Poland’s measurable IPv6 share stayed at around 1% or below (raw APNIC data) [fact]. Hardly anyone knew about the opt-in, so hardly anyone switched it on [conclusion].</p>
+
+    <p>What failed to catch on in Poland took off in Western Europe. First came the pressure of scarcity: the IANA pool ran out on 31 January 2011, and RIPE NCC, the European registry, started on its last blocks in September 2012. Then came World IPv6 Day (2011) and the permanent switch-on at World IPv6 Launch (6 June 2012) [facts, secondary source]. The jump came only when large operators made IPv6 the default: Telenet lifted Belgium to “almost 30%” in 2014, and in 2020 Free removed the opt-out and reached about 99% of its fixed-line customers [facts, secondary source]. Anyone who believes in educating users will not like the conclusion: adoption took off not when users found out, but when operators stopped asking them [conclusion].</p>
 
   </details>
 
-  <h2 id="what-changes-for-security">2. What changes for security</h2>
+  <details>
+    <summary>For geeks: six hypotheses for the silence, with the evidence for each</summary>
+
+    <p>If the change was real and useful, why did nobody in Poland publicise it? The source research for this post collected six hypotheses. Here they are in turn, with whatever could be documented.</p>
+
+    <p><strong>H1: there was an announcement, but no campaign.</strong> News of IPv6 reached Poland through the Orange press office blog (a channel for journalists, not customers), a Play help page and forums, not through advertising, bills or text messages [fact about the channels; conclusion about the effect]. The most consumer-friendly text is a T-Mobile blog post from 8 May 2026: “Most operators active in Poland now provide IPv6. That includes T-Mobile.” [fact; T-Mobile blog, translated from Polish]. Thirteen years after Orange, it is still a blog post and not a campaign.</p>
+
+    <p><strong>H2: dual stack hides everything.</strong> Once IPv6 is switched on, everything works as before. Pages load as they always did, because the browser asks for both A and AAAA records and picks the transport in the background (Happy Eyeballs, RFC 8305, with about 250 ms between connection attempts) [fact about the mechanism]. A change that is invisible on screen by design gives journalists no moment to show [conclusion]. This is the best-supported hypothesis: the RFC describes the mechanism, and silence in the media follows naturally from it.</p>
+
+    <p><strong>H3: public IPv4 is a product.</strong> An operator that charges extra for a public IPv4 address has little reason to advertise that IPv6 provides a public address at no extra cost [opinion]. No Polish marketing material or other confirmation of this conflict of interest was found, so the hypothesis remains unverified.</p>
+
+    <p><strong>H4: the router did it by itself.</strong> If a firmware update quietly switches IPv6 on, the user does not even have to make a decision [hypothesis]. No Polish sources were found.</p>
+
+    <p><strong>H5: there was no benefit to talk about.</strong> “Faster” or “cheaper” is hard to promise. The only primary source on performance that was found, from LinkedIn’s engineers, reported in 2017 that more than 50% of mobile page views in the USA went over IPv6 [fact about the page’s content]. That gives marketing nothing to work with [conclusion].</p>
+
+    <p><strong>H6: the specialist press writes, the mainstream stays silent.</strong> Niebezpiecznik, a Polish security site, covered IPv6 only in short external links. Discussions take place on Elektroda, plusforum and Wykop, inside the technical bubble [fact about these channels; conclusion about where the bubble ends]. A telling example: on an unofficial Plus forum, users have been asking for native IPv6 since July 2022, and Plus specialists still reply “no change”. About Netia, the answer in 2025 was “In short, no.” [opinions of forum users, not official positions]. Part of the market still does not offer IPv6 at all, which in itself explains why there was no nationwide story that “we all have it now”.</p>
+
+    <p><img src="/preview/pr-3/img/ipv6-2026-b/invisible-migration-en.svg?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1" alt="The invisible migration: what happened in the network and where it was written about" />
+<em>Dual stack offers no moment to show, and the announcements went to channels consumers do not look at. Source: own diagram; channels according to the source research (biuroprasowe.orange.pl, play.pl/pomoc, forums; retrieved 2026-10-23).</em></p>
+
+    <p>One limitation: “not found” does not mean “does not exist”. Press releases and operators’ websites were searched (with queries such as “IPv6 Play Plus T-Mobile Polska dostawcy uruchomienie” and “ineacom inea ipv6 klienci”), and no official position from Plus or Inea turned up [fact about the search]. Finding no announcement does not prove there was none. But the channels where announcements did appear are documented, and customers rarely look there first.</p>
+
+  </details>
+
+  <details>
+    <summary>For geeks: what operators and the press could have done, and the limits of this analysis</summary>
+
+    <p>My position after this analysis is that this was a communication problem, not a technical one, and it could have been avoided. Operators could have switched IPv6 on by default, as Free did, announced it once in a channel their customers actually use, and raised the standard of the firewalls in their hardware. The press could have told it as a consumer story (“you have been given a public address, and here is what that means”) and not as a curiosity for IT people. In its report for 2024, CERT Polska still describes IPv6 deployment in Poland as small and counts incidents for IPv4 only [fact; CERT Report 2024, p. 94], which itself confirms how far Poland has been left out of this change.</p>
+
+    <p>What this analysis cannot do is prove intent. The sources show what was done (an opt-in in 2013, a blog post in 2026, second-choice channels) but not why; that is the natural limit of studying public traces. The “capable” measurement shows ability, not choice. If you want to check whether the silence has ended for you, start with test-ipv6.com and the firewall settings in your own router. That is where this story becomes personal.</p>
+
+  </details>
+
+  <h2 id="what-changes-for-security">What changes for security</h2>
 
   <p>In IPv4 the router’s NAT hid your devices as a side effect. In IPv6 every device has its own global address, and the firewall on the router decides alone who can reach it.</p>
 
-  <p><img src="/preview/pr-3/img/ipv6-2026-b/rys2-nat-vs-firewall-en.svg?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" alt="Diagram: IPv4 behind NAT and IPv6 with a firewall on the router" />
+  <p>That firewall does not always do its job. Researchers who <a href="https://arxiv.org/abs/2509.04792">scanned home networks over IPv6</a> got answers from almost 15 million addresses inside them, including printers, smart lights and iPhones that NAT would have hidden in IPv4.</p>
+
+  <p><img src="/preview/pr-3/img/ipv6-2026-b/rys2-nat-vs-firewall-en.svg?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1" alt="Diagram: IPv4 behind NAT and IPv6 with a firewall on the router" />
 <em>In IPv4 the router hid the LAN behind one address through NAT. In IPv6 every device has a global address, and the router’s firewall (its default policy for incoming traffic) decides everything. Source: own diagram; filtering recommendation: RFC 6092.</em></p>
 
   <p>“Nobody can scan 2^64 addresses” is only half true. A blind scan really is hopeless, but scanners do not guess blindly. They take addresses from DNS, from public certificate logs and from your devices’ own traffic, and they try predictable ones such as <code>::1</code>.</p>
@@ -284,19 +384,23 @@ netsh interface ipv6 show addresses
 
     <p>The second key point: <strong>default router settings vary</strong>. RFC 6092 recommends that a home IPv6 router by default let in only “solicited” traffic, meaning replies to connections started from inside. But the PAM 2021 study (Olson, Wampler, Shen, Scaife) examined ten popular home routers (CPE) and found systemic gaps in their default IPv6 firewall policies that left subscribers’ devices open to traffic from the internet. Do not take “my router already protects me” on trust; check it.</p>
 
-    <p><img src="/preview/pr-3/img/ipv6-2026-b/rys3-how-they-find-you-en.svg?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" alt="How a scanner really finds a host in a /64: through leaks, not blind guessing" />
+    <p><img src="/preview/pr-3/img/ipv6-2026-b/rys3-how-they-find-you-en.svg?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1" alt="How a scanner really finds a host in a /64: through leaks, not blind guessing" />
 <em>Why 2^64 addresses do not hide a host: a blind scan is infeasible, but DNS, CT logs, predictable addresses and the device’s own traffic lead to the target. Source: RFC 7707; Gasser et al. (arXiv:1806.01633).</em></p>
+
+    <p>The largest measurement of home networks so far (Rye, Levin, Beverly, “Where Have All the Firewalls Gone?”, first published in 2025) received responses from 93,832,220 distinct IPv6 addresses. Of these, 14,901,892 were inside residential networks, in 144 countries. The authors’ scanning method runs on low-resource devices of the kind found in IoT botnets, and it reached 11 times more HP printers over IPv6 than Shodan finds across the whole IPv4 internet. Their conclusion is that NAT “has indeed acted as the de facto firewall of the Internet” (<a href="https://arxiv.org/abs/2509.04792">abstract</a>).</p>
+
+    <p>T-Mobile itself advises turning the firewall on, “because every device with a global IP is visible on the internet” (<a href="https://www.t-mobile.pl/blog/ipv6-czym-jest-i-dlaczego-twoj-internet-go-potrzebuje">T-Mobile blog</a>, translated from Polish).</p>
 
   </details>
 
-  <h2 id="secure-it">3. Secure it</h2>
+  <h2 id="secure-it">Secure it</h2>
 
   <ol>
     <li><strong>Router:</strong> find the IPv6 firewall setting. Unsolicited incoming traffic should be blocked by default. If there is no such setting, treat that as a warning sign.</li>
     <li><strong>Test from outside:</strong> switch your phone to mobile internet and try to reach something at home that should be closed. No connection is good.</li>
     <li><strong>Expose nothing “just in case”:</strong> keep the router panel, NAS and cameras closed. If you need remote access, use a VPN or open one port to one host.</li>
     <li><strong>Client devices:</strong> turn on privacy extensions (temporary addresses). Give a home server a fixed address, but not a predictable one.</li>
-    <li><strong>Passwords and updates:</strong> no factory passwords, and a router with current firmware.</li>
+    <li><strong>Passwords and updates:</strong> no factory passwords, and a router with current firmware. The Mirai botnet was built from devices with factory passwords, and in 2016 it took down GitHub, Twitter and Netflix, among others.</li>
     <li><strong>Names:</strong> publish AAAA records only for public services. A TLS certificate puts the name in public logs, even an internal one.</li>
   </ol>
 
@@ -315,12 +419,8 @@ netsh interface ipv6 show addresses
 
   </details>
 
-  <h2 id="if-you-run-your-own-domain">4. If you run your own domain</h2>
-
-  <p>An IPv6 address goes into an <code>AAAA</code> record next to the <code>A</code> record. Two things cause trouble: your provider can change your prefix, so let dynamic DNS update the record, and an AAAA record added before the firewall lets the traffic in makes visitors wait until they fall back to IPv4.</p>
-
   <details>
-    <summary>For geeks: a sample zone, reverse DNS, changing prefixes and ULA</summary>
+    <summary>For geeks: if you run your own domain (AAAA, reverse DNS, changing prefixes)</summary>
 
     <p>If you run your own domain, or dynamic DNS for your home, the differences are concrete.</p>
 
@@ -336,7 +436,7 @@ $ORIGIN 2.0.0.0.1.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa.
 7.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0  3600 IN PTR www.example.net.
 </code></pre>
 
-    <p><strong>Reverse DNS is different.</strong> In IPv4 you reverse bytes under <code>in-addr.arpa</code>; in IPv6 you reverse <em>half-bytes</em> (nibbles) under <code>ip6.arpa</code>, hence the long name above. RIPE NCC delegates reverse zones through domain objects with <code>nserver:</code> attributes, and for IPv6 the delegation follows the prefix (RFC 8501). A practical note from RFC 8501: to serve your own reverse zone at home, your router has to accept DNS traffic from the internet. A router that follows RFC 6092 blocks it by default, so usually the ISP serves the PTR for you or acts as a secondary.</p>
+    <p><strong>Reverse DNS is different.</strong> In IPv4 you reverse bytes under <code>in-addr.arpa</code>; in IPv6 you reverse <em>half-bytes</em> (nibbles) under <code>ip6.arpa</code>, hence the long name above: 32 labels instead of four. RIPE NCC delegates reverse zones through domain objects with <code>nserver:</code> attributes, and for IPv6 the delegation follows the prefix (RFC 8501). A practical note from RFC 8501: to serve your own reverse zone at home, your router has to accept DNS traffic from the internet. A router that follows RFC 6092 blocks it by default, so usually the ISP serves the PTR for you or acts as a secondary.</p>
 
     <p><strong>A changing prefix is the main pain.</strong> Your provider may change your prefix. RFC 9096 describes renumbering as a real operational problem and recommends short address lifetimes for routers (45 minutes preferred, 90 minutes valid) and a stable IAID identifier. In practice this means: <strong>do not build services on a fixed address from your ISP’s prefix</strong>. What works is a fixed local part (the host’s interface) plus an AAAA record that dynamic DNS updates when the prefix changes. This is common practice, although I found no single canonical, normative source for it. A classic mistake is to add the AAAA record before the firewall lets the traffic in: dual-stack clients then try IPv6, wait and fall back to IPv4 (the mechanism is described in RFC 8305; calling it a common mistake is my conclusion).</p>
 
@@ -344,16 +444,14 @@ $ORIGIN 2.0.0.0.1.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa.
 
   </details>
 
-  <h2 id="why-it-is-not-only-your-problem">5. Why it is not only your problem</h2>
-
-  <p>A device with a public address, a factory password and no firewall can be used to attack others. The Mirai botnet was built from such devices, over IPv4, and in 2016 it took down GitHub, Twitter and Netflix, among others.</p>
-
   <details>
     <summary>For geeks: how Mirai worked, and who gets notified in Poland</summary>
 
     <p>A device with a public address, a default password and no firewall is not “only your problem”: it is a ready recruit for someone else’s army. We know how this works from IPv4. Mirai scanned the internet for open telnet ports (23 and 2323) and logged in with more than 60 factory passwords. An army like that delivered the 620 Gbit/s attack on Krebs (20 September 2016) and the attack on Dyn (21 October 2016), which took down GitHub, Twitter and Netflix, among others. Nobody can sweep the whole IPv6 internet from a list, but nobody needs to if an address leaks through DNS or the device announces itself.</p>
 
     <p>How does this look from the authorities’ side in Poland? Soberly, based on the CERT Polska 2024 report: the n6 system sends automatic notifications about threats to registered network ranges. When a device’s IP address is the only clue, notifications follow the data in the RIPE database, so they go first to the operator or owner of the range and not straight to the subscriber. That is all the sources say. I found no described case of the police contacting a home user, and I will not invent one. Check the legal risks at the source, but the technical minimum is clear: a firewall, up-to-date passwords and an awareness of leaks.</p>
+
+    <p>The report says that n6 “automatically sends notifications about threats concerning previously reported network ranges” (translated from Polish). Whether the subscriber ever hears of it then depends on the operator’s procedures; that is my conclusion.</p>
 
   </details>
 
@@ -400,6 +498,9 @@ $ORIGIN 2.0.0.0.1.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa.
       <li>Netia forum thread (“In short, no.”, in Polish): https://forum.mediaswiat.pl/viewtopic.php?t=11275 [a forum user’s opinion]</li>
       <li>Plus community forum (in Polish): https://plusforum.pl/viewtopic.php?t=27120 [community opinion; no official statement]</li>
       <li>test-ipv6.com: https://test-ipv6.com/ [fact about the test]</li>
+      <li>Wikipedia, “World IPv6 Launch Day” and “IPv4 address exhaustion” (launch dates, IANA and RIPE exhaustion): https://en.wikipedia.org/wiki/World_IPv6_Day_and_World_IPv6_Launch_Day and https://en.wikipedia.org/wiki/IPv4_address_exhaustion [fact, secondary source]</li>
+      <li>Rye, Levin, Beverly, “Where Have All the Firewalls Gone? Security Consequences of Residential IPv6 Transition” (2025, figures from version 2 of 2026): https://arxiv.org/abs/2509.04792 [fact about the study’s content, from the abstract]</li>
+      <li>Forum threads on Vectra and INEA (in Polish): forum.mediaswiat.pl/viewtopic.php?p=229639 and wykop.pl/wpis/78674673 [users’ opinions, not official]</li>
     </ol>
 
   </details>
@@ -408,11 +509,11 @@ $ORIGIN 2.0.0.0.1.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa.
 
 <div id="polski" class="post-language" lang="pl">
 
-  <p><strong>TLDR:</strong> Twoje domowe urządzenia prawdopodobnie już mają publiczne adresy IPv6, nawet jeśli dopłacasz za publiczny IPv4. NAT ich nie ukrywa, więc od internetu oddziela je tylko zapora IPv6 w routerze. Sprawdź, czy blokuje ruch przychodzący, a potem przetestuj ją z telefonu.</p>
+  <p><strong>TLDR:</strong> Twoje domowe urządzenia prawdopodobnie już mają publiczne adresy IPv6, nawet jeśli dopłacasz za publiczny IPv4. Nikt ci o tym nie powiedział, bo na ekranie nic się nie zmieniło. To ważne, bo od internetu oddziela je teraz tylko zapora IPv6 w routerze, więc sprawdź ją i przetestuj z telefonu.</p>
 
-  <p>Dowiedziałem się o tym, gdy zabezpieczałem domową sieć z asystentem AI. Latami płaciłem za publiczny adres IPv4, a przez cały ten czas IPv6 rozdawał publiczne adresy za darmo. Młodszy kolega po fachu, pentester, usłyszał o tym dopiero ode mnie.</p>
+  <p>Dowiedziałem się przypadkiem. Zabezpieczałem domowy NAS i sieć z asystentem AI, a on wspomniał o IPv6. Latami dopłacałem do publicznego adresu IPv4, a IPv6 rozdawał publiczne adresy za darmo. Potem w pracy młodszy kolega po fachu, pentester, usłyszał o tym dopiero ode mnie.</p>
 
-  <h2 id="sprawd-czy-masz-ipv6">1. Sprawdź, czy masz IPv6</h2>
+  <h2 id="sprawd-czy-go-masz">Sprawdź, czy go masz</h2>
 
   <pre><code class="language-bash"># Linux
 ip -6 addr show scope global
@@ -429,32 +530,132 @@ netsh interface ipv6 show addresses
 
     <p>Interesuje cię adres zaczynający się od <code>2</code> lub <code>3</code> (np. <code>2001:db8:1:2:a1b2:c3d4:e5f6:7a8b</code>) — to adres globalny, publiczny. Adresy <code>fe80::…</code> (link-local) i <code>fd…</code>/<code>fc…</code> (ULA, sieci lokalne) nie liczą się: te drugie nie są osiągalne z internetu. Jeśli globalnego adresu nie ma, twój dostawca najwyraźniej nie daje IPv6 — w Polsce wg danych forumowych to m.in. Netia („Krótko, nie” — odpowiedź na forum, nie oficjalne stanowisko) czy Plus (wg nieoficjalnego forum społeczności; oficjalnego komunikatu nie znalazłem). Wśród operatorów, którzy IPv6 udostępniają, strony pomocy i blogi operatorów wymieniają dziś m.in. Orange, Play i T-Mobile, a statystyki niezależnych testów także UPC.</p>
 
-    <p><img src="/preview/pr-3/img/ipv6-2026-b/ipv6-address.svg?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" alt="Budowa adresu IPv6" />
+    <p><img src="/preview/pr-3/img/ipv6-2026-b/ipv6-address.svg?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1" alt="Budowa adresu IPv6" />
 <em>Budowa adresu globalnego IPv6: prefiks sieci nadany przez dostawcę plus identyfikator interfejsu urządzenia. Źródło: Wikimedia Commons (domena publiczna, użytkownik Indeterminate), pobrane 2026-10-23 — szczegóły w /img/ipv6-2026-b/ATTRIBUTION.md.</em></p>
 
     <p>Drugi krok: wejdź na <code>https://test-ipv6.com</code>. Najważniejszy jest tam test dual-stack: sprawdza, czy twoje połączenia naprawdę potrafią iść drogą IPv6, a nie tylko czy adres jest. Strona pokaże też niespójności (np. tunel z innego kraju niż dostawca).</p>
 
   </details>
 
-  <p>W Polsce z IPv6 może korzystać około 20% użytkowników, a w Belgii, Niemczech i Francji 72–86%. O zmianie pewnie nie słyszałeś, bo na ekranie nic się nie zmieniło: IPv4 działa obok jak dawniej.</p>
+  <h2 id="dlaczego-nikt-ci-nie-powiedzia">Dlaczego nikt ci nie powiedział</h2>
 
-  <details>
-    <summary>Dla dociekliwych: wdrożenie w liczbach i czemu nikt go nie zauważył</summary>
-
-    <p>W Polsce adresem IPv6 „capable” jest wg pomiarów APNIC Labs ok. 19,7% użytkowników (30-dniowa średnia na 2026-10-20) — dla porównania Belgia 71,5%, Niemcy 72,5%, Francja 85,8%. Orange uruchomił IPv6 dla Neostrady już 15.11.2013 jako usługę <em>opt-in</em> ogłoszoną na blogu biura prasowego, nie w kampanii; Play opisuje IPv6 na stronie pomocy, T-Mobile wyjaśnił go na blogu konsumenckim w maju 2026. Francuski Free czy belgijski Telenet przesunęły swoje rynki dopiero, gdy IPv6 stał się domyślny dla abonenta — nie wtedy, gdy użytkownicy o to prosili.</p>
-
-    <p><img src="/preview/pr-3/img/ipv6-2026-b/rys1-timeline.svg?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" alt="Oś czasu: odsetek użytkowników z IPv6 w Polsce i trzech krajach Europy Zachodniej (APNIC Labs, 2026-10-23)" />
+  <p><img src="/preview/pr-3/img/ipv6-2026-b/rys1-timeline.svg?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1" alt="Oś czasu: odsetek użytkowników z IPv6 w Polsce i trzech krajach Europy Zachodniej (APNIC Labs, 2026-10-23)" />
 <em>Odsetek użytkowników „capable” IPv6 (30-dniowa średnia APNIC Labs; dane pobrane 2026-10-23). Źródło: data1.labs.apnic.net/v6stats/v6economy/{PL,BE,DE,FR}.json.</em></p>
 
-    <p>Czemu tego nie zauważyłeś? Bo IPv6 przychodzi jako <em>dual stack</em>: wszystko działa po staremu po IPv4, a IPv6 jedzie obok, gdy strona na nim odpowiada (mechanizm „Happy Eyeballs”, RFC 8305). Nie ma „momentu przełączenia”, więc nie ma też newsa — to mój wniosek z opisanych mechanizmów, nie cytat z badania.</p>
+  <p>Orange uruchomił IPv6 dla klientów domowych w Polsce w listopadzie 2013 roku, ale trzeba go było włączyć samemu i prawie nikt tego nie zrobił. W Belgii i Francji liczby skoczyły dopiero wtedy, gdy duzi operatorzy włączyli IPv6 domyślnie. W Polsce było cicho z trzech powodów:</p>
+
+  <ul>
+    <li><strong>Nie było czego pokazać.</strong> IPv6 działa obok IPv4, przeglądarka wybiera w tle, a strony ładują się jak dawniej.</li>
+    <li><strong>Wieści trafiły nie tam, gdzie trzeba:</strong> na blog biura prasowego, stronę pomocy i fora. Reklam ani informacji na fakturach nie znalazłem.</li>
+    <li><strong>Nie było czego sprzedać.</strong> „Szybciej” trudno obiecać, a operatorzy biorą dopłatę za publiczny IPv4. To, że dlatego milczą o darmowej alternatywie, jest moją opinią, dowodu nie znalazłem.</li>
+  </ul>
+
+  <details>
+    <summary>Dla dociekliwych: pomiary rok po roku i co je zmieniło</summary>
+
+    <p>Najlepiej udokumentowany pomiar to APNIC Labs: odsetek użytkowników, których przeglądarki obsługują IPv6 (średnia 30-dniowa). W październiku 2026 r.: Francja 85,8%, Niemcy 72,5%, Belgia 71,5%, Wielka Brytania 54,5%, Polska 19,7% [fakt; pobrano 2026-10-23, sprawdzenie własne 2026-10-24]. Polska była w 2013 r. bliska zera i do 2016 r. doszła ledwie do ok. 3%; Belgia i Niemcy przekroczyły już wtedy 30%. Dekada różnicy.</p>
+
+    <div class="table-responsive">
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Rok (czerwiec)</th>
+            <th>Polska</th>
+            <th>Belgia</th>
+            <th>Niemcy</th>
+            <th>Francja</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2013*</td>
+            <td>~0%</td>
+            <td>5,1% (X)</td>
+            <td>4,9% (X)</td>
+            <td>5,2% (X)</td>
+          </tr>
+          <tr>
+            <td>2016</td>
+            <td>~3%</td>
+            <td>~54%</td>
+            <td>~34%</td>
+            <td>~12%</td>
+          </tr>
+          <tr>
+            <td>2020</td>
+            <td>~14%</td>
+            <td>~60%</td>
+            <td>~50%</td>
+            <td>~43%</td>
+          </tr>
+          <tr>
+            <td>2024</td>
+            <td>~17%</td>
+            <td>~67%</td>
+            <td>~65%</td>
+            <td>~68%</td>
+          </tr>
+          <tr>
+            <td>2026 (X)</td>
+            <td><strong>19,7%</strong></td>
+            <td><strong>71,5%</strong></td>
+            <td><strong>72,5%</strong></td>
+            <td><strong>85,8%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+    <p>* Pierwszy dzień serii APNIC (8 października 2013, wartość surowa, jednodniowa); pozostałe wiersze to średnie 30-dniowe za czerwiec. Wiersz 2026: październik.</p>
+
+    <p>Polska miała swój „moment startu” nawet wcześniej niż niejeden lider: Orange Polska uruchomiło IPv6 dla domowych użytkowników Neostrady już 15 listopada 2013 r. — jako opt-in w Liveboxie 2.0 — a mobilny IPv6 od września 2013 r., „Wdrożenie dla telefonii mobilnej zrealizowaliśmy, jako pierwsi w grupie Orange i jedni z pierwszych w całej Europie” [fakt; biuro prasowe Orange]. I nic z tego nie wynikło: między październikiem 2013 a styczniem 2015 r. mierzalny udział IPv6 w Polsce pozostawał w granicach 1% (dane surowe APNIC) [fakt]. Opt-in, o którym prawie nikt nie wiedział, prawie nikt nie włączył [wniosek].</p>
+
+    <p>W Europie Zachodniej ruszyło to, co w Polsce nie zaskoczyło. Najpierw presja surowca: pula IANA wyczerpała się 31 stycznia 2011 r., a RIPE NCC — europejski rejestr — sięgnęło po ostatnie bloki we wrześniu 2012 r. Potem World IPv6 Day (2011) i przełączenie „na stałe” w World IPv6 Launch (6 czerwca 2012) [fakty, źródło wtórne]. Skok przyszedł dopiero, gdy duzi operatorzy zrobili z IPv6 domyślne ustawienie: Telenet podniósł Belgię do „prawie 30%” w 2014 r., a Free usunął w 2020 r. opcję rezygnacji, docierając do ~99% klientów stacjonarnych [fakty, źródło wtórne]. Wniosek nieprzyjemny dla romantyzmu edukacyjnego: przyjęcie ruszyło nie wtedy, gdy użytkownik się dowiedział, tylko gdy operator przestał pytać [wniosek].</p>
 
   </details>
 
-  <h2 id="co-si-zmienia-dla-bezpieczestwa">2. Co się zmienia dla bezpieczeństwa</h2>
+  <details>
+    <summary>Dla dociekliwych: sześć hipotez ciszy i dowody do każdej</summary>
+
+    <p>Skoro zmiana była realna i praktyczna, dlaczego nikt jej u nas nie nagłaśniał? W badaniu źródłowym do tego tekstu zebrano sześć hipotez; ważę je po kolei, z tym co udało się udokumentować.</p>
+
+    <p><strong>H1: ogłoszenie tak, kampania nie.</strong> IPv6 trafiło do Polski przez blog biura prasowego Orange (kanał dla dziennikarzy, nie klientów), stronę pomocy Play i fora — nie przez reklamę, fakturę czy SMS [fakt o kanałach; wniosek o skutku]. Najbardziej konsumencki tekst to wpis na blogu T-Mobile z 8 maja 2026 r.: „Obecnie większość operatorów działających w Polsce udostępnia IPv6. Dotyczy to również T-Mobile.” [fakt; blog T-Mobile]. Trzynaście lat po Orange — wciąż blog, nie kampania.</p>
+
+    <p><strong>H2: dual stack zakrywa wszystko.</strong> Po włączeniu IPv6 wszystko działa po staremu: strony ładują się jak wcześniej, bo przeglądarka pyta o rekordy A i AAAA i w tle wybiera transport (Happy Eyeballs, RFC 8305, ok. 250 ms na próbę połączenia (Connection Attempt Delay)) [fakt o mechanizmie]. Zmiana, z definicji niewidoczna na ekranie, nie daje dziennikarstwu „momentu” do pokazania [wniosek]. To najmocniej uzasadniona hipoteza: mechanizm opisuje RFC, a cisza w mediach to jego naturalna konsekwencja.</p>
+
+    <p><strong>H3: publiczny IPv4 jako produkt.</strong> Operator sprzedający dopłatę za publiczny IPv4 ma słaby interes reklamować, że IPv6 daje adres publiczny bez dopłaty [opinia]. Polskich materiałów marketingowych ani potwierdzeń tego konfliktu nie znaleziono — hipoteza niezweryfikowana.</p>
+
+    <p><strong>H4: router zrobił to sam.</strong> IPv6 włączane „cicho” aktualizacją firmware’u nie wymaga nawet decyzji użytkownika [hipoteza]. Polskich źródeł brak.</p>
+
+    <p><strong>H5: brak historii o korzyści.</strong> „Szybszy” albo „tańszy” trudno obiecać: jedyne znalezione pierwotne źródło o wydajności — inżynierowie LinkedIn — odnotowało już w 2017 r. przecięcie 50% wyświetleń stron mobilnych w USA po IPv6 [fakt o treści strony]. Marketing nie ma czym grać [wniosek].</p>
+
+    <p><strong>H6: prasa specjalistyczna pisze, główny nurt milczy.</strong> Niebezpiecznik miał IPv6 tylko jako krótkie linki zewnętrzne; dyskusje toczą się na elektrodzie, plusforumie i wykopie — wewnątrz bańki technicznej [fakt o tych kanałach; wniosek o granicy bańki]. Charakterystyczny przykład: na nieoficjalnym forum Plusa użytkownicy domagają się natywnego IPv6 od lipca 2022 r., a specjaliści Plusa odpowiadają wciąż „bez zmian”; na Netię padło w 2025 r. „Krótko, nie.” [opinia uczestników forów, nie oficjalne stanowiska]. Część rynku wciąż IPv6 nie oferuje — co samo w sobie tłumaczy, czemu nie było ogólnopolskiej narracji „wszyscy już mamy”.</p>
+
+    <p><img src="/preview/pr-3/img/ipv6-2026-b/invisible-migration.svg?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1" alt="Niewidzialna migracja: co działo się w sieci i gdzie o tym pisano" />
+<em>Dual stack nie daje „momentu” do pokazania, a ogłoszenia trafiły w kanały, do których konsument nie zagląda. Źródło: opracowanie własne; kanały wg badań źródłowych (biuroprasowe.orange.pl, play.pl/pomoc, fora; pobrano 2026-10-23).</em></p>
+
+    <p>Uczciwie: nie znaleziono ≠ nie istnieje. Szukano komunikatów prasowych i stron operatorów (zapytania m.in. „IPv6 Play Plus T-Mobile Polska dostawcy uruchomienie”, „ineacom inea ipv6 klienci”) — oficjalnych stanowisk Plusa i Inei nie pozyskano [fakt o poszukiwaniach]. Brak dowodu na ciszę nie jest dowodem ciszy; ale kanały, w których ogłoszenia żyły, są udokumentowane — i to kanały drugiego wyboru.</p>
+
+  </details>
+
+  <details>
+    <summary>Dla dociekliwych: co mogli zrobić operatorzy i prasa oraz granice tej analizy</summary>
+
+    <p>Moje stanowisko po tej analizie: to nie był problem techniczny, tylko komunikacyjny — i dało się go uniknąć. Operatorzy mogli włączać IPv6 domyślnie (jak Free) i powiedzieć o tym jednym komunikatem na kanale, na którym naprawdę są klienci — oraz podnieść standard zapór w sprzęcie. Prasa mogła opisać zmianę jako historię konsumencką („dostałeś publiczny adres — oto co to znaczy”), a nie ciekawostkę dla informatyków. CERT Polska w swoim raporcie za 2024 r. wciąż opisuje wdrożenie IPv6 w Polsce jako niewielkie i wylicza incydenty tylko dla IPv4 [fakt; Raport CERT 2024, s. 94] — sam potwierdza skalę wykluczenia Polski z tej zmiany.</p>
+
+    <p>Czego ta analiza nie potrafi: udowodnić intencji. Źródła pokazują, co zrobiono (opt-in 2013, blog 2026, kanały drugiego wyboru), ale nie dlaczego — to naturalna granica badania publicznych śladów; pomiar „capable” mierzy możliwość, nie wybór. A kto chciałby sprawdzić, czy jego cisza się skończyła: test-ipv6.com i ustawienia zapory we własnym routerze — tu ta historia staje się osobista.</p>
+
+  </details>
+
+  <h2 id="co-si-zmienia-dla-bezpieczestwa">Co się zmienia dla bezpieczeństwa</h2>
 
   <p>W IPv4 urządzenia ukrywał przy okazji NAT w routerze. W IPv6 każde urządzenie ma własny globalny adres i tylko zapora na routerze decyduje, kto może się z nim połączyć.</p>
 
-  <p><img src="/preview/pr-3/img/ipv6-2026-b/rys2-nat-vs-firewall.svg?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" alt="Schemat: IPv4 za NAT a IPv6 z zaporą na routerze" />
+  <p>Ta zapora nie zawsze działa. Badacze, którzy <a href="https://arxiv.org/abs/2509.04792">przeskanowali domowe sieci po IPv6</a>, dostali odpowiedzi z prawie 15 milionów adresów w ich wnętrzu, w tym od drukarek, inteligentnych lamp i iPhone’ów, które w IPv4 ukryłby NAT.</p>
+
+  <p><img src="/preview/pr-3/img/ipv6-2026-b/rys2-nat-vs-firewall.svg?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1" alt="Schemat: IPv4 za NAT a IPv6 z zaporą na routerze" />
 <em>W IPv4 router ukrywał LAN za jednym adresem przez NAT; w IPv6 każde urządzenie ma adres globalny i o wszystkim decyduje firewall routera (domyślna polityka dla ruchu przychodzącego). Źródło: własny schemat; zalecenie filtrowania: RFC 6092.</em></p>
 
   <p>„Nikt nie przeskanuje 2^64 adresów” to półprawda. Skan w ciemno rzeczywiście nie ma szans, ale skanery nie zgadują na ślepo. Biorą adresy z DNS, z publicznych logów certyfikatów i z ruchu samych urządzeń, a do tego próbują adresów łatwych do przewidzenia, takich jak <code>::1</code>.</p>
@@ -475,19 +676,23 @@ netsh interface ipv6 show addresses
 
     <p>Druga kluczowa rzecz: <strong>domyślne ustawienia routerów bywają różne</strong>. RFC 6092 zaleca, by domowy router IPv6 domyślnie przepuszczał do sieci tylko ruch „solicited” — odpowiedzi na połączenia zainicjowane od środka. Ale badanie PAM 2021 (Olson, Wampler, Shen, Scaife) przeanalizowało dziesięć popularnych routerów abonenckich (CPE) i wykazało systemowe braki w domyślnych politykach zapory IPv6, wystawiając urządzenia abonentów na ruch z internetu. Założenie „mój router już mnie chroni” trzeba sprawdzić, nie wierzyć na słowo.</p>
 
-    <p><img src="/preview/pr-3/img/ipv6-2026-b/rys3-how-they-find-you.svg?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" alt="Jak skaner naprawdę znajduje host w /64: nie ślepym zgadywaniem, lecz wyciekami" />
+    <p><img src="/preview/pr-3/img/ipv6-2026-b/rys3-how-they-find-you.svg?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1" alt="Jak skaner naprawdę znajduje host w /64: nie ślepym zgadywaniem, lecz wyciekami" />
 <em>Dlaczego 2^64 adresów nie ukrywa hostu: ślepy skan jest niewykonalny, ale DNS, logi CT, wzorcowe adresy i własny ruch urządzenia prowadzą do celu. Źródło: RFC 7707; Gasser i in. (arXiv:1806.01633).</em></p>
+
+    <p>Największy dotąd pomiar domowych sieci (Rye, Levin, Beverly, „Where Have All the Firewalls Gone?”, pierwsza wersja z 2025 r.) zebrał odpowiedzi z 93 832 220 różnych adresów IPv6. Z tego 14 901 892 leżały wewnątrz sieci domowych, w 144 krajach. Metoda skanowania działa na słabych urządzeniach, takich jak te w botnetach IoT, i znalazła po IPv6 11 razy więcej drukarek HP, niż Shodan widzi w całym internecie IPv4. Wniosek autorów: NAT był faktycznie zaporą internetu (<a href="https://arxiv.org/abs/2509.04792">streszczenie</a>).</p>
+
+    <p>Sam T-Mobile radzi włączyć zaporę, „bo każde urządzenie z globalnym IP jest widoczne w internecie” (<a href="https://www.t-mobile.pl/blog/ipv6-czym-jest-i-dlaczego-twoj-internet-go-potrzebuje">blog T-Mobile</a>).</p>
 
   </details>
 
-  <h2 id="zabezpiecz-si">3. Zabezpiecz się</h2>
+  <h2 id="zabezpiecz-si">Zabezpiecz się</h2>
 
   <ol>
     <li><strong>Router:</strong> znajdź ustawienie zapory IPv6. Niezamówiony ruch przychodzący powinien być domyślnie blokowany. Jeśli takiego ustawienia nie ma, potraktuj to jako sygnał ostrzegawczy.</li>
     <li><strong>Test z zewnątrz:</strong> przełącz telefon na internet mobilny i spróbuj połączyć się z czymś w domu, co powinno być zamknięte. Brak połączenia to dobry wynik.</li>
     <li><strong>Nic „na zapas”:</strong> panel routera, NAS i kamery mają być zamknięte. Jeśli potrzebujesz zdalnego dostępu, użyj VPN albo otwórz jeden port do jednego hosta.</li>
     <li><strong>Komputery i telefony:</strong> włącz rozszerzenia prywatności (adresy tymczasowe). Domowy serwer powinien mieć adres stały, ale nie łatwy do przewidzenia.</li>
-    <li><strong>Hasła i aktualizacje:</strong> żadnych haseł fabrycznych i aktualne oprogramowanie routera.</li>
+    <li><strong>Hasła i aktualizacje:</strong> żadnych haseł fabrycznych i aktualne oprogramowanie routera. Botnet Mirai zbudowano z urządzeń z fabrycznymi hasłami, a w 2016 roku wyłączył między innymi GitHub, Twittera i Netflixa.</li>
     <li><strong>Nazwy:</strong> rekordy AAAA dodawaj tylko dla usług publicznych. Certyfikat TLS ujawnia nazwę w publicznych logach, nawet wewnętrzną.</li>
   </ol>
 
@@ -506,12 +711,8 @@ netsh interface ipv6 show addresses
 
   </details>
 
-  <h2 id="jeli-masz-wasn-domen">4. Jeśli masz własną domenę</h2>
-
-  <p>Adres IPv6 wpisuje się do rekordu <code>AAAA</code>, obok rekordu <code>A</code>. Kłopoty sprawiają dwie rzeczy. Dostawca może zmienić ci prefiks, więc niech rekord aktualizuje dynamiczny DNS. A jeśli dodasz AAAA, zanim zapora wpuści ruch, odwiedzający będą czekać, aż przeglądarka wróci do IPv4.</p>
-
   <details>
-    <summary>Dla dociekliwych: przykładowa strefa, odwrotny DNS, zmienny prefiks i ULA</summary>
+    <summary>Dla dociekliwych: jeśli masz własną domenę (AAAA, odwrotny DNS, zmienny prefiks)</summary>
 
     <p>Jeśli prowadzisz własną domenę (albo dynamiczne DNS do domu), różnice są konkretne.</p>
 
@@ -527,7 +728,7 @@ $ORIGIN 2.0.0.0.1.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa.
 7.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0  3600 IN PTR www.przyklad.net.
 </code></pre>
 
-    <p><strong>Reverse DNS jest inny.</strong> W IPv4 odwracasz bajty w <code>in-addr.arpa</code>; w IPv6 odwracasz <em>półbajty</em> (nibble’e) pod <code>ip6.arpa</code> — stąd ta długa nazwa wyżej. RIPE NCC deleguje strefy odwrotne przez obiekty domen z atrybutami <code>nserver:</code>; dla IPv6 delegacja idzie po prefiksie (RFC 8501). Uwaga praktyczna z RFC 8501: jeśli chcesz sam serwować własną strefę odwrotną w domu, twój router musi przyjmować ruch DNS z internetu — a zgodny z RFC 6092 blokuje go domyślnie, więc zwykle to ISP serwuje PTR za ciebie lub działa jako secondary.</p>
+    <p><strong>Reverse DNS jest inny.</strong> W IPv4 odwracasz bajty w <code>in-addr.arpa</code>; w IPv6 odwracasz <em>półbajty</em> (nibble’e) pod <code>ip6.arpa</code> — stąd ta długa nazwa wyżej: 32 etykiety zamiast czterech. RIPE NCC deleguje strefy odwrotne przez obiekty domen z atrybutami <code>nserver:</code>; dla IPv6 delegacja idzie po prefiksie (RFC 8501). Uwaga praktyczna z RFC 8501: jeśli chcesz sam serwować własną strefę odwrotną w domu, twój router musi przyjmować ruch DNS z internetu — a zgodny z RFC 6092 blokuje go domyślnie, więc zwykle to ISP serwuje PTR za ciebie lub działa jako secondary.</p>
 
     <p><strong>Dynamiczny prefiks to główny ból.</strong> Dostawca może zmieniać ci prefiks (renumeracja opisana jako realny problem operacyjny w RFC 9096, które zaleca routerom krótkie czasy życia adresów — 45 min preferowane / 90 min ważne — i stabilny identyfikator IAID). W praktyce oznacza to: <strong>nie fundamentuj usług na stałym adresie z prefiksu ISP</strong>. Schemat, który się broni: stała część lokalna (interfejs hosta) + aktualizowany rekord AAAA przez dynamiczne DNS, gdy prefiks się zmienia; jest to utarta praktyka, choć nie znalazłem dla niej jednego kanonicznego źródła normatywnego. Klasyczny błąd: dodać AAAA zanim zapora wpuści ruch — wtedy klienci dual-stack próbują IPv6, czekają i wracają do IPv4 (mechanizm opisany w RFC 8305; nazwanie tego „częstym błędem” to mój wniosek).</p>
 
@@ -535,16 +736,14 @@ $ORIGIN 2.0.0.0.1.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa.
 
   </details>
 
-  <h2 id="dlaczego-to-nie-tylko-twj-problem">5. Dlaczego to nie tylko twój problem</h2>
-
-  <p>Urządzenie z publicznym adresem, fabrycznym hasłem i bez zapory może posłużyć do ataku na innych. Z takich urządzeń, jeszcze po IPv4, zbudowano botnet Mirai, który w 2016 roku wyłączył między innymi GitHub, Twittera i Netflixa.</p>
-
   <details>
     <summary>Dla dociekliwych: jak działał Mirai i kto w Polsce dostaje zgłoszenie</summary>
 
     <p>Urządzenie z publicznym adresem, domyślnym hasłem i bez zapory nie jest „tylko twoim problemem”: staje się gotowym węzłem w cudzej armii. Mechanizm znamy z IPv4: Mirai skanował internet w poszukiwaniu otwartych portów telnet (23/2323) i logował się 60+ fabrycznymi hasłami; z takiej armady zbudowano atak 620 Gbit/s na Krebsa (20.09.2016) i atak na Dyn (21.10.2016), który wyłączył m.in. GitHub, Twittera i Netflixa. W IPv6 nie ma skanowania całego internetu z pliku — ale nie potrzeba go, jeśli adres wycieknie przez DNS albo urządzenie samo się „ogłasza”.</p>
 
     <p>Jak to wygląda od strony służb w Polsce — trzeźwo, na podstawie raportu CERT Polska 2024: system n6 wysyła automatyczne powiadomienia o zagrożeniach dotyczących zgłoszonych zakresów sieci, a gdy jedyną wskazówką jest adres IP urządzenia, powiadomienia idą według danych z bazy RIPE — czyli najpierw do operatora/właściciela zakresu, nie prosto do abonenta. Tyle mówią źródła: nie znalazłem w nich opisanego przypadku kontaktu policji z domowym użytkownikiem — i nie będę go wymyślał. Ryzyka prawne oceniaj u źródła, ale techniczne minimum jest jedno: zapora, aktualne hasła, świadomość wycieków.</p>
+
+    <p>Według raportu n6 „w sposób automatyczny wysyła powiadomienia o zagrożeniach dot. wcześniej zgłoszonych zakresów sieci”. To, czy dowie się o nich abonent, zależy potem od procedur operatora; to mój wniosek.</p>
 
   </details>
 
@@ -591,6 +790,9 @@ $ORIGIN 2.0.0.0.1.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa.
       <li>Forum Netia („Krótko, nie.”) — https://forum.mediaswiat.pl/viewtopic.php?t=11275 [opinia forumowicza]</li>
       <li>Plus, forum społeczności — https://plusforum.pl/viewtopic.php?t=27120 [opinia społeczności; brak oficjalnego komunikatu]</li>
       <li>test-ipv6.com — https://test-ipv6.com/ [fakt o teście]</li>
+      <li>Wikipedia, „World IPv6 Launch Day” i „IPv4 address exhaustion” (daty uruchomień, wyczerpanie pul IANA i RIPE): https://en.wikipedia.org/wiki/World_IPv6_Day_and_World_IPv6_Launch_Day i https://en.wikipedia.org/wiki/IPv4_address_exhaustion [fakt, źródło wtórne]</li>
+      <li>Rye, Levin, Beverly, „Where Have All the Firewalls Gone? Security Consequences of Residential IPv6 Transition” (2025, liczby z wersji 2 z 2026 r.): https://arxiv.org/abs/2509.04792 [fakt o treści badania, ze streszczenia]</li>
+      <li>Wątki o Vectrze i INEA: forum.mediaswiat.pl/viewtopic.php?p=229639 i wykop.pl/wpis/78674673 [opinie uczestników, nie oficjalne]</li>
     </ol>
 
   </details>
@@ -606,7 +808,7 @@ $ORIGIN 2.0.0.0.1.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa.
   <ul class="rrssb-buttons clearfix">
     
       <li class="rrssb-email">
-        <a href="mailto:?subject=Masz publiczny adres IPv6 i nie wiesz o tym. Poradnik: sprawdź i zabezpiecz&body=https://blog.ww86.eu/preview/pr-3/pl/hardware/2026/11/24/ipv6-public-address-check-and-secure.html" data-proofer-ignore>
+        <a href="mailto:?subject=Masz publiczny adres IPv6 i nikt ci o tym nie powiedział&body=https://blog.ww86.eu/preview/pr-3/pl/hardware/2026/11/24/ipv6-public-address-check-and-secure.html" data-proofer-ignore>
           <span class="rrssb-icon">
             <svg xmlns="https://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28">
               <path d="M20.11 26.147c-2.335 1.05-4.36 1.4-7.124 1.4C6.524 27.548.84 22.916.84 15.284.84 7.343 6.602.45 15.4.45c6.854 0 11.8 4.7 11.8 11.252 0 5.684-3.193 9.265-7.398 9.3-1.83 0-3.153-.934-3.347-2.997h-.077c-1.208 1.986-2.96 2.997-5.023 2.997-2.532 0-4.36-1.868-4.36-5.062 0-4.75 3.503-9.07 9.11-9.07 1.713 0 3.7.4 4.6.972l-1.17 7.203c-.387 2.298-.115 3.3 1 3.4 1.674 0 3.774-2.102 3.774-6.58 0-5.06-3.27-8.994-9.304-8.994C9.05 2.87 3.83 7.545 3.83 14.97c0 6.5 4.2 10.2 10 10.202 1.987 0 4.09-.43 5.647-1.245l.634 2.22zM16.647 10.1c-.31-.078-.7-.155-1.207-.155-2.572 0-4.596 2.53-4.596 5.53 0 1.5.7 2.4 1.9 2.4 1.44 0 2.96-1.83 3.31-4.088l.592-3.72z"
@@ -619,7 +821,7 @@ $ORIGIN 2.0.0.0.1.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa.
     
     
       <li class="rrssb-facebook">
-        <a href="https://www.facebook.com/sharer/sharer.php?u=https://blog.ww86.eu/preview/pr-3/pl/hardware/2026/11/24/ipv6-public-address-check-and-secure.html&title=Masz publiczny adres IPv6 i nie wiesz o tym. Poradnik: sprawdź i zabezpiecz" class="popup">
+        <a href="https://www.facebook.com/sharer/sharer.php?u=https://blog.ww86.eu/preview/pr-3/pl/hardware/2026/11/24/ipv6-public-address-check-and-secure.html&title=Masz publiczny adres IPv6 i nikt ci o tym nie powiedział" class="popup">
           <span class="rrssb-icon">
             <svg xmlns="https://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid" width="29" height="29" viewBox="0 0 29 29"><path d="M26.4 0H2.6C1.714 0 0 1.715 0 2.6v23.8c0 .884 1.715 2.6 2.6 2.6h12.393V17.988h-3.996v-3.98h3.997v-3.062c0-3.746 2.835-5.97 6.177-5.97 1.6 0 2.444.173 2.845.226v3.792H21.18c-1.817 0-2.156.9-2.156 2.168v2.847h5.045l-.66 3.978h-4.386V29H26.4c.884 0 2.6-1.716 2.6-2.6V2.6c0-.885-1.716-2.6-2.6-2.6z"
               class="cls-2" fill-rule="evenodd"/></svg>
@@ -630,7 +832,7 @@ $ORIGIN 2.0.0.0.1.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa.
     
     
       <li class="rrssb-twitter">
-        <a href="https://twitter.com/share?url=https://blog.ww86.eu/preview/pr-3/pl/hardware/2026/11/24/ipv6-public-address-check-and-secure.html&text=Masz publiczny adres IPv6 i nie wiesz o tym. Poradnik: sprawdź i zabezpiecz"
+        <a href="https://twitter.com/share?url=https://blog.ww86.eu/preview/pr-3/pl/hardware/2026/11/24/ipv6-public-address-check-and-secure.html&text=Masz publiczny adres IPv6 i nikt ci o tym nie powiedział"
         class="popup">
           <span class="rrssb-icon"><svg xmlns="https://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28"><path d="M24.253 8.756C24.69 17.08 18.297 24.182 9.97 24.62c-3.122.162-6.22-.646-8.86-2.32 2.702.18 5.375-.648 7.507-2.32-2.072-.248-3.818-1.662-4.49-3.64.802.13 1.62.077 2.4-.154-2.482-.466-4.312-2.586-4.412-5.11.688.276 1.426.408 2.168.387-2.135-1.65-2.73-4.62-1.394-6.965C5.574 7.816 9.54 9.84 13.802 10.07c-.842-2.738.694-5.64 3.434-6.48 2.018-.624 4.212.043 5.546 1.682 1.186-.213 2.318-.662 3.33-1.317-.386 1.256-1.248 2.312-2.4 2.942 1.048-.106 2.07-.394 3.02-.85-.458 1.182-1.343 2.15-2.48 2.71z"/></svg></span>
           <span class="rrssb-text">twitter</span>
@@ -652,7 +854,7 @@ $ORIGIN 2.0.0.0.1.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa.
     
     
       <li class="rrssb-reddit">
-        <a href="https://www.reddit.com/submit?url=https://blog.ww86.eu/preview/pr-3/pl/hardware/2026/11/24/ipv6-public-address-check-and-secure.html&title=Masz publiczny adres IPv6 i nie wiesz o tym. Poradnik: sprawdź i zabezpiecz" target="_blank">
+        <a href="https://www.reddit.com/submit?url=https://blog.ww86.eu/preview/pr-3/pl/hardware/2026/11/24/ipv6-public-address-check-and-secure.html&title=Masz publiczny adres IPv6 i nikt ci o tym nie powiedział" target="_blank">
           <span class="rrssb-icon">
             <svg xmlns="https://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28">
               <path d="M11.794 15.316c0-1.03-.835-1.895-1.866-1.895-1.03 0-1.893.866-1.893 1.896s.863 1.9 1.9 1.9c1.023-.016 1.865-.916 1.865-1.9zM18.1 13.422c-1.03 0-1.895.864-1.895 1.895 0 1 .9 1.9 1.9 1.865 1.03 0 1.87-.836 1.87-1.865-.006-1.017-.875-1.917-1.875-1.895zM17.527 19.79c-.678.68-1.826 1.007-3.514 1.007h-.03c-1.686 0-2.834-.328-3.51-1.005-.264-.265-.693-.265-.958 0-.264.265-.264.7 0 1 .943.9 2.4 1.4 4.5 1.402.005 0 0 0 0 0 .005 0 0 0 0 0 2.066 0 3.527-.46 4.47-1.402.265-.264.265-.693.002-.958-.267-.334-.688-.334-.988-.043z"
@@ -728,7 +930,7 @@ $ORIGIN 2.0.0.0.1.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa.
 
           
           <div class="author row">
-            <img class="col-xs-4 col-sm-3 col-md-2" src="/preview/pr-3/img/author.png?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" alt="Me" />
+            <img class="col-xs-4 col-sm-3 col-md-2" src="/preview/pr-3/img/author.png?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1" alt="Me" />
             <p class="col-xs-8 col-sm-9 col-md-10">
               Waldemar Wosiński - Scala & Big Data engineer, father and motorcyclist ;)
             </p>
@@ -750,7 +952,7 @@ $ORIGIN 2.0.0.0.1.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa.
     
     <li><a href="https://github.com/kastoestoramadus" target="_blank"><i class="fa fa-github fa-fw"></i></a></li>
     
-    <li><a href="/preview/pr-3/feed.xml?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1" target="_blank"><i class="fa fa-rss fa-fw"></i></a></li>
+    <li><a href="/preview/pr-3/feed.xml?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1" target="_blank"><i class="fa fa-rss fa-fw"></i></a></li>
     
     
 </ul>
@@ -808,7 +1010,7 @@ $(window).scroll(toggleNavCollapse);$(function(){$("a.page-scroll").on("click",f
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/scala.min.js"
           integrity="sha512-QDjsxmhxTkR3eTrb+6avQGa8cm1A7MjYAt8kslf2yXKJpdpNtMcEF6l5SrCoeVzsJbUyR1j1y4ofU+QSLi0QXg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <!-- highlight.js has no HOCON grammar, this one registers `hocon` and `conf` -->
-  <script src="/preview/pr-3/js/highlight-hocon.js?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1"></script>
+  <script src="/preview/pr-3/js/highlight-hocon.js?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1"></script>
   <script>
     hljs.highlightAll();
   </script>
@@ -823,7 +1025,7 @@ $(window).scroll(toggleNavCollapse);$(function(){$("a.page-scroll").on("click",f
 
   <!-- Share buttons Start -->
 
-  <script src="/preview/pr-3/js/rrssb.min.js?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1"></script>
+  <script src="/preview/pr-3/js/rrssb.min.js?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1"></script>
 
   <!-- Share buttons End -->
 
@@ -834,7 +1036,7 @@ $(window).scroll(toggleNavCollapse);$(function(){$("a.page-scroll").on("click",f
 <script>
 function addTohistory() {
   if (!window.location.host.startsWith("127.0.0.1")) {
-    history.pushState({}, 'Masz publiczny adres IPv6 i nie wiesz o tym. Poradnik: sprawdź i zabezpiecz', 'https://blog.ww86.eu/preview/pr-3/pl/hardware/2026/11/24/ipv6-public-address-check-and-secure.html');
+    history.pushState({}, 'Masz publiczny adres IPv6 i nikt ci o tym nie powiedział', 'https://blog.ww86.eu/preview/pr-3/pl/hardware/2026/11/24/ipv6-public-address-check-and-secure.html');
   }
 }
 </script>
@@ -846,11 +1048,11 @@ function addTohistory() {
 
 
     
-      <script src="/preview/pr-3/js/post-language-switch.js?preview=567168d903b5e071d04dc72b3f29295237801b5c-52385221518-1"></script>
+      <script src="/preview/pr-3/js/post-language-switch.js?preview=b3a5cbf259796f873e08470a25b826be9f566a5d-52387623668-1"></script>
     
 
-  <aside id="preview-status" aria-label="Pull request preview" data-revision="567168d903b5e071d04dc72b3f29295237801b5c" data-repository="kastoestoramadus/blog-src" data-pr="3">
-  <span>Preview PR #3 · revision 567168d</span>
+  <aside id="preview-status" aria-label="Pull request preview" data-revision="b3a5cbf259796f873e08470a25b826be9f566a5d" data-repository="kastoestoramadus/blog-src" data-pr="3">
+  <span>Preview PR #3 · revision b3a5cbf</span>
   <span id="preview-freshness" role="status">Freshness not checked (JavaScript required).</span>
   <button type="button" id="preview-refresh" hidden>Refresh preview</button>
 </aside>
