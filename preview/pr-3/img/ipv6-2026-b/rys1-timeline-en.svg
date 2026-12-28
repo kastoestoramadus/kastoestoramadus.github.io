@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" font-family="sans-serif" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" font-family="sans-serif" font-size="14">
   <title>Share of users with IPv6: Poland vs Western Europe (APNIC Labs)</title>
   <desc>Line chart 2013-2026: Poland 0-19.7%, Belgium 5.1-71.5%, Germany 4.9-72.5%, France 5.2-85.8%.</desc>
   <!-- grid -->
@@ -37,11 +37,11 @@
     <circle cx="750" cy="74"  r="4" fill="#5cb85c"/>
   </g>
   <g font-weight="bold">
-    <text x="742" y="286" fill="#d9534f" text-anchor="end">Poland 19.7%</text>
-    <text x="742" y="110" fill="#4f8ef7" text-anchor="end">Belgium 71.5%</text>
-    <text x="742" y="152" fill="#f0ad4e" text-anchor="end">Germany 72.5%</text>
-    <text x="742" y="58"  fill="#5cb85c" text-anchor="end">France 85.8%</text>
+    <text x="760" y="299" fill="#d9534f" text-anchor="start">Poland 19.7%</text>
+    <text x="760" y="134" fill="#4f8ef7" text-anchor="start">Belgium 71.5%</text>
+    <text x="760" y="116" fill="#f0ad4e" text-anchor="start">Germany 72.5%</text>
+    <text x="760" y="79"  fill="#5cb85c" text-anchor="start">France 85.8%</text>
   </g>
-  <text x="390" y="34" fill="#9a9a9a" text-anchor="middle" font-size="16">Users able to use IPv6 (30-day average, APNIC Labs)</text>
-  <text x="390" y="408" fill="#9a9a9a" text-anchor="middle" font-size="12">Data: data1.labs.apnic.net/v6stats/v6economy/ (retrieved 2026-10-23); own chart, blog licence</text>
+  <text x="440" y="34" fill="#9a9a9a" text-anchor="middle" font-size="16">Users able to use IPv6 (30-day average, APNIC Labs)</text>
+  <text x="440" y="408" fill="#9a9a9a" text-anchor="middle" font-size="12">Data: data1.labs.apnic.net/v6stats/v6economy/ (retrieved 2026-10-23); own chart, blog licence</text>
 </svg>
