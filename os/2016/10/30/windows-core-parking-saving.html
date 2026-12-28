@@ -28,7 +28,9 @@
   <meta name="description" content="Blog of Waldemar Wosiński, a Scala & Big Data engineer from Warsaw: software development, hardware, operating systems and work life.">
   <meta name="author" content="Waldemar Wosiński">
   <meta name="keywords" content="scala, hocon, big data, software development, hardware, operating systems, waldemar wosinski">
-  <link rel="canonical" href="/os/2016/10/30/windows-core-parking-saving.html">
+  <link rel="canonical" href="/os/2016/10/30/windows-core-parking-saving.html"><link rel="alternate" hreflang="en" href="https://blog.ww86.eu/os/2016/10/30/windows-core-parking-saving.html">
+  <link rel="alternate" hreflang="pl" href="https://blog.ww86.eu/pl/os/2016/10/30/windows-core-parking-saving.html">
+  <link rel="alternate" hreflang="x-default" href="https://blog.ww86.eu/os/2016/10/30/windows-core-parking-saving.html">
   <title>{ IT blog - Waldemar Wosiński } | Saving laptop battery on multi-core CPUs</title>
 
   <!-- Bootstrap Core CSS -->
@@ -208,49 +210,57 @@
           <div style="text-align: left">
 
           
+            <nav class="post-language-switch" aria-label="Language / Język"><a href="#english" lang="en" hreflang="en" data-post-title="Saving laptop battery on multi-core CPUs">English</a>
+  <a href="/pl/os/2016/10/30/windows-core-parking-saving.html" lang="pl" hreflang="pl" data-post-title="Oszczędzanie baterii laptopa na wielordzeniowych procesorach">Polski</a></nav>
 
-          <h2 id="who-can-benefit-from-this-article">Who can benefit from this article</h2>
-<p>You have a multi-core x86 CPU (most Intel and AMD CPUs), Windows 7 or newer, and you are not happy with your battery life.</p>
+          
 
-<p>With the settings below I got 60% battery savings without losing any responsiveness. The article is written for power users.</p>
+          <div id="english" class="post-language" lang="en">
 
-<h2 id="why-the-battery-drains-so-fast">Why the battery drains so fast</h2>
-<p>What you need to know:</p>
-<ul>
-  <li>x86 CPUs spread work evenly across cores, and all cores run at the same frequency.</li>
-  <li>Responsiveness means having a core ready to work at the highest frequency. Even when the workload is light, the CPU keeps a lot of spare power in case a short, intensive task comes. That’s what makes the machine feel fast.</li>
-  <li>By default, all cores are active all the time.</li>
-</ul>
+  <p><strong>TLDR:</strong> On a multi-core Windows laptop, core parking can cut battery drain by up to 60% without losing responsiveness. Two hidden power-plan settings - core parking min cores and max cores - are enough; the commands below unhide and set them.</p>
 
-<p>As a result, battery power is wasted. There are three mechanisms against it:</p>
-<ol>
-  <li>Core parking - switch cores off when CPU usage is low and back on when the load stays high.</li>
-  <li>Frequency scaling policies - keep the frequency as low as possible without losing responsiveness. There is no universal optimum: some policies give you more “instant power”, others save more battery.</li>
-  <li>Switching cores or CPUs off permanently - in the BIOS or in the OS.</li>
-</ol>
+  <h2 id="who-can-benefit-from-this-article">Who can benefit from this article</h2>
+  <p>You have a multi-core x86 CPU (most Intel and AMD CPUs), Windows 7 or newer, and you are not happy with your battery life.</p>
 
-<p><strong>Switching cores off</strong> didn’t work for me at all, I think it’s a bug (ThinkPad W540, Windows 10).</p>
+  <p>With the settings below I got 60% battery savings without losing any responsiveness. The article is written for power users.</p>
 
-<p><strong>Frequency scaling</strong> gives you a lot to tune, but it doesn’t switch unused cores off. During a big single-threaded task all cores but one do nothing and still consume a lot of power.</p>
+  <h2 id="why-the-battery-drains-so-fast">Why the battery drains so fast</h2>
+  <p>What you need to know:</p>
+  <ul>
+    <li>x86 CPUs spread work evenly across cores, and all cores run at the same frequency.</li>
+    <li>Responsiveness means having a core ready to work at the highest frequency. Even when the workload is light, the CPU keeps a lot of spare power in case a short, intensive task comes. That’s what makes the machine feel fast.</li>
+    <li>By default, all cores are active all the time.</li>
+  </ul>
 
-<p><strong>Core parking</strong> is, in theory, the best solution. It got a bad reputation after the premiere of Windows 7: it was too aggressive and people reported slowdowns at the worst moments. That’s why it is disabled by default. Below I show how to set it up for everyday use. If you have an Intel Skylake (or newer) CPU, skip my solution - there is a better one for you.</p>
+  <p>As a result, battery power is wasted. There are three mechanisms against it:</p>
+  <ol>
+    <li>Core parking - switch cores off when CPU usage is low and back on when the load stays high.</li>
+    <li>Frequency scaling policies - keep the frequency as low as possible without losing responsiveness. There is no universal optimum: some policies give you more “instant power”, others save more battery.</li>
+    <li>Switching cores or CPUs off permanently - in the BIOS or in the OS.</li>
+  </ol>
 
-<h2 id="core-parking-settings">Core parking settings</h2>
-<p>Each Windows power plan gets different settings:</p>
-<ol>
-  <li>Power saver - big savings, big sacrifices</li>
-  <li>Balanced - the default and recommended plan</li>
-  <li>High performance - no sacrifices, no savings</li>
-</ol>
+  <p><strong>Switching cores off</strong> didn’t work for me at all, I think it’s a bug (ThinkPad W540, Windows 10).</p>
 
-<p>Core parking has many parameters, but two are enough:</p>
-<ul>
-  <li><em>Processor performance core parking min cores</em> - how many cores are never parked,</li>
-  <li><em>Processor performance core parking max cores</em> - how many cores can be active at most. It works well as a replacement for switching cores off.</li>
-</ul>
+  <p><strong>Frequency scaling</strong> gives you a lot to tune, but it doesn’t switch unused cores off. During a big single-threaded task all cores but one do nothing and still consume a lot of power.</p>
 
-<p>All core parking parameters with their GUIDs:</p>
-<pre><code class="language-plaintext">0cc5b647-c1df-4637-891a-dec35c318583	Processor performance core parking min cores
+  <p><strong>Core parking</strong> is, in theory, the best solution. It got a bad reputation after the premiere of Windows 7: it was too aggressive and people reported slowdowns at the worst moments. That’s why it is disabled by default. Below I show how to set it up for everyday use. If you have an Intel Skylake (or newer) CPU, skip my solution - there is a better one for you.</p>
+
+  <h2 id="core-parking-settings">Core parking settings</h2>
+  <p>Each Windows power plan gets different settings:</p>
+  <ol>
+    <li>Power saver - big savings, big sacrifices</li>
+    <li>Balanced - the default and recommended plan</li>
+    <li>High performance - no sacrifices, no savings</li>
+  </ol>
+
+  <p>Core parking has many parameters, but two are enough:</p>
+  <ul>
+    <li><em>Processor performance core parking min cores</em> - how many cores are never parked,</li>
+    <li><em>Processor performance core parking max cores</em> - how many cores can be active at most. It works well as a replacement for switching cores off.</li>
+  </ul>
+
+  <p>All core parking parameters with their GUIDs:</p>
+  <pre><code class="language-plaintext">0cc5b647-c1df-4637-891a-dec35c318583	Processor performance core parking min cores
 1299023c-bc28-4f0a-81ec-d3295a8d815d	Processor performance core parking over utilization history decrease factor
 2ddd5a84-5a71-437e-912a-db0b8c788732	Processor performance core parking increase time
 447235c7-6a8d-4cc0-8e24-9eaf70b96e2b	Processor performance core parking parked performance state
@@ -268,26 +278,26 @@ dfd10d17-d5eb-45dd-877a-9a34ddd15c82	Processor performance core parking decrease
 e70867f1-fa2f-4f4e-aea1-4d8a0ba23b20	Processor performance core parking affinity weighting
 ea062031-0e34-4ff1-9b6d-eb1059334028	Processor performance core parking max cores
 </code></pre>
-<p>Both are hidden. To show them in the advanced power plan settings, run:</p>
-<pre><code class="language-plaintext">powercfg -attributes SUB_PROCESSOR 0cc5b647-c1df-4637-891a-dec35c318583 -ATTRIB_HIDE
+  <p>Both are hidden. To show them in the advanced power plan settings, run:</p>
+  <pre><code class="language-plaintext">powercfg -attributes SUB_PROCESSOR 0cc5b647-c1df-4637-891a-dec35c318583 -ATTRIB_HIDE
 powercfg -attributes SUB_PROCESSOR ea062031-0e34-4ff1-9b6d-eb1059334028 -ATTRIB_HIDE
 </code></pre>
-<p>Then set them for battery mode in each plan (in percent; on my 4-core CPU one physical core is 25%):</p>
-<ul>
-  <li>Power saver - min cores: 25%, max cores: 25%. For the biggest battery savings.</li>
-  <li>Balanced - min cores: 25%, max cores: 50%. This should be your default plan.</li>
-  <li>High performance - min cores: 100%, max cores: 0%. A quick way to bypass core parking.</li>
-</ul>
+  <p>Then set them for battery mode in each plan (in percent; on my 4-core CPU one physical core is 25%):</p>
+  <ul>
+    <li>Power saver - min cores: 25%, max cores: 25%. For the biggest battery savings.</li>
+    <li>Balanced - min cores: 25%, max cores: 50%. This should be your default plan.</li>
+    <li>High performance - min cores: 100%, max cores: 0%. A quick way to bypass core parking.</li>
+  </ul>
 
-<p><img src="https://bitsum.com/images/parking_in_power_profile_settings.png" alt="Windows Power Options dialog with the core parking min cores setting" class="img-responsive" /></p>
+  <p><img src="https://bitsum.com/images/parking_in_power_profile_settings.png" alt="Windows Power Options dialog with the core parking min cores setting" class="img-responsive" /></p>
 
-<p>There are more flexible core parking settings I haven’t had time to explore. It should be possible to keep all cores at hand: wake them up under a heavy workload and park them the rest of the time. That would be the best solution.</p>
+  <p>There are more flexible core parking settings I haven’t had time to explore. It should be possible to keep all cores at hand: wake them up under a heavy workload and park them the rest of the time. That would be the best solution.</p>
 
-<h2 id="fyi">FYI</h2>
-<p>In the power saver plan I also changed the scaling policy from rocket to ideal. It raises the frequency much faster, which is a good idea when only one core is active (the default is very conservative). You get responsiveness at low workloads - that is most of the time, apart from gaming and some development tasks - for a minimal price.</p>
+  <h2 id="fyi">FYI</h2>
+  <p>In the power saver plan I also changed the scaling policy from rocket to ideal. It raises the frequency much faster, which is a good idea when only one core is active (the default is very conservative). You get responsiveness at low workloads - that is most of the time, apart from gaming and some development tasks - for a minimal price.</p>
 
-<p>To unhide the scaling policy settings (play with caution):</p>
-<pre><code class="language-plaintext">powercfg -attributes SUB_PROCESSOR 06cadf0e-64ed-448a-8927-ce7bf90eb35d -ATTRIB_HIDE
+  <p>To unhide the scaling policy settings (play with caution):</p>
+  <pre><code class="language-plaintext">powercfg -attributes SUB_PROCESSOR 06cadf0e-64ed-448a-8927-ce7bf90eb35d -ATTRIB_HIDE
 powercfg -attributes SUB_PROCESSOR 12a0ab44-fe28-4fa9-b3bd-4b64f44960a6 -ATTRIB_HIDE
 powercfg -attributes SUB_PROCESSOR 40fbefc7-2e9d-4d25-a185-0cfd8574bac6 -ATTRIB_HIDE
 powercfg -attributes SUB_PROCESSOR 4b92d758-5a24-4851-a470-815d78aee119 -ATTRIB_HIDE
@@ -301,7 +311,109 @@ powercfg -attributes SUB_PROCESSOR bc5038f7-23e0-4960-96da-33abaf5935ec -ATTRIB_
 powercfg -attributes SUB_PROCESSOR 893dee8e-2bef-41e0-89c6-b55d0929964c -ATTRIB_HIDE
 </code></pre>
 
-<p>Smartphones with ARM big.LITTLE CPUs don’t have this problem: they can spread tasks unevenly between big and small cores.</p>
+  <p>Smartphones with ARM big.LITTLE CPUs don’t have this problem: they can spread tasks unevenly between big and small cores.</p>
+
+</div>
+
+<div id="polski" class="post-language" lang="pl">
+
+  <p><strong>TLDR:</strong> Na wielordzeniowym laptopie z Windowsem parking rdzeni może zmniejszyć zużycie baterii nawet o 60% bez utraty responsywności. Wystarczą dwa ukryte ustawienia planu zasilania - core parking min cores i core parking max cores; polecenia poniżej odsłaniają je i ustawiają.</p>
+
+  <h2 id="kto-moe-skorzysta-z-tego-artykuu">Kto może skorzystać z tego artykułu</h2>
+  <p>Masz wielordzeniowy procesor x86 (większość procesorów Intela i AMD), Windowsa 7 lub nowszego i nie jesteś zadowolony z czasu pracy na baterii.</p>
+
+  <p>Z ustawieniami poniżej uzyskałem 60% oszczędności baterii bez utraty responsywności. Artykuł jest pisany dla zaawansowanych użytkowników.</p>
+
+  <h2 id="dlaczego-bateria-tak-szybko-si-rozadowuje">Dlaczego bateria tak szybko się rozładowuje</h2>
+  <p>Co musisz wiedzieć:</p>
+  <ul>
+    <li>Procesory x86 rozkładają pracę równomiernie na rdzenie i wszystkie rdzenie pracują z tą samą częstotliwością.</li>
+    <li>Responsywność oznacza posiadanie rdzenia gotowego do pracy z najwyższą częstotliwością. Nawet przy lekkim obciążeniu procesor trzyma duży zapas mocy na wypadek krótkiego, intensywnego zadania. To sprawia, że maszyna wydaje się szybka.</li>
+    <li>Domyślnie wszystkie rdzenie są aktywne przez cały czas.</li>
+  </ul>
+
+  <p>W efekcie energia baterii jest marnowana. Są trzy mechanizmy, żeby temu zaradzić:</p>
+  <ol>
+    <li>Parking rdzeni (core parking) - wyłączanie rdzeni, gdy użycie procesora jest niskie, i włączanie ich z powrotem, gdy obciążenie utrzymuje się na wysokim poziomie.</li>
+    <li>Polityki skalowania częstotliwości - utrzymywanie częstotliwości tak nisko, jak to możliwe, bez utraty responsywności. Nie ma uniwersalnego optimum: niektóre polityki dają więcej „chwilowej mocy”, inne bardziej oszczędzają baterię.</li>
+    <li>Trwałe wyłączanie rdzeni lub procesorów - w BIOS-ie albo w systemie operacyjnym.</li>
+  </ol>
+
+  <p><strong>Wyłączanie rdzeni</strong> w ogóle u mnie nie zadziałało; myślę, że to błąd (ThinkPad W540, Windows 10).</p>
+
+  <p><strong>Skalowanie częstotliwości</strong> daje dużo do strojenia, ale nie wyłącza nieużywanych rdzeni. Podczas dużego zadania jednowątkowego wszystkie rdzenie poza jednym nic nie robią, a nadal pobierają sporo mocy.</p>
+
+  <p><strong>Parking rdzeni</strong> jest teoretycznie najlepszym rozwiązaniem. Zdobył złą sławę po premierze Windowsa 7: był zbyt agresywny i ludzie zgłaszali spowolnienia w najgorszych momentach. Dlatego jest domyślnie wyłączony. Poniżej pokazuję, jak ustawić go do codziennego użytku. Jeśli masz procesor Intel Skylake (lub nowszy), pomiń moje rozwiązanie – jest dla ciebie lepsze rozwiązanie.</p>
+
+  <h2 id="ustawienia-parkingu-rdzeni">Ustawienia parkingu rdzeni</h2>
+  <p>Każdy plan zasilania Windowsa ma osobne ustawienia:</p>
+  <ol>
+    <li>Oszczędzanie energii - duże oszczędności, duże poświęcenia</li>
+    <li>Zrównoważony - plan domyślny i polecany</li>
+    <li>Wysoka wydajność - bez poświęceń, bez oszczędności</li>
+  </ol>
+
+  <p>Parking rdzeni ma wiele parametrów, ale dwa wystarczą:</p>
+  <ul>
+    <li><em>Processor performance core parking min cores</em> - ile rdzeni nigdy nie jest parkowanych,</li>
+    <li><em>Processor performance core parking max cores</em> - maksymalna liczba rdzeni, które mogą być aktywne. Dobrze zastępuje wyłączanie rdzeni.</li>
+  </ul>
+
+  <p>Wszystkie parametry parkingu rdzeni z ich GUID-ami:</p>
+  <pre><code class="language-plaintext">0cc5b647-c1df-4637-891a-dec35c318583	Processor performance core parking min cores
+1299023c-bc28-4f0a-81ec-d3295a8d815d	Processor performance core parking over utilization history decrease factor
+2ddd5a84-5a71-437e-912a-db0b8c788732	Processor performance core parking increase time
+447235c7-6a8d-4cc0-8e24-9eaf70b96e2b	Processor performance core parking parked performance state
+5b33697b-e89d-4d38-aa46-9e7dfb7cd2f9	Processor performance core parking affinity history threshold
+68dd2f27-a4ce-4e11-8487-3794e4135dfa	Processor performance core parking decrease threshold
+71021b41-c749-4d21-be74-a00f335d582b	Processor performance core parking decrease policy
+8809c2d8-b155-42d4-bcda-0d345651b1db	Processor performance core parking over utilization weighting
+8f7b45e3-c393-480a-878c-f67ac3d07082	Processor performance core parking affinity history decrease factor
+943c8cb6-6f93-4227-ad87-e9a3feec08d1	Processor performance core parking over utilization threshold
+9ac18e92-aa3c-4e27-b307-01ae37307129	Processor performance core parking over utilization history threshold
+a55612aa-f624-42c6-a443-7397d064c04f	Processor performance core parking core override
+c7be0679-2817-4d69-9d02-519a537ed0c6	Processor performance core parking increase policy
+df142941-20f3-4edf-9a4a-9c83d3d717d1	Processor performance core parking increase threshold
+dfd10d17-d5eb-45dd-877a-9a34ddd15c82	Processor performance core parking decrease time
+e70867f1-fa2f-4f4e-aea1-4d8a0ba23b20	Processor performance core parking affinity weighting
+ea062031-0e34-4ff1-9b6d-eb1059334028	Processor performance core parking max cores
+</code></pre>
+  <p>Oba są ukryte. Żeby je pokazać w zaawansowanych ustawieniach planu zasilania, uruchom:</p>
+  <pre><code class="language-plaintext">powercfg -attributes SUB_PROCESSOR 0cc5b647-c1df-4637-891a-dec35c318583 -ATTRIB_HIDE
+powercfg -attributes SUB_PROCESSOR ea062031-0e34-4ff1-9b6d-eb1059334028 -ATTRIB_HIDE
+</code></pre>
+  <p>Potem ustaw je dla trybu baterii w każdym planie (w procentach; na moim 4-rdzeniowym CPU jeden fizyczny rdzeń to 25%):</p>
+  <ul>
+    <li>Oszczędzanie energii - min cores: 25%, max cores: 25%. Dla największych oszczędności baterii.</li>
+    <li>Zrównoważony - min cores: 25%, max cores: 50%. To powinien być twój plan domyślny.</li>
+    <li>Wysoka wydajność - min cores: 100%, max cores: 0%. Szybki sposób na ominięcie parkingu rdzeni.</li>
+  </ul>
+
+  <p><img src="https://bitsum.com/images/parking_in_power_profile_settings.png" alt="Okno dialogowe Opcje zasilania Windowsa z ustawieniem core parking min cores" class="img-responsive" /></p>
+
+  <p>Jest więcej elastycznych ustawień parkingu rdzeni, których nie miałem czasu zbadać. Powinno być możliwe utrzymanie wszystkich rdzeni pod ręką: wybudzać je przy dużym obciążeniu i parkować przez resztę czasu. To byłoby najlepsze rozwiązanie.</p>
+
+  <h2 id="warto-wiedzie">Warto wiedzieć</h2>
+  <p>W planie oszczędzania energii zmieniłem też politykę skalowania z „rocket” na „ideal”. Podnosi częstotliwość dużo szybciej, co jest dobrym pomysłem, gdy aktywny jest tylko jeden rdzeń (domyślna jest bardzo konserwatywna). Dostajesz responsywność przy małych obciążeniach - a to większość czasu, poza grami i niektórymi zadaniami programistycznymi - za minimalną cenę.</p>
+
+  <p>Żeby odsłonić ustawienia polityki skalowania (baw się ostrożnie):</p>
+  <pre><code class="language-plaintext">powercfg -attributes SUB_PROCESSOR 06cadf0e-64ed-448a-8927-ce7bf90eb35d -ATTRIB_HIDE
+powercfg -attributes SUB_PROCESSOR 12a0ab44-fe28-4fa9-b3bd-4b64f44960a6 -ATTRIB_HIDE
+powercfg -attributes SUB_PROCESSOR 40fbefc7-2e9d-4d25-a185-0cfd8574bac6 -ATTRIB_HIDE
+powercfg -attributes SUB_PROCESSOR 4b92d758-5a24-4851-a470-815d78aee119 -ATTRIB_HIDE
+powercfg -attributes SUB_PROCESSOR 7b224883-b3cc-4d79-819f-8374152cbe7c -ATTRIB_HIDE
+powercfg -attributes SUB_PROCESSOR 943c8cb6-6f93-4227-ad87-e9a3feec08d1 -ATTRIB_HIDE
+powercfg -attributes SUB_PROCESSOR be337238-0d82-4146-a960-4f3749d470c7 -ATTRIB_HIDE
+powercfg -attributes SUB_PROCESSOR 5d76a2ca-e8c0-402f-a133-2158492d58ad -ATTRIB_HIDE
+powercfg -attributes SUB_PROCESSOR 465e1f50-b610-473a-ab58-00d1077dc418 -ATTRIB_HIDE
+powercfg -attributes SUB_PROCESSOR 3b04d4fd-1cc7-4f23-ab1c-d1337819c4bb -ATTRIB_HIDE
+powercfg -attributes SUB_PROCESSOR bc5038f7-23e0-4960-96da-33abaf5935ec -ATTRIB_HIDE
+powercfg -attributes SUB_PROCESSOR 893dee8e-2bef-41e0-89c6-b55d0929964c -ATTRIB_HIDE
+</code></pre>
+
+  <p>Smartfony z procesorami ARM big.LITTLE nie mają tego problemu: mogą rozkładać zadania nierównomiernie między dużymi i małymi rdzeniami.</p>
+
+</div>
 
 
           </div>
@@ -617,6 +729,8 @@ function addTohistory() {
 <!-- Javascript End -->
 
 
+    
+      <script src="/js/post-language-switch.js"></script>
     
 
   </body>

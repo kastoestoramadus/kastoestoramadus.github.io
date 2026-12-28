@@ -28,7 +28,9 @@
   <meta name="description" content="Blog of Waldemar Wosiński, a Scala & Big Data engineer from Warsaw: software development, hardware, operating systems and work life.">
   <meta name="author" content="Waldemar Wosiński">
   <meta name="keywords" content="scala, hocon, big data, software development, hardware, operating systems, waldemar wosinski">
-  <link rel="canonical" href="/os/2019/01/22/wsl-linux-windows-marriage.html">
+  <link rel="canonical" href="/os/2019/01/22/wsl-linux-windows-marriage.html"><link rel="alternate" hreflang="en" href="https://blog.ww86.eu/os/2019/01/22/wsl-linux-windows-marriage.html">
+  <link rel="alternate" hreflang="pl" href="https://blog.ww86.eu/pl/os/2019/01/22/wsl-linux-windows-marriage.html">
+  <link rel="alternate" hreflang="x-default" href="https://blog.ww86.eu/os/2019/01/22/wsl-linux-windows-marriage.html">
   <title>{ IT blog - Waldemar Wosiński } | WSL, Hyper-V and Docker after a few days of use</title>
 
   <!-- Bootstrap Core CSS -->
@@ -212,95 +214,200 @@
           <div style="text-align: left">
 
           
+            <nav class="post-language-switch" aria-label="Language / Język"><a href="#english" lang="en" hreflang="en" data-post-title="WSL, Hyper-V and Docker after a few days of use">English</a>
+  <a href="/pl/os/2019/01/22/wsl-linux-windows-marriage.html" lang="pl" hreflang="pl" data-post-title="WSL, Hyper-V i Docker po kilku dniach używania">Polski</a></nav>
 
-          <p><img src="https://fossbytes.com/wp-content/uploads/2016/11/windows-linux.jpg" alt="Windows and Linux mascots holding hands" /></p>
+          
 
-<p>With a new contract I had a chance to set up a complete Windows environment for Scala development. This post lists the pros and cons - no final verdict yet.</p>
+          <div id="english" class="post-language" lang="en">
 
-<h2 id="why-microsofts-os">Why Microsoft’s OS?</h2>
-<ul>
-  <li>Microsoft has changed a lot since it realized it has new, strong competition.</li>
-  <li>Docker is very well integrated - local ports and disk space.</li>
-  <li>Hyper-V comes free with Windows 10 Pro. It’s a type 1 hypervisor with lower CPU overhead than VirtualBox and VMware Workstation (type 2), and a VMware licence costs more than Windows 10 Pro.</li>
-  <li>Drivers work. On Ubuntu the TrackPoint sucks (ThinkPad W540) and the fingerprint reader breaks regularly.</li>
-  <li>A clipboard manager and a sandbox are coming to Windows 10 soon.</li>
-  <li>Across Center, Logitech Flow, Cortana, DirectX etc. aren’t available on Ubuntu.</li>
-</ul>
+  <p><strong>TLDR:</strong> Four days of building a Scala environment on Windows with WSL, Hyper-V and Docker: what works, what hurts. Spoiler: I still stay on raw Ubuntu, but the gap is closing.</p>
 
-<p>Windows is made for a good UI, GNU/Linux for servers, and each sucks at the other’s job. Why not combine the best of both worlds?</p>
+  <p><img src="https://fossbytes.com/wp-content/uploads/2016/11/windows-linux.jpg" alt="Windows and Linux mascots holding hands" /></p>
 
-<h2 id="needs">Needs</h2>
-<ul>
-  <li>Git management</li>
-  <li>An IDE like IntelliJ IDEA</li>
-  <li>sbt and other build tools</li>
-  <li>Running services locally</li>
-  <li>Testing locally</li>
-</ul>
+  <p>With a new contract I had a chance to set up a complete Windows environment for Scala development. This post lists the pros and cons - no final verdict yet.</p>
 
-<h2 id="options">Options</h2>
-<h3 id="vm-on-hyper-v">VM on Hyper-V</h3>
-<p>Why not keep everything in a VM?</p>
+  <h2 id="why-microsofts-os">Why Microsoft’s OS?</h2>
+  <ul>
+    <li>Microsoft has changed a lot since it realized it has new, strong competition.</li>
+    <li>Docker is very well integrated - local ports and disk space.</li>
+    <li>Hyper-V comes free with Windows 10 Pro. It’s a type 1 hypervisor with lower CPU overhead than VirtualBox and VMware Workstation (type 2), and a VMware licence costs more than Windows 10 Pro.</li>
+    <li>Drivers work. On Ubuntu the TrackPoint sucks (ThinkPad W540) and the fingerprint reader breaks regularly.</li>
+    <li>A clipboard manager and a sandbox are coming to Windows 10 soon.</li>
+    <li>Across Center, Logitech Flow, Cortana, DirectX etc. aren’t available on Ubuntu.</li>
+  </ul>
 
-<p><strong>Pros:</strong></p>
-<ul>
-  <li>The hardware is handled by Windows drivers and software.</li>
-  <li>Windows battery management is used.</li>
-  <li>Mouse movement is smooth - Microsoft implemented RDP for Linux guests!</li>
-  <li>From my observation, the CPU overhead is below 2%.</li>
-  <li>Drive passthrough works! NTFS won’t slow you down (at the cost of VM checkpoints).</li>
-</ul>
+  <p>Windows is made for a good UI, GNU/Linux for servers, and each sucks at the other’s job. Why not combine the best of both worlds?</p>
 
-<p><strong>Cons:</strong></p>
-<ul>
-  <li>High memory consumption, 32 GB is nice to have.</li>
-  <li>No good GPU acceleration for 2D. Linux is a first-class citizen on Windows now, yet RemoteFX still isn’t implemented for Linux guests, and GPU passthrough works only on Windows Server.</li>
-</ul>
+  <h2 id="needs">Needs</h2>
+  <ul>
+    <li>Git management</li>
+    <li>An IDE like IntelliJ IDEA</li>
+    <li>sbt and other build tools</li>
+    <li>Running services locally</li>
+    <li>Testing locally</li>
+  </ul>
 
-<p>Microsoft, please allow GPU passthrough!</p>
+  <h2 id="options">Options</h2>
+  <h3 id="vm-on-hyper-v">VM on Hyper-V</h3>
+  <p>Why not keep everything in a VM?</p>
 
-<h3 id="wsl--docker">WSL + Docker</h3>
-<p><a href="https://learn.microsoft.com/en-us/windows/wsl/faq">Windows Subsystem for Linux</a> - a Linux user space running directly on the Windows kernel, without a VM.</p>
+  <p><strong>Pros:</strong></p>
+  <ul>
+    <li>The hardware is handled by Windows drivers and software.</li>
+    <li>Windows battery management is used.</li>
+    <li>Mouse movement is smooth - Microsoft implemented RDP for Linux guests!</li>
+    <li>From my observation, the CPU overhead is below 2%.</li>
+    <li>Drive passthrough works! NTFS won’t slow you down (at the cost of VM checkpoints).</li>
+  </ul>
 
-<p><strong>Pros:</strong></p>
-<ul>
-  <li>Very low memory footprint.</li>
-  <li>A normal bash (with Unix ssh!) that can be the IDE’s main terminal.</li>
-  <li>Shares ports and disk space with the host (more or less). Great interoperability between Windows and GNU tools.</li>
-  <li>So much just works!</li>
-  <li>With a few aliases you can use Docker for Windows like a normal Docker client on Ubuntu. Every Windows command is available by adding <code>.exe</code>.</li>
-</ul>
+  <p><strong>Cons:</strong></p>
+  <ul>
+    <li>High memory consumption, 32 GB is nice to have.</li>
+    <li>No good GPU acceleration for 2D. Linux is a first-class citizen on Windows now, yet RemoteFX still isn’t implemented for Linux guests, and GPU passthrough works only on Windows Server.</li>
+  </ul>
 
-<p><strong>Cons:</strong></p>
-<ul>
-  <li>High execution overhead - around 20% slower than raw Ubuntu (measured by compiling the Akka repository), probably because of IO performance.</li>
-  <li>Ivy artefacts and RSA keys exist separately on the Windows and Linux sides, so you need to sync them or reconfigure where they are stored. By default, everything Linux-related lives in a protected zone that Windows tools must not touch.</li>
-  <li>The IDE still builds separately with Windows tools, so you need to plan how to share build output and resources.</li>
-  <li>Docker sometimes needs a restart…</li>
-  <li>Not everything works. Adding a GPG key for a repository needed a <a href="https://github.com/Microsoft/WSL/issues/3286#issuecomment-402594992">workaround</a>…</li>
-</ul>
+  <p>Microsoft, please allow GPU passthrough!</p>
 
-<h3 id="raw-windows">Raw Windows?</h3>
-<p><strong>Cons:</strong></p>
-<ul>
-  <li>PowerShell can’t pass arguments to sbt properly… (<a href="https://stackoverflow.com/questions/54400669/sbt-and-command-line-parameters-in-powershell-problem">link</a>)</li>
-  <li>A poor built-in package manager.</li>
-  <li>More in my post <a href="/os/2016/10/31/no-ideal-os-for-programmer.html">There is no ideal OS for a programmer</a>.</li>
-</ul>
+  <h3 id="wsl--docker">WSL + Docker</h3>
+  <p><a href="https://learn.microsoft.com/en-us/windows/wsl/faq">Windows Subsystem for Linux</a> - a Linux user space running directly on the Windows kernel, without a VM.</p>
 
-<h3 id="mix">Mix?</h3>
-<p>Material for a future post: a Linux VM used only as a server, accessed through a text terminal.</p>
-<ul>
-  <li>Best performance</li>
-  <li>Pure GNU/Linux</li>
-  <li>All UIs from Windows (better tested!)</li>
-  <li>Needs far more configuration: the VM, network, drive sharing, synchronization and exposing ports for testing from the host…</li>
-</ul>
+  <p><strong>Pros:</strong></p>
+  <ul>
+    <li>Very low memory footprint.</li>
+    <li>A normal bash (with Unix ssh!) that can be the IDE’s main terminal.</li>
+    <li>Shares ports and disk space with the host (more or less). Great interoperability between Windows and GNU tools.</li>
+    <li>So much just works!</li>
+    <li>With a few aliases you can use Docker for Windows like a normal Docker client on Ubuntu. Every Windows command is available by adding <code>.exe</code>.</li>
+  </ul>
 
-<h2 id="an-unfinished-experiment">An unfinished experiment</h2>
-<p>After two days I’m pleased with the results, but I’ll still stick to raw Ubuntu on a separate drive ;).</p>
+  <p><strong>Cons:</strong></p>
+  <ul>
+    <li>High execution overhead - around 20% slower than raw Ubuntu (measured by compiling the Akka repository), probably because of IO performance.</li>
+    <li>Ivy artefacts and RSA keys exist separately on the Windows and Linux sides, so you need to sync them or reconfigure where they are stored. By default, everything Linux-related lives in a protected zone that Windows tools must not touch.</li>
+    <li>The IDE still builds separately with Windows tools, so you need to plan how to share build output and resources.</li>
+    <li>Docker sometimes needs a restart…</li>
+    <li>Not everything works. Adding a GPG key for a repository needed a <a href="https://github.com/Microsoft/WSL/issues/3286#issuecomment-402594992">workaround</a>…</li>
+  </ul>
 
-<p>Want to know more about this topic? Ask in the comments. Suggestions are welcome.</p>
+  <h3 id="raw-windows">Raw Windows?</h3>
+  <p><strong>Cons:</strong></p>
+  <ul>
+    <li>PowerShell can’t pass arguments to sbt properly… (<a href="https://stackoverflow.com/questions/54400669/sbt-and-command-line-parameters-in-powershell-problem">link</a>)</li>
+    <li>A poor built-in package manager.</li>
+    <li>More in my post <a href="/os/2016/10/31/no-ideal-os-for-programmer.html">There is no ideal OS for a programmer</a>.</li>
+  </ul>
+
+  <h3 id="mix">Mix?</h3>
+  <p>Material for a future post: a Linux VM used only as a server, accessed through a text terminal.</p>
+  <ul>
+    <li>Best performance</li>
+    <li>Pure GNU/Linux</li>
+    <li>All UIs from Windows (better tested!)</li>
+    <li>Needs far more configuration: the VM, network, drive sharing, synchronization and exposing ports for testing from the host…</li>
+  </ul>
+
+  <h2 id="an-unfinished-experiment">An unfinished experiment</h2>
+  <p>After two days I’m pleased with the results, but I’ll still stick to raw Ubuntu on a separate drive ;).</p>
+
+  <p>Want to know more about this topic? Ask in the comments. Suggestions are welcome.</p>
+
+</div>
+
+<div id="polski" class="post-language" lang="pl">
+
+  <p><strong>TLDR:</strong> Cztery dni budowania środowiska Scali na Windowsie z WSL, Hyper-V i Dockerem: co działa, co boli. Zdradzam: nadal zostaję na czystym Ubuntu, ale różnica się zmniejsza.</p>
+
+  <p><img src="https://fossbytes.com/wp-content/uploads/2016/11/windows-linux.jpg" alt="Maskotki Windows i Linuksa trzymające się za ręce" /></p>
+
+  <p>Przy nowym kontrakcie miałem okazję postawić kompletne środowisko Windows do programowania w Scali. Ten wpis zestawia zalety i wady - bez ostatecznego werdyktu.</p>
+
+  <h2 id="czemu-system-od-microsoftu">Czemu system od Microsoftu?</h2>
+  <ul>
+    <li>Microsoft dużo się zmienił, odkąd zrozumiał, że ma nową, silną konkurencję.</li>
+    <li>Docker jest bardzo dobrze zintegrowany - lokalne porty i miejsce na dysku.</li>
+    <li>Hyper-V przychodzi w gratisie do Windows 10 Pro. To hypervisor typu 1 z mniejszym narzutem na CPU niż VirtualBox i VMware Workstation (typ 2), a licencja VMware kosztuje więcej niż Windows 10 Pro.</li>
+    <li>Sterowniki działają. Na Ubuntu TrackPoint jest beznadziejny (ThinkPad W540), a czytnik odcisków palców regularnie się psuje.</li>
+    <li>Menedżer schowka i sandbox wkrótce pojawią się w Windows 10.</li>
+    <li>Across Center, Logitech Flow, Cortana, DirectX itd. nie są dostępne na Ubuntu.</li>
+  </ul>
+
+  <p>Windows jest zrobiony pod dobre UI, GNU/Linux pod serwery, a każdy z nich jest beznadziejny w pracy drugiego. Czemu nie połączyć tego, co najlepsze z obu światów?</p>
+
+  <h2 id="potrzeby">Potrzeby</h2>
+  <ul>
+    <li>Zarządzanie Gitem</li>
+    <li>IDE typu IntelliJ IDEA</li>
+    <li>sbt i inne narzędzia budowania</li>
+    <li>Uruchamianie usług lokalnie</li>
+    <li>Testowanie lokalnie</li>
+  </ul>
+
+  <h2 id="opcje">Opcje</h2>
+  <h3 id="maszyna-wirtualna-na-hyper-v">Maszyna wirtualna na Hyper-V</h3>
+  <p>Czemu nie trzymać wszystkiego w maszynie wirtualnej?</p>
+
+  <p><strong>Zalety:</strong></p>
+  <ul>
+    <li>Sprzęt jest obsługiwany przez sterowniki i oprogramowanie Windows.</li>
+    <li>Zarządzanie baterią robi Windows.</li>
+    <li>Ruch myszy jest płynny - Microsoft zaimplementował RDP dla linuksowych systemów-gości!</li>
+    <li>Z moich obserwacji narzut na CPU jest poniżej 2%.</li>
+    <li>Przekazywanie dysku działa! NTFS nie spowolni ci pracy (kosztem punktów kontrolnych maszyny wirtualnej).</li>
+  </ul>
+
+  <p><strong>Wady:</strong></p>
+  <ul>
+    <li>Duże zużycie pamięci, warto mieć 32 GB.</li>
+    <li>Brak dobrego przyspieszenia GPU dla 2D. Linux jest już na Windowsie obywatelem pierwszej kategorii, ale RemoteFX wciąż nie jest zaimplementowany dla linuksowych systemów-gości, a przekazywanie GPU działa tylko na Windows Server.</li>
+  </ul>
+
+  <p>Microsofcie, udostępnij przekazywanie GPU!</p>
+
+  <h3 id="wsl--docker-1">WSL + Docker</h3>
+  <p><a href="https://learn.microsoft.com/en-us/windows/wsl/faq">Windows Subsystem for Linux</a> - przestrzeń użytkownika Linuksa działająca bezpośrednio na jądrze Windows, bez maszyny wirtualnej.</p>
+
+  <p><strong>Zalety:</strong></p>
+  <ul>
+    <li>Bardzo małe zużycie pamięci.</li>
+    <li>Zwykły bash (z uniksowym ssh!), który może być głównym terminalem IDE.</li>
+    <li>Dzieli porty i miejsce na dysku z hostem (mniej więcej). Świetna współpraca między narzędziami Windows i GNU.</li>
+    <li>Tyle rzeczy po prostu działa!</li>
+    <li>Kilka aliasów i Docker for Windows używa się jak zwykłego klienta Dockera na Ubuntu. Każde polecenie Windows jest dostępne po dodaniu <code>.exe</code>.</li>
+  </ul>
+
+  <p><strong>Wady:</strong></p>
+  <ul>
+    <li>Duży narzut na wykonanie - około 20% wolniej niż czyste Ubuntu (zmierzone kompilacją repozytorium Akka), pewnie przez wydajność IO.</li>
+    <li>Artefakty Ivy i klucze RSA istnieją osobno po stronie Windows i po stronie Linuksa, więc trzeba je synchronizować albo przekonfigurować, gdzie są trzymane. Domyślnie wszystko związane z Linuksem mieszka w chronionej strefie, której narzędzia Windows nie mogą ruszać.</li>
+    <li>IDE nadal buduje osobno narzędziami Windows, więc trzeba zaplanować, jak współdzielić wyniki budowania i zasoby.</li>
+    <li>Docker czasem potrzebuje restartu…</li>
+    <li>Nie wszystko działa. Dodanie klucza GPG dla repozytorium wymagało <a href="https://github.com/Microsoft/WSL/issues/3286#issuecomment-402594992">obejścia</a>…</li>
+  </ul>
+
+  <h3 id="czysty-windows">Czysty Windows?</h3>
+  <p><strong>Wady:</strong></p>
+  <ul>
+    <li>PowerShell nie potrafi porządnie przekazać argumentów do sbt… (<a href="https://stackoverflow.com/questions/54400669/sbt-and-command-line-parameters-in-powershell-problem">link</a>)</li>
+    <li>Słaby wbudowany menedżer pakietów.</li>
+    <li>Więcej w moim wpisie <a href="/os/2016/10/31/no-ideal-os-for-programmer.html">There is no ideal OS for a programmer</a>.</li>
+  </ul>
+
+  <h3 id="mieszanka">Mieszanka?</h3>
+  <p>Materiał na przyszły wpis: maszyna wirtualna z Linuksem używana tylko jako serwer, dostępna przez terminal tekstowy.</p>
+  <ul>
+    <li>Najlepsza wydajność</li>
+    <li>Czysty GNU/Linux</li>
+    <li>Wszystkie UI z Windows (lepiej przetestowane!)</li>
+    <li>Wymaga o wiele więcej konfiguracji: maszyny wirtualnej, sieci, współdzielenia dysków, synchronizacji i wystawiania portów do testowania z hosta…</li>
+  </ul>
+
+  <h2 id="niedokoczony-eksperyment">Niedokończony eksperyment</h2>
+  <p>Po dwóch dniach jestem zadowolony z rezultatów, ale i tak zostaję przy czystym Ubuntu na osobnym dysku ;).</p>
+
+  <p>Chcesz wiedzieć o tym temacie więcej? Pytaj w komentarzach. Sugestie mile widziane.</p>
+
+</div>
 
 
           </div>
@@ -616,6 +723,8 @@ function addTohistory() {
 <!-- Javascript End -->
 
 
+    
+      <script src="/js/post-language-switch.js"></script>
     
 
   </body>

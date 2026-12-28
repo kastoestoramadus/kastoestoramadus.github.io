@@ -28,7 +28,9 @@
   <meta name="description" content="Blog of Waldemar Wosiński, a Scala & Big Data engineer from Warsaw: software development, hardware, operating systems and work life.">
   <meta name="author" content="Waldemar Wosiński">
   <meta name="keywords" content="scala, hocon, big data, software development, hardware, operating systems, waldemar wosinski">
-  <link rel="canonical" href="/dev/2026/01/16/hocon-beats-the-competition.html">
+  <link rel="canonical" href="/dev/2026/01/16/hocon-beats-the-competition.html"><link rel="alternate" hreflang="en" href="https://blog.ww86.eu/dev/2026/01/16/hocon-beats-the-competition.html">
+  <link rel="alternate" hreflang="pl" href="https://blog.ww86.eu/pl/dev/2026/01/16/hocon-beats-the-competition.html">
+  <link rel="alternate" hreflang="x-default" href="https://blog.ww86.eu/dev/2026/01/16/hocon-beats-the-competition.html">
   <title>{ IT blog - Waldemar Wosiński } | HOCON - the config format YAML should have been</title>
 
   <!-- Bootstrap Core CSS -->
@@ -210,13 +212,21 @@
           <div style="text-align: left">
 
           
+            <nav class="post-language-switch" aria-label="Language / Język"><a href="#english" lang="en" hreflang="en" data-post-title="HOCON - the config format YAML should have been">English</a>
+  <a href="/pl/dev/2026/01/16/hocon-beats-the-competition.html" lang="pl" hreflang="pl" data-post-title="HOCON - format konfiguracji, którym YAML powinien był być">Polski</a></nav>
 
-          <p>Every project I’ve worked on in banking and big data ends up with a config zoo: JSON for APIs, YAML for Kubernetes, properties for Spark, TOML for some Python tool. For application configuration there is one format I always come back to: HOCON (Human-Optimized Config Object Notation). Akka, Pekko, Play and scalafmt use it, and after years with it I think it simply beats the competition. Instead of listing features, let me show them.</p>
+          
 
-<h2 id="one-service-one-config-most-of-the-spec">One service, one config, most of the spec</h2>
-<p>HOCON is a superset of JSON, so any JSON file is already valid HOCON. Here is what it adds on top - the config of a made-up payments service, where the comments point at the features:</p>
+          <div id="english" class="post-language" lang="en">
 
-<pre><code class="language-hocon"># application.conf - no root braces, no commas, comments welcome
+  <p><strong>TLDR:</strong> HOCON gives you one config format for the JVM: JSON-compatible, with comments, includes, merges, substitutions and units. The post shows them on one payments-service config, then compares YAML, TOML and the rest.</p>
+
+  <p>Every project I’ve worked on in banking and big data ends up with a config zoo: JSON for APIs, YAML for Kubernetes, properties for Spark, TOML for some Python tool. For application configuration there is one format I always come back to: HOCON (Human-Optimized Config Object Notation). Akka, Pekko, Play and scalafmt use it, and after years with it I think it simply beats the competition. Instead of listing features, let me show them.</p>
+
+  <h2 id="one-service-one-config-most-of-the-spec">One service, one config, most of the spec</h2>
+  <p>HOCON is a superset of JSON, so any JSON file is already valid HOCON. Here is what it adds on top - the config of a made-up payments service, where the comments point at the features:</p>
+
+  <pre><code class="language-hocon"># application.conf - no root braces, no commas, comments welcome
 include required("kafka.conf")   # fails when missing
 include "local.conf"             # silently skipped when missing
 
@@ -261,9 +271,9 @@ app {
 }
 </code></pre>
 
-<p>And the included file. Besides a plain name, <code>include</code> takes <code>file()</code>, <code>classpath()</code> and <code>url()</code>:</p>
+  <p>And the included file. Besides a plain name, <code>include</code> takes <code>file()</code>, <code>classpath()</code> and <code>url()</code>:</p>
 
-<pre><code class="language-hocon"># kafka.conf
+  <pre><code class="language-hocon"># kafka.conf
 kafka {
   client-id = ${app.name}            # substitutions see the whole config
   properties {
@@ -274,12 +284,12 @@ kafka {
 }
 </code></pre>
 
-<p><code>kafka.conf</code> uses <code>app.name</code> before <code>application.conf</code> even defines it. Substitutions are resolved once everything is loaded and merged, so the order of files doesn’t matter.</p>
+  <p><code>kafka.conf</code> uses <code>app.name</code> before <code>application.conf</code> even defines it. Substitutions are resolved once everything is loaded and merged, so the order of files doesn’t matter.</p>
 
-<h2 id="from-file-to-case-classes">From file to case classes</h2>
-<p>In Scala I never read keys one by one. <a href="https://github.com/pureconfig/pureconfig">PureConfig</a> derives a reader for a case class and maps <code>kebab-case</code> keys to <code>camelCase</code> fields. Put this file next to the two above and <a href="https://scala-cli.virtuslab.org">scala-cli</a> turns them into a runnable demo:</p>
+  <h2 id="from-file-to-case-classes">From file to case classes</h2>
+  <p>In Scala I never read keys one by one. <a href="https://github.com/pureconfig/pureconfig">PureConfig</a> derives a reader for a case class and maps <code>kebab-case</code> keys to <code>camelCase</code> fields. Put this file next to the two above and <a href="https://scala-cli.virtuslab.org">scala-cli</a> turns them into a runnable demo:</p>
 
-<pre><code class="language-scala">//&gt; using scala 3
+  <pre><code class="language-scala">//&gt; using scala 3
 //&gt; using dep com.github.pureconfig::pureconfig-core:0.17.9
 //&gt; using dep com.lihaoyi::pprint:0.9.6
 //&gt; using resourceDir .
@@ -300,13 +310,13 @@ case class Kafka(clientId: String, properties: Map[String, String]) derives Conf
   pprint.pprintln(ConfigSource.default.at("kafka").loadOrThrow[Kafka])
 </code></pre>
 
-<p>Now run it the way production would, with a few environment variables and one system property:</p>
+  <p>Now run it the way production would, with a few environment variables and one system property:</p>
 
-<pre><code class="language-bash">APP_ENV=prod HTTP_PORT=9090 DB_PASSWORD=s3cret KAFKA_BROKERS=kafka-1:9092,kafka-2:9092 \
+  <pre><code class="language-bash">APP_ENV=prod HTTP_PORT=9090 DB_PASSWORD=s3cret KAFKA_BROKERS=kafka-1:9092,kafka-2:9092 \
   scala-cli run . -Dapp.db.pool-size=50
 </code></pre>
 
-<pre><code class="language-plaintext">App(
+  <pre><code class="language-plaintext">App(
   name = "ledger-prod",
   http = Http(host = "0.0.0.0", port = 9090, requestTimeout = 30 seconds),
   db = Db(
@@ -334,122 +344,370 @@ Kafka(
 )
 </code></pre>
 
-<p>Look at what happened:</p>
-<ul>
-  <li><strong>Late binding</strong> - a single <code>APP_ENV=prod</code> changed <code>name</code>, <code>db.url</code> and <code>kafka.clientId</code>. Derived values follow the override, no templating engine involved.</li>
-  <li><strong>Layers</strong> - <code>-Dapp.db.pool-size=50</code> won without any placeholder in the file. <code>ConfigSource.default</code>, which is <code>ConfigFactory.load()</code> underneath, stacks system properties over <code>application.conf</code> over the <code>reference.conf</code> of every jar on the classpath: libraries ship their defaults, you override only what you need. Add <code>-Dconfig.override_with_env_vars=true</code> and plain environment variables work the same way: <code>CONFIG_FORCE_app_db_pool__size=50</code>.</li>
-  <li><strong>Inheritance</strong> - <code>db</code> took <code>driver</code> and <code>connectionTimeout</code> from <code>defaults.db</code> and overrode <code>poolSize</code>. <code>topics</code> extended the default list twice.</li>
-  <li><strong>Units</strong> - <code>30s</code>, <code>2 weeks</code> and <code>512MiB</code> arrived as a <code>FiniteDuration</code>, a <code>Period</code> and bytes. No more guessing if it was <code>timeoutMs</code> or <code>timeoutSeconds</code>.</li>
-  <li><strong>Optional values</strong> - without <code>DB_PASSWORD</code> the key doesn’t exist at all and <code>password</code> is <code>None</code>.</li>
-  <li><strong>Quoted keys</strong> - <code>"bootstrap.servers"</code> stays a single key, so <code>properties</code> can go straight to the Kafka client.</li>
-  <li><strong>Fail fast</strong> - make a typo, <code>request-timeout = 30 sekunds</code>, and the application won’t start. Every broken key is reported at once, with file, line and a hint: <code>(application.conf @ file:.../application.conf: 23) Cannot convert '30 sekunds' to Duration: format error 30 sekunds. (try a number followed by any of ns, us, ms, s, m, h, d)</code>.</li>
-</ul>
+  <p>Look at what happened:</p>
+  <ul>
+    <li><strong>Late binding</strong> - a single <code>APP_ENV=prod</code> changed <code>name</code>, <code>db.url</code> and <code>kafka.clientId</code>. Derived values follow the override, no templating engine involved.</li>
+    <li><strong>Layers</strong> - <code>-Dapp.db.pool-size=50</code> won without any placeholder in the file. <code>ConfigSource.default</code>, which is <code>ConfigFactory.load()</code> underneath, stacks system properties over <code>application.conf</code> over the <code>reference.conf</code> of every jar on the classpath: libraries ship their defaults, you override only what you need. Add <code>-Dconfig.override_with_env_vars=true</code> and plain environment variables work the same way: <code>CONFIG_FORCE_app_db_pool__size=50</code>.</li>
+    <li><strong>Inheritance</strong> - <code>db</code> took <code>driver</code> and <code>connectionTimeout</code> from <code>defaults.db</code> and overrode <code>poolSize</code>. <code>topics</code> extended the default list twice.</li>
+    <li><strong>Units</strong> - <code>30s</code>, <code>2 weeks</code> and <code>512MiB</code> arrived as a <code>FiniteDuration</code>, a <code>Period</code> and bytes. No more guessing if it was <code>timeoutMs</code> or <code>timeoutSeconds</code>.</li>
+    <li><strong>Optional values</strong> - without <code>DB_PASSWORD</code> the key doesn’t exist at all and <code>password</code> is <code>None</code>.</li>
+    <li><strong>Quoted keys</strong> - <code>"bootstrap.servers"</code> stays a single key, so <code>properties</code> can go straight to the Kafka client.</li>
+    <li><strong>Fail fast</strong> - make a typo, <code>request-timeout = 30 sekunds</code>, and the application won’t start. Every broken key is reported at once, with file, line and a hint: <code>(application.conf @ file:.../application.conf: 23) Cannot convert '30 sekunds' to Duration: format error 30 sekunds. (try a number followed by any of ns, us, ms, s, m, h, d)</code>.</li>
+  </ul>
 
-<h2 id="and-the-competition">And the competition?</h2>
+  <h2 id="and-the-competition">And the competition?</h2>
 
-<div class="table-responsive">
+  <div class="table-responsive">
 
-  <table class="table table-winner">
-    <thead>
-      <tr>
-        <th> </th>
-        <th style="text-align: center">HOCON</th>
-        <th style="text-align: center">JSON</th>
-        <th style="text-align: center">YAML</th>
-        <th style="text-align: center">TOML</th>
-        <th style="text-align: center">properties</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Comments</td>
-        <td style="text-align: center">✓</td>
-        <td style="text-align: center">✗</td>
-        <td style="text-align: center">✓</td>
-        <td style="text-align: center">✓</td>
-        <td style="text-align: center">✓</td>
-      </tr>
-      <tr>
-        <td>Reuse a block</td>
-        <td style="text-align: center">✓</td>
-        <td style="text-align: center">✗</td>
-        <td style="text-align: center">anchors, one file</td>
-        <td style="text-align: center">✗</td>
-        <td style="text-align: center">✗</td>
-      </tr>
-      <tr>
-        <td>Deep merge</td>
-        <td style="text-align: center">✓</td>
-        <td style="text-align: center">✗</td>
-        <td style="text-align: center">shallow <code>&lt;&lt;</code></td>
-        <td style="text-align: center">✗</td>
-        <td style="text-align: center">✗</td>
-      </tr>
-      <tr>
-        <td>Environment variables</td>
-        <td style="text-align: center">✓</td>
-        <td style="text-align: center">✗</td>
-        <td style="text-align: center">✗</td>
-        <td style="text-align: center">✗</td>
-        <td style="text-align: center">✗</td>
-      </tr>
-      <tr>
-        <td>Includes</td>
-        <td style="text-align: center">✓</td>
-        <td style="text-align: center">✗</td>
-        <td style="text-align: center">✗</td>
-        <td style="text-align: center">✗</td>
-        <td style="text-align: center">✗</td>
-      </tr>
-      <tr>
-        <td>Durations and sizes</td>
-        <td style="text-align: center">✓</td>
-        <td style="text-align: center">✗</td>
-        <td style="text-align: center">✗</td>
-        <td style="text-align: center">✗</td>
-        <td style="text-align: center">✗</td>
-      </tr>
-      <tr>
-        <td>Multi-line strings</td>
-        <td style="text-align: center">✓</td>
-        <td style="text-align: center">✗</td>
-        <td style="text-align: center">✓</td>
-        <td style="text-align: center">✓</td>
-        <td style="text-align: center">✗</td>
-      </tr>
-      <tr>
-        <td>Reads JSON as is</td>
-        <td style="text-align: center">✓</td>
-        <td style="text-align: center">✓</td>
-        <td style="text-align: center">✓ (1.2)</td>
-        <td style="text-align: center">✗</td>
-        <td style="text-align: center">✗</td>
-      </tr>
-    </tbody>
-  </table>
+    <table class="table table-winner">
+      <thead>
+        <tr>
+          <th> </th>
+          <th style="text-align: center">HOCON</th>
+          <th style="text-align: center">JSON</th>
+          <th style="text-align: center">YAML</th>
+          <th style="text-align: center">TOML</th>
+          <th style="text-align: center">properties</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Comments</td>
+          <td style="text-align: center">✓</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✓</td>
+          <td style="text-align: center">✓</td>
+          <td style="text-align: center">✓</td>
+        </tr>
+        <tr>
+          <td>Reuse a block</td>
+          <td style="text-align: center">✓</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">anchors, one file</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✗</td>
+        </tr>
+        <tr>
+          <td>Deep merge</td>
+          <td style="text-align: center">✓</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">shallow <code>&lt;&lt;</code></td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✗</td>
+        </tr>
+        <tr>
+          <td>Environment variables</td>
+          <td style="text-align: center">✓</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✗</td>
+        </tr>
+        <tr>
+          <td>Includes</td>
+          <td style="text-align: center">✓</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✗</td>
+        </tr>
+        <tr>
+          <td>Durations and sizes</td>
+          <td style="text-align: center">✓</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✗</td>
+        </tr>
+        <tr>
+          <td>Multi-line strings</td>
+          <td style="text-align: center">✓</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✓</td>
+          <td style="text-align: center">✓</td>
+          <td style="text-align: center">✗</td>
+        </tr>
+        <tr>
+          <td>Reads JSON as is</td>
+          <td style="text-align: center">✓</td>
+          <td style="text-align: center">✓</td>
+          <td style="text-align: center">✓ (1.2)</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✗</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <p>Tools bolt some of it on - Spring and Docker Compose interpolate <code>${VAR}</code> in YAML, Helm renders it with Go templates - but each one differently, and the file alone doesn’t tell you what the application gets.</p>
+
+  <ul>
+    <li><strong>JSON</strong> - great for machines, painful for humans: no comments, no reuse.</li>
+    <li><strong>YAML</strong> - significant whitespace, several spec versions and surprises. YAML 1.1 (still what SnakeYAML and PyYAML implement) reads <code>countries: [GB, NO]</code> as <code>["GB", false]</code> - the famous Norway problem. And <code>version: 3.10</code> is the float <code>3.1</code> in any YAML.</li>
+    <li><strong>TOML</strong> - nice for flat files, but deep nesting turns into <code>[a.b.c]</code> headers and <code>[[arrays.of.tables]]</code>.</li>
+    <li><strong>properties</strong> - flat strings only, everything else is your problem.</li>
+    <li><strong>Dhall, CUE, Pkl, Jsonnet</strong> - powerful and typed, but they are programming languages. I want a config file, not one more language for the team to learn. The types come from case classes anyway, as you saw above.</li>
+  </ul>
+
+  <h2 id="where-hocon-hurts">Where HOCON hurts</h2>
+  <ul>
+    <li>It’s JVM-centric. The reference implementation is Java (<a href="https://github.com/lightbend/config">lightbend/config</a>), <a href="https://github.com/ekrich/sconfig">sconfig</a> brings it to Scala.js and Scala Native. Ports for Python, Go or .NET exist, with varying completeness.</li>
+    <li>The resolver has sharp edges. Override a key twice inside the merged block, <code>db = ${defaults.db} { pool-size = 20, pool-size = ${?DB_POOL_SIZE} }</code>, and resolving throws <code>BugOrBroken</code> - an <a href="https://github.com/lightbend/config/issues/725">open issue since 2021</a>. A separate <code>db.pool-size = ${?DB_POOL_SIZE}</code> line, like <code>db.password</code> above, works fine.</li>
+    <li>Tooling. Rendering a loaded config back to text used to lose comments and mangle the layout, and there is still no widely used formatter. That’s why I’ve spent the last months <a href="https://github.com/ekrich/sconfig/pulls?q=is%3Apr+author%3Akastoestoramadus">fixing the renderer in sconfig</a> - lossless round-tripping is the first step towards a formatter.</li>
+    <li>No schema out of the box. You validate by decoding into types - which, as the typo above shows, catches mistakes before the first request.</li>
+  </ul>
+
+  <h2 id="summary">Summary</h2>
+  <p>For application config on the JVM, HOCON is my default: JSON-compatible, readable, composable and environment-friendly. YAML stays where the ecosystem forces it - Kubernetes manifests ;).</p>
 
 </div>
 
-<p>Tools bolt some of it on - Spring and Docker Compose interpolate <code>${VAR}</code> in YAML, Helm renders it with Go templates - but each one differently, and the file alone doesn’t tell you what the application gets.</p>
+<div id="polski" class="post-language" lang="pl">
 
-<ul>
-  <li><strong>JSON</strong> - great for machines, painful for humans: no comments, no reuse.</li>
-  <li><strong>YAML</strong> - significant whitespace, several spec versions and surprises. YAML 1.1 (still what SnakeYAML and PyYAML implement) reads <code>countries: [GB, NO]</code> as <code>["GB", false]</code> - the famous Norway problem. And <code>version: 3.10</code> is the float <code>3.1</code> in any YAML.</li>
-  <li><strong>TOML</strong> - nice for flat files, but deep nesting turns into <code>[a.b.c]</code> headers and <code>[[arrays.of.tables]]</code>.</li>
-  <li><strong>properties</strong> - flat strings only, everything else is your problem.</li>
-  <li><strong>Dhall, CUE, Pkl, Jsonnet</strong> - powerful and typed, but they are programming languages. I want a config file, not one more language for the team to learn. The types come from case classes anyway, as you saw above.</li>
-</ul>
+  <p><strong>TLDR:</strong> HOCON daje jeden format konfiguracji dla JVM: zgodny z JSON, z komentarzami, dołączaniem plików (include), scalaniem, podstawieniami i jednostkami. Wpis pokazuje je na jednej konfiguracji serwisu płatności, po czym porównuje YAML, TOML i resztę.</p>
 
-<h2 id="where-hocon-hurts">Where HOCON hurts</h2>
-<ul>
-  <li>It’s JVM-centric. The reference implementation is Java (<a href="https://github.com/lightbend/config">lightbend/config</a>), <a href="https://github.com/ekrich/sconfig">sconfig</a> brings it to Scala.js and Scala Native. Ports for Python, Go or .NET exist, with varying completeness.</li>
-  <li>The resolver has sharp edges. Override a key twice inside the merged block, <code>db = ${defaults.db} { pool-size = 20, pool-size = ${?DB_POOL_SIZE} }</code>, and resolving throws <code>BugOrBroken</code> - an <a href="https://github.com/lightbend/config/issues/725">open issue since 2021</a>. A separate <code>db.pool-size = ${?DB_POOL_SIZE}</code> line, like <code>db.password</code> above, works fine.</li>
-  <li>Tooling. Rendering a loaded config back to text used to lose comments and mangle the layout, and there is still no widely used formatter. That’s why I’ve spent the last months <a href="https://github.com/ekrich/sconfig/pulls?q=is%3Apr+author%3Akastoestoramadus">fixing the renderer in sconfig</a> - lossless round-tripping is the first step towards a formatter.</li>
-  <li>No schema out of the box. You validate by decoding into types - which, as the typo above shows, catches mistakes before the first request.</li>
-</ul>
+  <p>Każdy projekt w bankowości i big data, przy którym pracowałem, kończył się zoo formatów konfiguracji: JSON dla API, YAML dla Kubernetesa, properties dla Sparka, TOML dla jakiegoś narzędzia w Pythonie. Do konfiguracji aplikacji jest jeden format, do którego zawsze wracam: HOCON (Human-Optimized Config Object Notation). Używają go Akka, Pekko, Play i scalafmt, a po latach z nim uważam, że po prostu bije konkurencję. Zamiast wyliczać funkcje, pokażę je.</p>
 
-<h2 id="summary">Summary</h2>
-<p>For application config on the JVM, HOCON is my default: JSON-compatible, readable, composable and environment-friendly. YAML stays where the ecosystem forces it - Kubernetes manifests ;).</p>
+  <h2 id="jeden-serwis-jedna-konfiguracja-wikszo-specyfikacji">Jeden serwis, jedna konfiguracja, większość specyfikacji</h2>
+  <p>HOCON jest nadzbiorem JSON, więc każdy plik JSON jest już poprawnym HOCON-em. Oto, co dodaje do tego - konfiguracja zmyślonego serwisu płatności, gdzie komentarze wskazują funkcje:</p>
+
+  <pre><code class="language-hocon"># application.conf - no root braces, no commas, comments welcome
+include required("kafka.conf")   # fails when missing
+include "local.conf"             # silently skipped when missing
+
+defaults {
+  db {
+    driver = org.postgresql.Driver   // quotes are optional
+    pool-size = 10
+    connection-timeout = 5 seconds
+  }
+  topics = [ payments, refunds ]
+}
+
+app {
+  env = dev
+  env = ${?APP_ENV}                  # environment variable wins when set
+  name = ledger-${app.env}           # string concatenation
+
+  http.port = 8080                   # path key: http { port = 8080 }
+  http {                             # same object again: merged, not replaced
+    host = "0.0.0.0"
+    port = ${?HTTP_PORT}
+    request-timeout = 30s
+  }
+
+  db = ${defaults.db} {              # inherit a block and extend it
+    url = "jdbc:postgresql://localhost/"${app.name}
+    pool-size = 20
+  }
+  db.password = ${?DB_PASSWORD}      # no variable, no key
+
+  topics = ${defaults.topics} [ chargebacks ]   # array concatenation
+  topics += audit                               # append
+
+  statement-retention = 2 weeks      # durations, periods
+  cache-size = 512MiB                # and sizes are understood
+
+  daily-report = """
+    SELECT account_id, sum(amount)
+    FROM transactions
+    GROUP BY account_id
+  """                                # multi-line string, no escaping
+}
+</code></pre>
+
+  <p>A to plik dołączany. Oprócz zwykłej nazwy <code>include</code> przyjmuje <code>file()</code>, <code>classpath()</code> i <code>url()</code>:</p>
+
+  <pre><code class="language-hocon"># kafka.conf
+kafka {
+  client-id = ${app.name}            # substitutions see the whole config
+  properties {
+    "bootstrap.servers" = "localhost:9092"   # quoted key, the dots stay
+    "bootstrap.servers" = ${?KAFKA_BROKERS}
+    "enable.auto.commit" = false
+  }
+}
+</code></pre>
+
+  <p><code>kafka.conf</code> używa <code>app.name</code>, zanim <code>application.conf</code> w ogóle go zdefiniuje. Podstawienia są rozwiązywane dopiero, gdy wszystko jest wczytane i scalone, więc kolejność plików nie ma znaczenia.</p>
+
+  <h2 id="od-pliku-do-case-class">Od pliku do case class</h2>
+  <p>W Scali nigdy nie czytam kluczy pojedynczo. <a href="https://github.com/pureconfig/pureconfig">PureConfig</a> wyprowadza reader dla case class i mapuje klucze <code>kebab-case</code> na pola <code>camelCase</code>. Połóż ten plik obok dwóch powyższych, a <a href="https://scala-cli.virtuslab.org">scala-cli</a> zamieni je w uruchamialne demo:</p>
+
+  <pre><code class="language-scala">//&gt; using scala 3
+//&gt; using dep com.github.pureconfig::pureconfig-core:0.17.9
+//&gt; using dep com.lihaoyi::pprint:0.9.6
+//&gt; using resourceDir .
+import pureconfig.*
+import scala.concurrent.duration.FiniteDuration
+import java.time.Period
+import com.typesafe.config.ConfigMemorySize
+
+case class Http(host: String, port: Int, requestTimeout: FiniteDuration) derives ConfigReader
+case class Db(url: String, driver: String, poolSize: Int, connectionTimeout: FiniteDuration,
+              password: Option[String]) derives ConfigReader
+case class App(name: String, http: Http, db: Db, topics: List[String],
+               statementRetention: Period, cacheSize: ConfigMemorySize, dailyReport: String) derives ConfigReader
+case class Kafka(clientId: String, properties: Map[String, String]) derives ConfigReader
+
+@main def show() =
+  pprint.pprintln(ConfigSource.default.at("app").loadOrThrow[App])
+  pprint.pprintln(ConfigSource.default.at("kafka").loadOrThrow[Kafka])
+</code></pre>
+
+  <p>Teraz uruchom to tak, jak zrobiłaby to produkcja, z kilkoma zmiennymi środowiskowymi i jedną właściwością systemową:</p>
+
+  <pre><code class="language-bash">APP_ENV=prod HTTP_PORT=9090 DB_PASSWORD=s3cret KAFKA_BROKERS=kafka-1:9092,kafka-2:9092 \
+  scala-cli run . -Dapp.db.pool-size=50
+</code></pre>
+
+  <pre><code class="language-plaintext">App(
+  name = "ledger-prod",
+  http = Http(host = "0.0.0.0", port = 9090, requestTimeout = 30 seconds),
+  db = Db(
+    url = "jdbc:postgresql://localhost/ledger-prod",
+    driver = "org.postgresql.Driver",
+    poolSize = 50,
+    connectionTimeout = 5 seconds,
+    password = Some("s3cret")
+  ),
+  topics = List("payments", "refunds", "chargebacks", "audit"),
+  statementRetention = P14D,
+  cacheSize = ConfigMemorySize(536870912),
+  dailyReport = """
+    SELECT account_id, sum(amount)
+    FROM transactions
+    GROUP BY account_id
+  """
+)
+Kafka(
+  clientId = "ledger-prod",
+  properties = Map(
+    "enable.auto.commit" -&gt; "false",
+    "bootstrap.servers" -&gt; "kafka-1:9092,kafka-2:9092"
+  )
+)
+</code></pre>
+
+  <p>Zobacz, co się stało:</p>
+  <ul>
+    <li><strong>Późne wiązanie</strong> - jedno <code>APP_ENV=prod</code> zmieniło <code>name</code>, <code>db.url</code> i <code>kafka.clientId</code>. Wartości wyliczane podążają za nadpisaniem, bez żadnego silnika szablonów.</li>
+    <li><strong>Warstwy</strong> - <code>-Dapp.db.pool-size=50</code> wygrało bez żadnego placeholdera w pliku. <code>ConfigSource.default</code>, pod spodem <code>ConfigFactory.load()</code>, układa właściwości systemowe ponad <code>application.conf</code>, a ten ponad <code>reference.conf</code> każdego jara na classpath: biblioteki dostarczają swoje wartości domyślne, a ty nadpisujesz tylko to, czego potrzebujesz. Dodaj <code>-Dconfig.override_with_env_vars=true</code>, a zwykłe zmienne środowiskowe działają tak samo: <code>CONFIG_FORCE_app_db_pool__size=50</code>.</li>
+    <li><strong>Dziedziczenie</strong> - <code>db</code> wzięło <code>driver</code> i <code>connectionTimeout</code> z <code>defaults.db</code> i nadpisało <code>poolSize</code>. <code>topics</code> rozszerzyło domyślną listę dwa razy.</li>
+    <li><strong>Jednostki</strong> - <code>30s</code>, <code>2 weeks</code> i <code>512MiB</code> dotarły jako <code>FiniteDuration</code>, <code>Period</code> i bajty. Koniec ze zgadywaniem, czy to było <code>timeoutMs</code> czy <code>timeoutSeconds</code>.</li>
+    <li><strong>Wartości opcjonalne</strong> - bez <code>DB_PASSWORD</code> klucz w ogóle nie istnieje, a <code>password</code> to <code>None</code>.</li>
+    <li><strong>Klucze w cudzysłowach</strong> - <code>"bootstrap.servers"</code> zostaje jednym kluczem, więc <code>properties</code> może iść prosto do klienta Kafki.</li>
+    <li><strong>Szybka awaria</strong> - zrób literówkę, <code>request-timeout = 30 sekunds</code>, i aplikacja nie wystartuje. Każdy zepsuty klucz jest zgłaszany od razu, z plikiem, linią i podpowiedzią: <code>(application.conf @ file:.../application.conf: 23) Cannot convert '30 sekunds' to Duration: format error 30 sekunds. (try a number followed by any of ns, us, ms, s, m, h, d)</code>.</li>
+  </ul>
+
+  <h2 id="a-konkurencja">A konkurencja?</h2>
+
+  <div class="table-responsive">
+
+    <table class="table table-winner">
+      <thead>
+        <tr>
+          <th> </th>
+          <th style="text-align: center">HOCON</th>
+          <th style="text-align: center">JSON</th>
+          <th style="text-align: center">YAML</th>
+          <th style="text-align: center">TOML</th>
+          <th style="text-align: center">properties</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Komentarze</td>
+          <td style="text-align: center">✓</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✓</td>
+          <td style="text-align: center">✓</td>
+          <td style="text-align: center">✓</td>
+        </tr>
+        <tr>
+          <td>Ponowne użycie bloku</td>
+          <td style="text-align: center">✓</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">kotwice, jeden plik</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✗</td>
+        </tr>
+        <tr>
+          <td>Scalanie w głąb</td>
+          <td style="text-align: center">✓</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">płytkie <code>&lt;&lt;</code></td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✗</td>
+        </tr>
+        <tr>
+          <td>Zmienne środowiskowe</td>
+          <td style="text-align: center">✓</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✗</td>
+        </tr>
+        <tr>
+          <td>Dołączanie plików (include)</td>
+          <td style="text-align: center">✓</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✗</td>
+        </tr>
+        <tr>
+          <td>Czasy trwania i rozmiary</td>
+          <td style="text-align: center">✓</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✗</td>
+        </tr>
+        <tr>
+          <td>Napisy wielolinijkowe</td>
+          <td style="text-align: center">✓</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✓</td>
+          <td style="text-align: center">✓</td>
+          <td style="text-align: center">✗</td>
+        </tr>
+        <tr>
+          <td>Czyta JSON bez zmian</td>
+          <td style="text-align: center">✓</td>
+          <td style="text-align: center">✓</td>
+          <td style="text-align: center">✓ (1.2)</td>
+          <td style="text-align: center">✗</td>
+          <td style="text-align: center">✗</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <p>Narzędzia dorabiają część tego - Spring i Docker Compose wstawiają <code>${VAR}</code> w YAML-u, Helm renderuje go szablonami Go - ale każde po swojemu, a sam plik nie mówi ci, co dostanie aplikacja.</p>
+
+  <ul>
+    <li><strong>JSON</strong> - świetny dla maszyn, bolesny dla ludzi: bez komentarzy, bez ponownego użycia.</li>
+    <li><strong>YAML</strong> - znaczące białe znaki, kilka wersji specyfikacji i niespodzianki. YAML 1.1 (nadal to implementują SnakeYAML i PyYAML) czyta <code>countries: [GB, NO]</code> jako <code>["GB", false]</code> - słynny problem Norwegii. A <code>version: 3.10</code> to liczba zmiennoprzecinkowa <code>3.1</code> w każdym YAML-u.</li>
+    <li><strong>TOML</strong> - fajny do płaskich plików, ale głębokie zagnieżdżenie zamienia się w nagłówki <code>[a.b.c]</code> i <code>[[arrays.of.tables]]</code>.</li>
+    <li><strong>properties</strong> - tylko płaskie napisy, wszystko inne to twój problem.</li>
+    <li><strong>Dhall, CUE, Pkl, Jsonnet</strong> - potężne i typowane, ale to języki programowania. Chcę plik konfiguracyjny, nie kolejny język do nauczenia dla zespołu. Typy i tak pochodzą z case class, jak widziałeś wyżej.</li>
+  </ul>
+
+  <h2 id="gdzie-hocon-boli">Gdzie HOCON boli</h2>
+  <ul>
+    <li>To format skupiony wokół JVM. Implementacją referencyjną jest Java (<a href="https://github.com/lightbend/config">lightbend/config</a>), <a href="https://github.com/ekrich/sconfig">sconfig</a> przenosi go na Scala.js i Scala Native. Istnieją porty dla Pythona, Go i .NET, o różnej kompletności.</li>
+    <li>Resolver ma ostre krawędzie. Nadpisz klucz dwa razy wewnątrz scalonego bloku, <code>db = ${defaults.db} { pool-size = 20, pool-size = ${?DB_POOL_SIZE} }</code>, a rozwiązywanie rzuci <code>BugOrBroken</code> - <a href="https://github.com/lightbend/config/issues/725">otwarty issue od 2021</a>. Osobna linia <code>db.pool-size = ${?DB_POOL_SIZE}</code>, jak <code>db.password</code> wyżej, działa dobrze.</li>
+    <li>Narzędzia. Wyrenderowanie wczytanej konfiguracji z powrotem do tekstu potrafiło gubić komentarze i psuć układ, a szeroko używanego formatera wciąż nie ma. Dlatego ostatnie miesiące spędziłem <a href="https://github.com/ekrich/sconfig/pulls?q=is%3Apr+author%3Akastoestoramadus">naprawiając renderer w sconfig</a> - round-tripping bez strat to pierwszy krok do formatera.</li>
+    <li>Brak schematu w pakiecie. Walidujesz przez dekodowanie do typów - co, jak pokazuje literówka wyżej, łapie błędy przed pierwszym żądaniem.</li>
+  </ul>
+
+  <h2 id="podsumowanie">Podsumowanie</h2>
+  <p>Dla konfiguracji aplikacji na JVM HOCON to mój domyślny wybór: zgodny z JSON, czytelny, komponowalny i przyjazny środowisku. YAML zostaje tam, gdzie wymusza go ekosystem - manifesty Kubernetesa ;).</p>
+
+</div>
 
 
           </div>
@@ -765,6 +1023,8 @@ function addTohistory() {
 <!-- Javascript End -->
 
 
+    
+      <script src="/js/post-language-switch.js"></script>
     
 
   </body>

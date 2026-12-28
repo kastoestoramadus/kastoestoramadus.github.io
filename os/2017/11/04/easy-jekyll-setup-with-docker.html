@@ -28,7 +28,9 @@
   <meta name="description" content="Blog of Waldemar Wosiński, a Scala & Big Data engineer from Warsaw: software development, hardware, operating systems and work life.">
   <meta name="author" content="Waldemar Wosiński">
   <meta name="keywords" content="scala, hocon, big data, software development, hardware, operating systems, waldemar wosinski">
-  <link rel="canonical" href="/os/2017/11/04/easy-jekyll-setup-with-docker.html">
+  <link rel="canonical" href="/os/2017/11/04/easy-jekyll-setup-with-docker.html"><link rel="alternate" hreflang="en" href="https://blog.ww86.eu/os/2017/11/04/easy-jekyll-setup-with-docker.html">
+  <link rel="alternate" hreflang="pl" href="https://blog.ww86.eu/pl/os/2017/11/04/easy-jekyll-setup-with-docker.html">
+  <link rel="alternate" hreflang="x-default" href="https://blog.ww86.eu/os/2017/11/04/easy-jekyll-setup-with-docker.html">
   <title>{ IT blog - Waldemar Wosiński } | How Docker helps with a Jekyll setup</title>
 
   <!-- Bootstrap Core CSS -->
@@ -208,56 +210,122 @@
           <div style="text-align: left">
 
           
+            <nav class="post-language-switch" aria-label="Language / Język"><a href="#english" lang="en" hreflang="en" data-post-title="How Docker helps with a Jekyll setup">English</a>
+  <a href="/pl/os/2017/11/04/easy-jekyll-setup-with-docker.html" lang="pl" hreflang="pl" data-post-title="Jak Docker ułatwia konfigurację Jekylla">Polski</a></nav>
 
-          <p>First, how hard the setup used to be, then what I use instead.</p>
+          
 
-<p>When I started this blog, setting up the environment took me about 6 hours: a new Linux VM, networking with the host and installing Jekyll…
+          <div id="english" class="post-language" lang="en">
+
+  <p><strong>TLDR:</strong> Setting up Jekyll by hand once cost me six hours and one failed Windows attempt; the official Docker image brought it down to thirty minutes from zero to a served blog. The commands that make the Windows-Bash-Docker trio work together.</p>
+
+  <p>First, how hard the setup used to be, then what I use instead.</p>
+
+  <p>When I started this blog, setting up the environment took me about 6 hours: a new Linux VM, networking with the host and installing Jekyll…
 It wasn’t easy. Installing the latest Ruby with plugins from the official website failed with a misleading error message. The fix was a Ruby version manager with one particular Ruby version.
 I’m not used to such magic on the JVM and Linux. Once it worked, I didn’t dare touch it. But someday I would have to update it…</p>
 
-<p>I also tried to set it up natively on Windows, but it isn’t supported, so I gave up after an hour of struggling.</p>
+  <p>I also tried to set it up natively on Windows, but it isn’t supported, so I gave up after an hour of struggling.</p>
 
-<p>All in all, a long and unpredictable process. Today I used Docker instead. The Jekyll team maintains an image with the environment ready to use, and Docker takes care of networking and sharing directories.
+  <p>All in all, a long and unpredictable process. Today I used Docker instead. The Jekyll team maintains an image with the environment ready to use, and Docker takes care of networking and sharing directories.
 From zero to a running blog in 30 minutes. No fear of breaking the setup or of updating it. The best of both worlds, backed by the Microsoft and Docker teams.</p>
 
-<h2 id="commands">Commands</h2>
+  <h2 id="commands">Commands</h2>
 
-<p>Bash on Ubuntu on Windows:</p>
-<ul>
-  <li><code>cd /mnt/d/</code> - files edited from both sides have to live on a Windows drive. Windows tools must not touch files inside the Ubuntu on Windows file system.</li>
-  <li><code>git clone https://github.com/kastoestoramadus/personal-jekyll-theme.git blog</code> - the Docker image is a Linux image, so it expects Linux line endings. That’s why I use Git from Bash on Ubuntu on Windows, and vim there to edit posts.</li>
-  <li><code>cd blog; git add *; git commit; git push origin master</code> - everything the container generates shows up here too.</li>
-</ul>
+  <p>Bash on Ubuntu on Windows:</p>
+  <ul>
+    <li><code>cd /mnt/d/</code> - files edited from both sides have to live on a Windows drive. Windows tools must not touch files inside the Ubuntu on Windows file system.</li>
+    <li><code>git clone https://github.com/kastoestoramadus/personal-jekyll-theme.git blog</code> - the Docker image is a Linux image, so it expects Linux line endings. That’s why I use Git from Bash on Ubuntu on Windows, and vim there to edit posts.</li>
+    <li><code>cd blog; git add *; git commit; git push origin master</code> - everything the container generates shows up here too.</li>
+  </ul>
 
-<p>PowerShell:</p>
-<ul>
-  <li><code>docker run -p 127.0.0.1:4000:4000 --rm --mount type=bind,source=D:\blog,target=/srv/jekyll -it jekyll/jekyll:3.3 bash</code> - the image takes less than 100 MB, while the VM took 10+ GB! <code>type=bind</code> makes file changes visible both ways.</li>
-</ul>
+  <p>PowerShell:</p>
+  <ul>
+    <li><code>docker run -p 127.0.0.1:4000:4000 --rm --mount type=bind,source=D:\blog,target=/srv/jekyll -it jekyll/jekyll:3.3 bash</code> - the image takes less than 100 MB, while the VM took 10+ GB! <code>type=bind</code> makes file changes visible both ways.</li>
+  </ul>
 
-<p>In the container’s bash:</p>
-<ul>
-  <li><code>jekyll serve</code> - builds the pages and starts a web server</li>
-  <li>my theme’s own commands: creating posts, regenerating tags etc.</li>
-</ul>
+  <p>In the container’s bash:</p>
+  <ul>
+    <li><code>jekyll serve</code> - builds the pages and starts a web server</li>
+    <li>my theme’s own commands: creating posts, regenerating tags etc.</li>
+  </ul>
 
-<p>Windows web browser:</p>
-<ul>
-  <li><code>http://localhost:4000</code> - the blog served from Docker</li>
-</ul>
+  <p>Windows web browser:</p>
+  <ul>
+    <li><code>http://localhost:4000</code> - the blog served from Docker</li>
+  </ul>
 
-<p>A great integration of three environments:</p>
-<ul>
-  <li>Jekyll in Docker as the blog engine</li>
-  <li>Bash on Ubuntu on Windows for editing and version control</li>
-  <li>Windows as the host and the testing client (it could be used for editing too, with an editor that keeps Linux line endings)</li>
-</ul>
+  <p>A great integration of three environments:</p>
+  <ul>
+    <li>Jekyll in Docker as the blog engine</li>
+    <li>Bash on Ubuntu on Windows for editing and version control</li>
+    <li>Windows as the host and the testing client (it could be used for editing too, with an editor that keeps Linux line endings)</li>
+  </ul>
 
-<h2 id="issues">Issues</h2>
-<ul>
-  <li>You need to learn Bash on Ubuntu on Windows. It isn’t hard and it’s worth it. People used to install Cygwin; now a real Linux shell comes with Windows, and its integration and performance will get closer to native.</li>
-  <li>You need to learn Docker. It helps in other projects too - nowadays a must-have.</li>
-  <li>For now, Jekyll’s auto-regeneration doesn’t work: the container doesn’t notice file changes made on the Windows side. Tight file system integration is hard, even more so because Linux file systems are superior to NTFS.</li>
-</ul>
+  <h2 id="issues">Issues</h2>
+  <ul>
+    <li>You need to learn Bash on Ubuntu on Windows. It isn’t hard and it’s worth it. People used to install Cygwin; now a real Linux shell comes with Windows, and its integration and performance will get closer to native.</li>
+    <li>You need to learn Docker. It helps in other projects too - nowadays a must-have.</li>
+    <li>For now, Jekyll’s auto-regeneration doesn’t work: the container doesn’t notice file changes made on the Windows side. Tight file system integration is hard, even more so because Linux file systems are superior to NTFS.</li>
+  </ul>
+
+</div>
+
+<div id="polski" class="post-language" lang="pl">
+
+  <p><strong>TLDR:</strong> Ręczna konfiguracja Jekylla kosztowała mnie kiedyś sześć godzin i jedną nieudaną próbę na Windowsie; oficjalny obraz Dockera skrócił to do trzydziestu minut od zera do działającego bloga. Polecenia, dzięki którym trio Windows-Bash-Docker współpracuje.</p>
+
+  <p>Najpierw jak trudna była kiedyś konfiguracja, potem czego zamiast tego używam.</p>
+
+  <p>Kiedy zaczynałem ten blog, postawienie środowiska zajęło mi około 6 godzin: nowa maszyna wirtualna z Linuksem, sieć z hostem i instalacja Jekylla…
+Nie było łatwo. Instalacja najnowszego Ruby z wtyczkami z oficjalnej strony kończyła się mylącym komunikatem błędu. Rozwiązaniem był menedżer wersji Ruby z jedną konkretną wersją Ruby.
+Na JVM i Linuksie nie jestem przyzwyczajony do takiej magii. Jak tylko zadziałało, nie śmiałem tego ruszać. Ale kiedyś i tak trzeba by było to zaktualizować…</p>
+
+  <p>Próbowałem też skonfigurować to natywnie na Windowsie, ale to nie jest wspierane, więc poddałem się po godzinie walki.</p>
+
+  <p>Summa summarum: długi i nieprzewidywalny proces. Dziś użyłem zamiast tego Dockera. Zespół Jekylla utrzymuje obraz ze środowiskiem gotowym do użycia, a Docker zajmuje się siecią i współdzieleniem katalogów.
+Od zera do działającego bloga w 30 minut. Bez strachu przed zepsuciem konfiguracji albo jej aktualizacją. To najlepsze z obu światów, z zapleczem w zespołach Microsoftu i Dockera.</p>
+
+  <h2 id="polecenia">Polecenia</h2>
+
+  <p>Bash on Ubuntu on Windows:</p>
+  <ul>
+    <li><code>cd /mnt/d/</code> - pliki edytowane z obu stron muszą leżeć na dysku Windows. Narzędzia Windows nie mogą ruszać plików wewnątrz systemu plików Ubuntu na Windows.</li>
+    <li><code>git clone https://github.com/kastoestoramadus/personal-jekyll-theme.git blog</code> - obraz Dockera to obraz Linuksa, więc oczekuje linuksowych końcówek wierszy. Dlatego Gita używam z Bash on Ubuntu on Windows i tamtejszego vima do edycji wpisów.</li>
+    <li><code>cd blog; git add *; git commit; git push origin master</code> - wszystko, co wygeneruje kontener, pojawia się i tu.</li>
+  </ul>
+
+  <p>PowerShell:</p>
+  <ul>
+    <li><code>docker run -p 127.0.0.1:4000:4000 --rm --mount type=bind,source=D:\blog,target=/srv/jekyll -it jekyll/jekyll:3.3 bash</code> - obraz zajmuje mniej niż 100 MB, maszyna wirtualna brała 10+ GB! <code>type=bind</code> sprawia, że zmiany plików widać w obie strony.</li>
+  </ul>
+
+  <p>W bashu kontenera:</p>
+  <ul>
+    <li><code>jekyll serve</code> - buduje strony i startuje serwer WWW</li>
+    <li>własne polecenia mojego motywu: tworzenie wpisów, regeneracja tagów itd.</li>
+  </ul>
+
+  <p>Przeglądarka WWW w Windows:</p>
+  <ul>
+    <li><code>http://localhost:4000</code> - blog serwowany z Dockera</li>
+  </ul>
+
+  <p>Świetna integracja trzech środowisk:</p>
+  <ul>
+    <li>Jekyll w Dockerze jako silnik bloga</li>
+    <li>Bash on Ubuntu on Windows do edycji i kontroli wersji</li>
+    <li>Windows jako host i klient testujący (mógłby służyć też do edycji, z edytorem, który zachowuje linuksowe znaki końca wiersza)</li>
+  </ul>
+
+  <h2 id="problemy">Problemy</h2>
+  <ul>
+    <li>Trzeba się nauczyć Bash on Ubuntu on Windows. To nie jest trudne i warto. Kiedyś ludzie instalowali Cygwin; teraz prawdziwa powłoka Linuksa jest dostarczana z Windowsem, a jej integracja i wydajność będą się zbliżać do natywnej.</li>
+    <li>Trzeba się nauczyć Dockera. Przydaje się też w innych projektach - dziś to must-have.</li>
+    <li>Na razie autoregeneracja Jekylla nie działa: kontener nie zauważa zmian plików zrobionych po stronie Windows. Ścisła integracja systemów plików jest trudna, tym bardziej że systemy plików Linuksa są lepsze od NTFS.</li>
+  </ul>
+
+</div>
 
 
           </div>
@@ -573,6 +641,8 @@ function addTohistory() {
 <!-- Javascript End -->
 
 
+    
+      <script src="/js/post-language-switch.js"></script>
     
 
   </body>
