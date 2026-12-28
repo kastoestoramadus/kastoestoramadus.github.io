@@ -18,7 +18,9 @@
   <meta name="author" content="Waldemar Wosiński">
   <meta name="keywords" content="scala, hocon, big data, software development, hardware, operating systems, waldemar wosinski">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="canonical" href="/preview/pr-4/dev/2017/12/17/scala-js-hmrc-successful-usecase.html?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">
+  <link rel="canonical" href="/preview/pr-4/dev/2017/12/17/scala-js-hmrc-successful-usecase.html?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1"><link rel="alternate" hreflang="en" href="https://blog.ww86.eu/preview/pr-4/dev/2017/12/17/scala-js-hmrc-successful-usecase.html">
+  <link rel="alternate" hreflang="pl" href="https://blog.ww86.eu/preview/pr-4/pl/dev/2017/12/17/scala-js-hmrc-successful-usecase.html">
+  <link rel="alternate" hreflang="x-default" href="https://blog.ww86.eu/preview/pr-4/dev/2017/12/17/scala-js-hmrc-successful-usecase.html">
   <title>{ IT blog - Waldemar Wosiński } | Successful Scala.js use case at HMRC</title>
 
   <!-- Bootstrap Core CSS -->
@@ -26,7 +28,7 @@
         integrity="sha512-Dop/vW3iOtayerlYAqCgkVr2aTr2ErwwTYOvRFUpzl2VhCMJyjQF0Q9TjUXIo6JhuM/3i0vVEt2e/7QQmnHQqw==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <!-- Custom CSS -->
-  <link href="/preview/pr-4/css/grayscale.css?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1" rel="stylesheet">
+  <link href="/preview/pr-4/css/grayscale.css?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1" rel="stylesheet">
   
 
   <!-- Custom Fonts -->
@@ -34,9 +36,9 @@
         integrity="sha512-SfTiTlX6kk+qitfevl/7LibUOeJWlt9rbyDn92a1DqWOw9vWG2MFoays0sgObmWazO5BQPiFucnnEAjpAB+/Sw==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
   <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
-  <link rel="stylesheet" href="/preview/pr-4/css/rrssb.css?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1" />
+  <link rel="stylesheet" href="/preview/pr-4/css/rrssb.css?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1" />
   
-    <link rel="shortcut icon" type="image/x-icon" href="/preview/pr-4/img/favicon.ico?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">
+    <link rel="shortcut icon" type="image/x-icon" href="/preview/pr-4/img/favicon.ico?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">
   
 
   
@@ -47,16 +49,16 @@
   <!-- iOS Web App mode -->
 
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <link rel="apple-touch-icon" sizes="36x36" href="/preview/pr-4/img/web-app/icon-36p.png?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">
-  <link rel="apple-touch-icon" sizes="48x48" href="/preview/pr-4/img/web-app/icon-48p.png?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">
-  <link rel="apple-touch-icon" sizes="72x72" href="/preview/pr-4/img/web-app/icon-72p.png?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">
-  <link rel="apple-touch-icon" sizes="96x96" href="/preview/pr-4/img/web-app/icon-96p.png?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">
-  <link rel="apple-touch-icon" sizes="144x144" href="/preview/pr-4/img/web-app/icon-144p.png?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">
-  <link rel="apple-touch-icon" sizes="192x192" href="/preview/pr-4/img/web-app/icon-192p.png?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">
+  <link rel="apple-touch-icon" sizes="36x36" href="/preview/pr-4/img/web-app/icon-36p.png?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">
+  <link rel="apple-touch-icon" sizes="48x48" href="/preview/pr-4/img/web-app/icon-48p.png?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">
+  <link rel="apple-touch-icon" sizes="72x72" href="/preview/pr-4/img/web-app/icon-72p.png?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">
+  <link rel="apple-touch-icon" sizes="96x96" href="/preview/pr-4/img/web-app/icon-96p.png?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">
+  <link rel="apple-touch-icon" sizes="144x144" href="/preview/pr-4/img/web-app/icon-144p.png?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">
+  <link rel="apple-touch-icon" sizes="192x192" href="/preview/pr-4/img/web-app/icon-192p.png?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">
 
   <!-- Android Web App mode -->
 
-  <link rel="manifest" href="/preview/pr-4/manifest.json?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">
+  <link rel="manifest" href="/preview/pr-4/manifest.json?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">
 
 
 
@@ -82,14 +84,14 @@
 
 
 
-<meta name="preview-build" content="d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">
+<meta name="preview-build" content="c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">
 <style>
 body { padding-bottom: 90px; }
 #preview-status { position: fixed; bottom: 0; left: 0; right: 0; z-index: 10000; padding: 10px 16px; background: #222; color: #fff; border-top: 1px solid #00cdff; font: 14px/1.5 Arial, sans-serif; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
 #preview-status a, #preview-status button { color: #00cdff; }
 #preview-status button { background: transparent; border: 1px solid #00cdff; padding: 4px 10px; }
 </style>
-<script defer src="/preview/pr-4/preview-status.js?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1"></script>
+<script defer src="/preview/pr-4/preview-status.js?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1"></script>
 </head>
 
 <!-- HEAD End -->
@@ -107,11 +109,11 @@ body { padding-bottom: 90px; }
         <i class="fa fa-bars"></i>
       </button>
       
-        <a class="navbar-brand" href="/preview/pr-4/?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">
+        <a class="navbar-brand" href="/preview/pr-4/?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">
       
           <div>
             
-              <img src="/preview/pr-4/img/black-lab-glass.ico?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1" alt="">
+              <img src="/preview/pr-4/img/black-lab-glass.ico?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1" alt="">
             
             { IT blog - Waldemar Wosiński }
           </div>
@@ -125,27 +127,27 @@ body { padding-bottom: 90px; }
           
             <li>
             
-                <a href="/preview/pr-4/?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1#about"> About </a>
+                <a href="/preview/pr-4/?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1#about"> About </a>
             
             </li>
           
             <li>
             
               
-                <a href="/preview/pr-4/blog/?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1"> Blog </a>
+                <a href="/preview/pr-4/blog/?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1"> Blog </a>
               
             
             </li>
           
             <li>
             
-                <a href="/preview/pr-4/?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1#timeline"> Timeline </a>
+                <a href="/preview/pr-4/?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1#timeline"> Timeline </a>
             
             </li>
           
             <li>
             
-                <a href="/preview/pr-4/?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1#contact"> Contact </a>
+                <a href="/preview/pr-4/?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1#contact"> Contact </a>
             
             </li>
           
@@ -190,15 +192,15 @@ body { padding-bottom: 90px; }
             <strong>17 Dec 2017</strong>
             <small>
               . category:
-              <a class="category" href="/preview/pr-4/categories/dev.html?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">
+              <a class="category" href="/preview/pr-4/categories/dev.html?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">
                 dev
               </a>.
-              <a href="/preview/pr-4/dev/2017/12/17/scala-js-hmrc-successful-usecase.html?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1#disqus_thread">Comments</a>
+              <a href="/preview/pr-4/dev/2017/12/17/scala-js-hmrc-successful-usecase.html?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1#disqus_thread">Comments</a>
               <br />
               
-                <a class="tag" href="/preview/pr-4/tags/scala.html?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">#scala</a>
+                <a class="tag" href="/preview/pr-4/tags/scala.html?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">#scala</a>
               
-                <a class="tag" href="/preview/pr-4/tags/js.html?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">#js</a>
+                <a class="tag" href="/preview/pr-4/tags/js.html?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">#js</a>
               
             </small>
           </h4>
@@ -206,20 +208,48 @@ body { padding-bottom: 90px; }
           <div style="text-align: left">
 
           
+            <nav class="post-language-switch" aria-label="Language / Język"><a href="#english" lang="en" hreflang="en" data-post-title="Successful Scala.js use case at HMRC">English</a>
+  <a href="/preview/pr-4/pl/dev/2017/12/17/scala-js-hmrc-successful-usecase.html?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1" lang="pl" hreflang="pl" data-post-title="Udane zastosowanie Scala.js w HMRC">Polski</a></nav>
 
-          <p>During my contract with HMRC (the UK tax authority) I saw a nice example of code sharing: one tax calculation engine, written in Scala, used by three mobile apps through Scala.js and by the website on the JVM.</p>
+          
 
-<p>The engine was written by another team for mobile platforms. Compiled to JavaScript, it ran on the JS engines of Windows, Android and iOS. Three apps, written in three different languages with three different UIs, shared the same calculation code. Testing and maintaining one engine was much easier than keeping three separate implementations in sync.</p>
+          <div id="english" class="post-language" lang="en">
 
-<p>Before that, I thought only Xamarin and RoboVM could share code like this. Scala.js is more flexible: each platform keeps its usual language and tools.</p>
+  <p><strong>TLDR:</strong> One Scala tax engine served three mobile apps via Scala.js and the website on the JVM, and later the web calculator too. A real-world case of writing the calculation code once and sharing it everywhere.</p>
 
-<p>Later the engine was reused once again for the web version of the <a href="https://www.tax.service.gov.uk/estimate-paye-take-home-pay/your-pay">tax calculator</a>. This time without JavaScript: Scala was compiled to JVM bytecode and ran on the server side.</p>
+  <p>During my contract with HMRC (the UK tax authority) I saw a nice example of code sharing: one tax calculation engine, written in Scala, used by three mobile apps through Scala.js and by the website on the JVM.</p>
 
-<p>There are plans for a web service that would serve the engine in JS form on demand. Third parties could then build their own UIs on top of an already verified tax engine.</p>
+  <p>The engine was written by another team for mobile platforms. Compiled to JavaScript, it ran on the JS engines of Windows, Android and iOS. Three apps, written in three different languages with three different UIs, shared the same calculation code. Testing and maintaining one engine was much easier than keeping three separate implementations in sync.</p>
 
-<h2 id="aws-lambda">AWS Lambda</h2>
-<p>I’ve also seen people use Scala.js on AWS Lambda. The JS version starts new Lambda instances fast, with no JVM start-up. Quite useful for very irregular traffic or rarely used Lambdas.</p>
+  <p>Before that, I thought only Xamarin and RoboVM could share code like this. Scala.js is more flexible: each platform keeps its usual language and tools.</p>
 
+  <p>Later the engine was reused once again for the web version of the <a href="https://www.tax.service.gov.uk/estimate-paye-take-home-pay/your-pay">tax calculator</a>. This time without JavaScript: Scala was compiled to JVM bytecode and ran on the server side.</p>
+
+  <p>There are plans for a web service that would serve the engine in JS form on demand. Third parties could then build their own UIs on top of an already verified tax engine.</p>
+
+  <h2 id="aws-lambda">AWS Lambda</h2>
+  <p>I’ve also seen people use Scala.js on AWS Lambda. The JS version starts new Lambda instances fast, with no JVM start-up. Quite useful for very irregular traffic or rarely used Lambdas.</p>
+
+</div>
+
+<div id="polski" class="post-language" lang="pl">
+
+  <p><strong>TLDR:</strong> Jeden silnik podatkowy w Scali obsługiwał trzy aplikacje mobilne przez Scala.js i stronę WWW na JVM, a później także kalkulator w internecie. Przypadek z życia: kod obliczeń napisany raz i współdzielony wszędzie.</p>
+
+  <p>Podczas kontraktu w HMRC (brytyjski urząd skarbowy) widziałem ładny przykład współdzielenia kodu: jeden silnik obliczania podatku, napisany w Scali, używany przez trzy aplikacje mobilne przez Scala.js i przez stronę WWW na JVM.</p>
+
+  <p>Silnik napisał inny zespół dla platform mobilnych. Skompilowany do JavaScriptu, działał na silnikach JS systemów Windows, Android i iOS. Trzy aplikacje, napisane w trzech różnych językach z trzema różnymi interfejsami, współdzieliły ten sam kod obliczeń. Testowanie i utrzymywanie jednego silnika było o wiele łatwiejsze niż utrzymywanie spójności trzech osobnych implementacji.</p>
+
+  <p>Wcześniej myślałem, że tylko Xamarin i RoboVM potrafią tak współdzielić kod. Scala.js jest bardziej elastyczna: każda platforma zachowuje swój zwykły język i narzędzia.</p>
+
+  <p>Później silnik wykorzystano jeszcze raz w wersji internetowej <a href="https://www.tax.service.gov.uk/estimate-paye-take-home-pay/your-pay">kalkulatora podatku</a>. Tym razem bez JavaScriptu: Scala została skompilowana do bajtkodu JVM i działała po stronie serwera.</p>
+
+  <p>Są plany usługi internetowej, która udostępniałaby silnik w postaci JS na żądanie. Strony trzecie mogłyby wtedy budować własne interfejsy na już sprawdzonym silniku podatkowym.</p>
+
+  <h2 id="aws-lambda-1">AWS Lambda</h2>
+  <p>Widziałem też, jak ludzie używają Scala.js na AWS Lambda. Wersja JS szybko uruchamia nowe instancje Lambda, bez startu JVM. Całkiem przydatne przy bardzo nieregularnym ruchu albo dla rzadko używanych Lambd.</p>
+
+</div>
 
 
           </div>
@@ -352,7 +382,7 @@ body { padding-bottom: 90px; }
 
           
           <div class="author row">
-            <img class="col-xs-4 col-sm-3 col-md-2" src="/preview/pr-4/img/author.png?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1" alt="Me" />
+            <img class="col-xs-4 col-sm-3 col-md-2" src="/preview/pr-4/img/author.png?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1" alt="Me" />
             <p class="col-xs-8 col-sm-9 col-md-10">
               Waldemar Wosiński - Scala & Big Data engineer, father and motorcyclist ;)
             </p>
@@ -374,7 +404,7 @@ body { padding-bottom: 90px; }
     
     <li><a href="https://github.com/kastoestoramadus" target="_blank"><i class="fa fa-github fa-fw"></i></a></li>
     
-    <li><a href="/preview/pr-4/feed.xml?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1" target="_blank"><i class="fa fa-rss fa-fw"></i></a></li>
+    <li><a href="/preview/pr-4/feed.xml?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1" target="_blank"><i class="fa fa-rss fa-fw"></i></a></li>
     
     
 </ul>
@@ -432,7 +462,7 @@ $(window).scroll(toggleNavCollapse);$(function(){$("a.page-scroll").on("click",f
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/scala.min.js"
           integrity="sha512-QDjsxmhxTkR3eTrb+6avQGa8cm1A7MjYAt8kslf2yXKJpdpNtMcEF6l5SrCoeVzsJbUyR1j1y4ofU+QSLi0QXg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <!-- highlight.js has no HOCON grammar, this one registers `hocon` and `conf` -->
-  <script src="/preview/pr-4/js/highlight-hocon.js?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1"></script>
+  <script src="/preview/pr-4/js/highlight-hocon.js?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1"></script>
   <script>
     hljs.highlightAll();
   </script>
@@ -447,7 +477,7 @@ $(window).scroll(toggleNavCollapse);$(function(){$("a.page-scroll").on("click",f
 
   <!-- Share buttons Start -->
 
-  <script src="/preview/pr-4/js/rrssb.min.js?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1"></script>
+  <script src="/preview/pr-4/js/rrssb.min.js?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1"></script>
 
   <!-- Share buttons End -->
 
@@ -470,9 +500,11 @@ function addTohistory() {
 
 
     
+      <script src="/preview/pr-4/js/post-language-switch.js?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1"></script>
+    
 
-  <aside id="preview-status" aria-label="Pull request preview" data-revision="d876c4f1dfb89fafe601513842ec0c9b1ab48f69" data-repository="kastoestoramadus/blog-src" data-pr="4">
-  <span>Preview PR #4 · revision d876c4f</span>
+  <aside id="preview-status" aria-label="Pull request preview" data-revision="c8897e2589504bd9fb6b288be198b9547381a233" data-repository="kastoestoramadus/blog-src" data-pr="4">
+  <span>Preview PR #4 · revision c8897e2</span>
   <span id="preview-freshness" role="status">Freshness not checked (JavaScript required).</span>
   <button type="button" id="preview-refresh" hidden>Refresh preview</button>
 </aside>

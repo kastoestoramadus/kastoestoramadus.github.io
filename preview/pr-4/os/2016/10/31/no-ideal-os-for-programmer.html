@@ -18,7 +18,9 @@
   <meta name="author" content="Waldemar Wosiński">
   <meta name="keywords" content="scala, hocon, big data, software development, hardware, operating systems, waldemar wosinski">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="canonical" href="/preview/pr-4/os/2016/10/31/no-ideal-os-for-programmer.html?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">
+  <link rel="canonical" href="/preview/pr-4/os/2016/10/31/no-ideal-os-for-programmer.html?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1"><link rel="alternate" hreflang="en" href="https://blog.ww86.eu/preview/pr-4/os/2016/10/31/no-ideal-os-for-programmer.html">
+  <link rel="alternate" hreflang="pl" href="https://blog.ww86.eu/preview/pr-4/pl/os/2016/10/31/no-ideal-os-for-programmer.html">
+  <link rel="alternate" hreflang="x-default" href="https://blog.ww86.eu/preview/pr-4/os/2016/10/31/no-ideal-os-for-programmer.html">
   <title>{ IT blog - Waldemar Wosiński } | There is no ideal OS for a programmer</title>
 
   <!-- Bootstrap Core CSS -->
@@ -26,7 +28,7 @@
         integrity="sha512-Dop/vW3iOtayerlYAqCgkVr2aTr2ErwwTYOvRFUpzl2VhCMJyjQF0Q9TjUXIo6JhuM/3i0vVEt2e/7QQmnHQqw==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <!-- Custom CSS -->
-  <link href="/preview/pr-4/css/grayscale.css?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1" rel="stylesheet">
+  <link href="/preview/pr-4/css/grayscale.css?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1" rel="stylesheet">
   
 
   <!-- Custom Fonts -->
@@ -34,9 +36,9 @@
         integrity="sha512-SfTiTlX6kk+qitfevl/7LibUOeJWlt9rbyDn92a1DqWOw9vWG2MFoays0sgObmWazO5BQPiFucnnEAjpAB+/Sw==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
   <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
-  <link rel="stylesheet" href="/preview/pr-4/css/rrssb.css?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1" />
+  <link rel="stylesheet" href="/preview/pr-4/css/rrssb.css?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1" />
   
-    <link rel="shortcut icon" type="image/x-icon" href="/preview/pr-4/img/favicon.ico?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">
+    <link rel="shortcut icon" type="image/x-icon" href="/preview/pr-4/img/favicon.ico?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">
   
 
   
@@ -47,16 +49,16 @@
   <!-- iOS Web App mode -->
 
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <link rel="apple-touch-icon" sizes="36x36" href="/preview/pr-4/img/web-app/icon-36p.png?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">
-  <link rel="apple-touch-icon" sizes="48x48" href="/preview/pr-4/img/web-app/icon-48p.png?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">
-  <link rel="apple-touch-icon" sizes="72x72" href="/preview/pr-4/img/web-app/icon-72p.png?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">
-  <link rel="apple-touch-icon" sizes="96x96" href="/preview/pr-4/img/web-app/icon-96p.png?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">
-  <link rel="apple-touch-icon" sizes="144x144" href="/preview/pr-4/img/web-app/icon-144p.png?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">
-  <link rel="apple-touch-icon" sizes="192x192" href="/preview/pr-4/img/web-app/icon-192p.png?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">
+  <link rel="apple-touch-icon" sizes="36x36" href="/preview/pr-4/img/web-app/icon-36p.png?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">
+  <link rel="apple-touch-icon" sizes="48x48" href="/preview/pr-4/img/web-app/icon-48p.png?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">
+  <link rel="apple-touch-icon" sizes="72x72" href="/preview/pr-4/img/web-app/icon-72p.png?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">
+  <link rel="apple-touch-icon" sizes="96x96" href="/preview/pr-4/img/web-app/icon-96p.png?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">
+  <link rel="apple-touch-icon" sizes="144x144" href="/preview/pr-4/img/web-app/icon-144p.png?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">
+  <link rel="apple-touch-icon" sizes="192x192" href="/preview/pr-4/img/web-app/icon-192p.png?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">
 
   <!-- Android Web App mode -->
 
-  <link rel="manifest" href="/preview/pr-4/manifest.json?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">
+  <link rel="manifest" href="/preview/pr-4/manifest.json?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">
 
 
 
@@ -82,14 +84,14 @@
 
 
 
-<meta name="preview-build" content="d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">
+<meta name="preview-build" content="c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">
 <style>
 body { padding-bottom: 90px; }
 #preview-status { position: fixed; bottom: 0; left: 0; right: 0; z-index: 10000; padding: 10px 16px; background: #222; color: #fff; border-top: 1px solid #00cdff; font: 14px/1.5 Arial, sans-serif; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
 #preview-status a, #preview-status button { color: #00cdff; }
 #preview-status button { background: transparent; border: 1px solid #00cdff; padding: 4px 10px; }
 </style>
-<script defer src="/preview/pr-4/preview-status.js?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1"></script>
+<script defer src="/preview/pr-4/preview-status.js?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1"></script>
 </head>
 
 <!-- HEAD End -->
@@ -107,11 +109,11 @@ body { padding-bottom: 90px; }
         <i class="fa fa-bars"></i>
       </button>
       
-        <a class="navbar-brand" href="/preview/pr-4/?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">
+        <a class="navbar-brand" href="/preview/pr-4/?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">
       
           <div>
             
-              <img src="/preview/pr-4/img/black-lab-glass.ico?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1" alt="">
+              <img src="/preview/pr-4/img/black-lab-glass.ico?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1" alt="">
             
             { IT blog - Waldemar Wosiński }
           </div>
@@ -125,27 +127,27 @@ body { padding-bottom: 90px; }
           
             <li>
             
-                <a href="/preview/pr-4/?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1#about"> About </a>
+                <a href="/preview/pr-4/?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1#about"> About </a>
             
             </li>
           
             <li>
             
               
-                <a href="/preview/pr-4/blog/?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1"> Blog </a>
+                <a href="/preview/pr-4/blog/?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1"> Blog </a>
               
             
             </li>
           
             <li>
             
-                <a href="/preview/pr-4/?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1#timeline"> Timeline </a>
+                <a href="/preview/pr-4/?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1#timeline"> Timeline </a>
             
             </li>
           
             <li>
             
-                <a href="/preview/pr-4/?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1#contact"> Contact </a>
+                <a href="/preview/pr-4/?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1#contact"> Contact </a>
             
             </li>
           
@@ -190,17 +192,17 @@ body { padding-bottom: 90px; }
             <strong>31 Oct 2016</strong>
             <small>
               . category:
-              <a class="category" href="/preview/pr-4/categories/os.html?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">
+              <a class="category" href="/preview/pr-4/categories/os.html?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">
                 os
               </a>.
-              <a href="/preview/pr-4/os/2016/10/31/no-ideal-os-for-programmer.html?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1#disqus_thread">Comments</a>
+              <a href="/preview/pr-4/os/2016/10/31/no-ideal-os-for-programmer.html?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1#disqus_thread">Comments</a>
               <br />
               
-                <a class="tag" href="/preview/pr-4/tags/windows.html?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">#windows</a>
+                <a class="tag" href="/preview/pr-4/tags/windows.html?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">#windows</a>
               
-                <a class="tag" href="/preview/pr-4/tags/linux.html?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">#linux</a>
+                <a class="tag" href="/preview/pr-4/tags/linux.html?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">#linux</a>
               
-                <a class="tag" href="/preview/pr-4/tags/macos.html?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1">#macos</a>
+                <a class="tag" href="/preview/pr-4/tags/macos.html?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1">#macos</a>
               
             </small>
           </h4>
@@ -208,52 +210,114 @@ body { padding-bottom: 90px; }
           <div style="text-align: left">
 
           
+            <nav class="post-language-switch" aria-label="Language / Język"><a href="#english" lang="en" hreflang="en" data-post-title="There is no ideal OS for a programmer">English</a>
+  <a href="/preview/pr-4/pl/os/2016/10/31/no-ideal-os-for-programmer.html?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1" lang="pl" hreflang="pl" data-post-title="Nie ma idealnego systemu operacyjnego dla programisty">Polski</a></nav>
 
-          <p>There is no OS that is ideal for a programmer both at work and at home.</p>
+          
 
-<p>I write from a JVM developer’s perspective, but it’s probably similar for all non-.NET languages.</p>
+          <div id="english" class="post-language" lang="en">
 
-<h2 id="windows">Windows</h2>
-<ul>
-  <li>The most popular one.</li>
-  <li>Great for home use, no doubt - it’s tuned for that.</li>
-  <li>For work, it isn’t from the Unix family and has no central repository of development tools. Meanwhile most servers run Linux, which is cheap, reliable and tuned for constant work.</li>
-  <li>Everything you need for work is there, but it isn’t easy to set up and maintain…</li>
-  <li>Windows 10 has virtual desktops, at last!</li>
-</ul>
+  <p><strong>TLDR:</strong> No single OS serves a JVM developer well both at work and at home: Windows wins at home, Linux at work, macOS is the pricey compromise. Here is the honest list from each side.</p>
 
-<h2 id="linux">Linux</h2>
-<ul>
-  <li>Very good for work. What you learn here, you use on servers too. Tools are easy to install and maintain.</li>
-  <li>It sucks for home use… The desktop isn’t well tested. It shares its heart with servers, but that’s not enough, and from time to time you need workarounds.</li>
-</ul>
+  <p>There is no OS that is ideal for a programmer both at work and at home.</p>
 
-<p>Fancy features that development doesn’t need depend on unpaid developers. If they haven’t built what you need, no company will do it for you. Unlike Windows, Linux has no big group of users who pay for… anything.</p>
+  <p>I write from a JVM developer’s perspective, but it’s probably similar for all non-.NET languages.</p>
 
-<h2 id="macos">macOS</h2>
-<ul>
-  <li>The best compromise between work and home. It’s designed for regular users and it’s Unix-based.</li>
-  <li>For work it’s a bit worse than Linux. The default software sources are tuned for regular users, not developers, right?</li>
-  <li>3D gaming, hardware support, a great non-development experience - it’s all there for you.</li>
-  <li>Apple sets global trends with its products.</li>
-</ul>
+  <h2 id="windows">Windows</h2>
+  <ul>
+    <li>The most popular one.</li>
+    <li>Great for home use, no doubt - it’s tuned for that.</li>
+    <li>For work, it isn’t from the Unix family and has no central repository of development tools. Meanwhile most servers run Linux, which is cheap, reliable and tuned for constant work.</li>
+    <li>Everything you need for work is there, but it isn’t easy to set up and maintain…</li>
+    <li>Windows 10 has virtual desktops, at last!</li>
+  </ul>
 
-<p>But…</p>
+  <h2 id="linux">Linux</h2>
+  <ul>
+    <li>Very good for work. What you learn here, you use on servers too. Tools are easy to install and maintain.</li>
+    <li>It sucks for home use… The desktop isn’t well tested. It shares its heart with servers, but that’s not enough, and from time to time you need workarounds.</li>
+  </ul>
 
-<ul>
-  <li>You have to learn a new keyboard layout. Ctrl is Cmd, Super is… argh, changing habits is hard.</li>
-  <li>It’s so expensive. In Poland it’s even 30% more expensive than in the US.</li>
-  <li>Big user communities exist only in rich countries. Want a gadget? Ship it from the USA.</li>
-  <li>Apple delays new features on purpose, for profit. Touch ID came to Macs 12 years after the first fingerprint readers appeared in laptops, and 3 years after Apple put it in the iPhone.</li>
-  <li>Hardware not designed specifically for Macs often doesn’t work with them. That raises the price of the whole setup.</li>
-  <li>No numeric keypad in 15-inch MacBooks. If you don’t like the keyboard, well… you can use an external one ;P.</li>
-  <li>In 2016: do you want Touch ID? OK, then say goodbye to Esc and F1-F12… Why? Because here a developer is a second-class citizen, and regular users benefit more from a dynamic touch panel. Lenovo’s Windows laptops have a similar story with the F keys.</li>
-</ul>
+  <p>Fancy features that development doesn’t need depend on unpaid developers. If they haven’t built what you need, no company will do it for you. Unlike Windows, Linux has no big group of users who pay for… anything.</p>
 
-<h2 id="now-you-see">Now you see</h2>
-<p>There is no clear winner. If you have found a better solution, please share it in a comment.</p>
+  <h2 id="macos">macOS</h2>
+  <ul>
+    <li>The best compromise between work and home. It’s designed for regular users and it’s Unix-based.</li>
+    <li>For work it’s a bit worse than Linux. The default software sources are tuned for regular users, not developers, right?</li>
+    <li>3D gaming, hardware support, a great non-development experience - it’s all there for you.</li>
+    <li>Apple sets global trends with its products.</li>
+  </ul>
 
-<p>For now I use Windows 10 and Linux (Ubuntu with Unity or MATE, Ubuntu Server or CentOS). With some virtualization skills and spare RAM, I get the best of both worlds.</p>
+  <p>But…</p>
+
+  <ul>
+    <li>You have to learn a new keyboard layout. Ctrl is Cmd, Super is… argh, changing habits is hard.</li>
+    <li>It’s so expensive. In Poland it’s even 30% more expensive than in the US.</li>
+    <li>Big user communities exist only in rich countries. Want a gadget? Ship it from the USA.</li>
+    <li>Apple delays new features on purpose, for profit. Touch ID came to Macs 12 years after the first fingerprint readers appeared in laptops, and 3 years after Apple put it in the iPhone.</li>
+    <li>Hardware not designed specifically for Macs often doesn’t work with them. That raises the price of the whole setup.</li>
+    <li>No numeric keypad in 15-inch MacBooks. If you don’t like the keyboard, well… you can use an external one ;P.</li>
+    <li>In 2016: do you want Touch ID? OK, then say goodbye to Esc and F1-F12… Why? Because here a developer is a second-class citizen, and regular users benefit more from a dynamic touch panel. Lenovo’s Windows laptops have a similar story with the F keys.</li>
+  </ul>
+
+  <h2 id="now-you-see">Now you see</h2>
+  <p>There is no clear winner. If you have found a better solution, please share it in a comment.</p>
+
+  <p>For now I use Windows 10 and Linux (Ubuntu with Unity or MATE, Ubuntu Server or CentOS). With some virtualization skills and spare RAM, I get the best of both worlds.</p>
+
+</div>
+
+<div id="polski" class="post-language" lang="pl">
+
+  <p><strong>TLDR:</strong> Żaden system operacyjny nie służy programiście JVM dobrze i w pracy, i w domu: Windows wygrywa w domu, Linux w pracy, macOS jest drogim kompromisem. Oto szczera lista z każdej strony.</p>
+
+  <p>Nie ma systemu operacyjnego, który byłby idealny dla programisty i w pracy, i w domu.</p>
+
+  <p>Piszę z perspektywy programisty JVM, ale dla wszystkich języków spoza .NET jest pewnie podobnie.</p>
+
+  <h2 id="windows-1">Windows</h2>
+  <ul>
+    <li>Najpopularniejszy.</li>
+    <li>Świetny do użytku w domu, bez dyskusji - jest do tego strojony.</li>
+    <li>Do pracy: nie jest z rodziny Unix i nie ma centralnego repozytorium narzędzi deweloperskich. Tymczasem większość serwerów działa na Linuksie, który jest tani, niezawodny i strojony do nieustannej pracy.</li>
+    <li>Wszystko, czego potrzebujesz do pracy, tam jest, ale nie jest łatwo to skonfigurować i utrzymać…</li>
+    <li>Windows 10 ma wreszcie wirtualne pulpity!</li>
+  </ul>
+
+  <h2 id="linux-1">Linux</h2>
+  <ul>
+    <li>Bardzo dobry do pracy. Czego się tu nauczysz, używasz też na serwerach. Narzędzia instaluje i utrzymuje się łatwo.</li>
+    <li>Do użytku domowego jest słaby… Pulpit nie jest dobrze przetestowany. Dzieli serce z serwerami, ale to nie wystarcza i co jakiś czas trzeba użyć obejść.</li>
+  </ul>
+
+  <p>Bajery, których programowanie nie potrzebuje, zależą od nieopłacanych deweloperów. Jeśli nie zbudowali tego, czego potrzebujesz, żadna firma nie zrobi tego za ciebie. W przeciwieństwie do Windowsa Linux nie ma dużej grupy użytkowników, którzy płacą za… cokolwiek.</p>
+
+  <h2 id="macos-1">macOS</h2>
+  <ul>
+    <li>Najlepszy kompromis między pracą a domem. Jest projektowany dla zwykłych użytkowników i opiera się na Uniksie.</li>
+    <li>Do pracy jest trochę gorszy niż Linux. Domyślne źródła oprogramowania są strojone pod zwykłych użytkowników, nie pod programistów, prawda?</li>
+    <li>Gry 3D, wsparcie sprzętu, świetne doświadczenie poza programowaniem - to wszystko tam masz.</li>
+    <li>Apple wyznacza globalne trendy swoimi produktami.</li>
+  </ul>
+
+  <p>Ale…</p>
+
+  <ul>
+    <li>Musisz nauczyć się nowego układu klawiatury. Ctrl to Cmd, Super to… ach, zmiana nawyków jest trudna.</li>
+    <li>To bardzo drogie. W Polsce jest nawet 30% drożej niż w USA.</li>
+    <li>Duże społeczności użytkowników istnieją tylko w bogatych krajach. Chcesz gadżet? Sprowadź go z USA.</li>
+    <li>Apple celowo opóźnia nowe funkcje dla zysku. Touch ID trafił do Maców 12 lat po tym, jak pierwsze czytniki odcisków palców pojawiły się w laptopach, i 3 lata po tym, jak Apple umieścił go w iPhonie.</li>
+    <li>Sprzęt niezaprojektowany specjalnie dla Maców często z nimi nie działa. To podnosi cenę całego zestawu.</li>
+    <li>Brak klawiatury numerycznej w 15-calowych MacBookach. Jeśli nie lubisz tej klawiatury, cóż… możesz użyć zewnętrznej ;P.</li>
+    <li>W 2016 roku: chcesz Touch ID? Dobrze, to pożegnaj się z Esc i F1-F12… Dlaczego? Bo tu programista jest obywatelem drugiej kategorii, a zwykli użytkownicy bardziej skorzystają na dynamicznym panelu dotykowym. Laptopy Lenovo z Windowsem mają podobną historię z klawiszami F.</li>
+  </ul>
+
+  <h2 id="teraz-ju-widzisz">Teraz już widzisz</h2>
+  <p>Nie ma jasnego zwycięzcy. Jeśli znalazłeś lepsze rozwiązanie, podziel się nim w komentarzu.</p>
+
+  <p>Na razie używam Windowsa 10 i Linuksa (Ubuntu z Unity albo MATE, Ubuntu Server lub CentOS). Przy odrobinie umiejętności wirtualizacji i zapasie RAM-u mam to, co najlepsze z obu światów.</p>
+
+</div>
 
 
           </div>
@@ -386,7 +450,7 @@ body { padding-bottom: 90px; }
 
           
           <div class="author row">
-            <img class="col-xs-4 col-sm-3 col-md-2" src="/preview/pr-4/img/author.png?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1" alt="Me" />
+            <img class="col-xs-4 col-sm-3 col-md-2" src="/preview/pr-4/img/author.png?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1" alt="Me" />
             <p class="col-xs-8 col-sm-9 col-md-10">
               Waldemar Wosiński - Scala & Big Data engineer, father and motorcyclist ;)
             </p>
@@ -408,7 +472,7 @@ body { padding-bottom: 90px; }
     
     <li><a href="https://github.com/kastoestoramadus" target="_blank"><i class="fa fa-github fa-fw"></i></a></li>
     
-    <li><a href="/preview/pr-4/feed.xml?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1" target="_blank"><i class="fa fa-rss fa-fw"></i></a></li>
+    <li><a href="/preview/pr-4/feed.xml?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1" target="_blank"><i class="fa fa-rss fa-fw"></i></a></li>
     
     
 </ul>
@@ -466,7 +530,7 @@ $(window).scroll(toggleNavCollapse);$(function(){$("a.page-scroll").on("click",f
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/scala.min.js"
           integrity="sha512-QDjsxmhxTkR3eTrb+6avQGa8cm1A7MjYAt8kslf2yXKJpdpNtMcEF6l5SrCoeVzsJbUyR1j1y4ofU+QSLi0QXg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <!-- highlight.js has no HOCON grammar, this one registers `hocon` and `conf` -->
-  <script src="/preview/pr-4/js/highlight-hocon.js?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1"></script>
+  <script src="/preview/pr-4/js/highlight-hocon.js?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1"></script>
   <script>
     hljs.highlightAll();
   </script>
@@ -481,7 +545,7 @@ $(window).scroll(toggleNavCollapse);$(function(){$("a.page-scroll").on("click",f
 
   <!-- Share buttons Start -->
 
-  <script src="/preview/pr-4/js/rrssb.min.js?preview=d876c4f1dfb89fafe601513842ec0c9b1ab48f69-45400828235-1"></script>
+  <script src="/preview/pr-4/js/rrssb.min.js?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1"></script>
 
   <!-- Share buttons End -->
 
@@ -504,9 +568,11 @@ function addTohistory() {
 
 
     
+      <script src="/preview/pr-4/js/post-language-switch.js?preview=c8897e2589504bd9fb6b288be198b9547381a233-52381388318-1"></script>
+    
 
-  <aside id="preview-status" aria-label="Pull request preview" data-revision="d876c4f1dfb89fafe601513842ec0c9b1ab48f69" data-repository="kastoestoramadus/blog-src" data-pr="4">
-  <span>Preview PR #4 · revision d876c4f</span>
+  <aside id="preview-status" aria-label="Pull request preview" data-revision="c8897e2589504bd9fb6b288be198b9547381a233" data-repository="kastoestoramadus/blog-src" data-pr="4">
+  <span>Preview PR #4 · revision c8897e2</span>
   <span id="preview-freshness" role="status">Freshness not checked (JavaScript required).</span>
   <button type="button" id="preview-refresh" hidden>Refresh preview</button>
 </aside>

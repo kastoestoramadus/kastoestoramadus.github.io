@@ -33,7 +33,7 @@
   <text x="750" y="123" text-anchor="middle" font-size="13" fill="#1a1a1a">Internet</text>
   <line x1="750" y1="144" x2="750" y2="200" stroke="#555" stroke-width="2"/>
   <polygon points="750,208 744,196 756,196" fill="#555"/>
-  <rect x="640" y="208" width="220" height="58" rx="8" fill="#e8f5e9" stroke="#4b9b63"/>
+  <rect x="600" y="208" width="300" height="58" rx="8" fill="#e8f5e9" stroke="#4b9b63"/>
   <text x="750" y="231" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Router: zapora stanowa</text>
   <text x="750" y="250" text-anchor="middle" font-size="11.5" fill="#555">domyślnie blokuje niewywołany ruch (RFC 6092)</text>
   <line x1="750" y1="266" x2="750" y2="330" stroke="#555" stroke-width="2"/>

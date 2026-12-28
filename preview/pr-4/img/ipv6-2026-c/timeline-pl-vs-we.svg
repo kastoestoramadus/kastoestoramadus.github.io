@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 510" font-family="system-ui, 'Segoe UI', sans-serif">
-  <rect x="0" y="0" width="1000" height="510" fill="#ffffff"/>
-  <text x="500" y="28" text-anchor="middle" font-size="19" font-weight="bold" fill="#1a1a1a">Użytkownicy mogący korzystać z IPv6 (APNIC Labs, 30 dni, %)</text>
-  <text x="500" y="48" text-anchor="middle" font-size="12" fill="#555">Dane: data1.labs.apnic.net/v6stats/v6economy/, pobrane 2026-10-23; odczyty: X 2013 oraz czerwiec 2016–2024, X 2026</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 510" font-family="system-ui, 'Segoe UI', sans-serif">
+  <rect x="0" y="0" width="1080" height="510" fill="#ffffff"/>
+  <text x="540" y="28" text-anchor="middle" font-size="19" font-weight="bold" fill="#1a1a1a">Użytkownicy mogący korzystać z IPv6 (APNIC Labs, 30 dni, %)</text>
+  <text x="540" y="48" text-anchor="middle" font-size="12" fill="#555">Dane: data1.labs.apnic.net/v6stats/v6economy/, pobrane 2026-10-23; odczyty: X 2013 oraz czerwiec 2016–2024, X 2026</text>
 
   <!-- gridlines -->
   <g stroke="#dddddd" stroke-width="1">
@@ -26,10 +26,10 @@
 
   <!-- end labels -->
   <g font-size="13" font-weight="bold">
-    <text x="956" y="114" fill="#1b9e77" text-anchor="end" transform="translate(34,0)">Belgia 71,5%</text>
-    <text x="956" y="140" fill="#7570b8" text-anchor="end" transform="translate(34,26)">Niemcy 72,5%</text>
-    <text x="956" y="62" fill="#d95f02" text-anchor="end" transform="translate(34,0)">Francja 85,8%</text>
-    <text x="956" y="290" fill="#c0392b" text-anchor="end" transform="translate(34,0)">Polska 19,7%</text>
+    <text x="958" y="121" fill="#1b9e77">Belgia 71,5%</text>
+    <text x="958" y="104" fill="#7570b8">Niemcy 72,5%</text>
+    <text x="958" y="60" fill="#d95f02">Francja 85,8%</text>
+    <text x="958" y="310" fill="#c0392b">Polska 19,7%</text>
   </g>
 
   <!-- annotations -->
