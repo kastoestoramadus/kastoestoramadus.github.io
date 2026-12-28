@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" font-family="sans-serif" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" font-family="sans-serif" font-size="14">
   <title>Dlaczego 2^64 adresów nie ukrywa hostu</title>
   <desc>Slepy skan calej podsieci /64 jest niewykonalny, ale DNS, logi CT, wzorcowe adresy i własny ruch hosta prowadza do celu.</desc>
   <!-- center: subnet -->

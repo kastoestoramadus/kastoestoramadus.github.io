@@ -18,7 +18,9 @@
   <meta name="author" content="Waldemar Wosiński">
   <meta name="keywords" content="scala, hocon, big data, software development, hardware, operating systems, waldemar wosinski">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="canonical" href="/preview/pr-3/dev/2026/10/05/hocon-my-parser-and-rendering-contributions.html?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1">
+  <link rel="canonical" href="/preview/pr-3/dev/2026/10/05/hocon-my-parser-and-rendering-contributions.html?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1"><link rel="alternate" hreflang="en" href="https://blog.ww86.eu/preview/pr-3/dev/2026/10/05/hocon-my-parser-and-rendering-contributions.html">
+  <link rel="alternate" hreflang="pl" href="https://blog.ww86.eu/preview/pr-3/pl/dev/2026/10/05/hocon-my-parser-and-rendering-contributions.html">
+  <link rel="alternate" hreflang="x-default" href="https://blog.ww86.eu/preview/pr-3/dev/2026/10/05/hocon-my-parser-and-rendering-contributions.html">
   <title>{ IT blog - Waldemar Wosiński } | HOCON - my parser and rendering contributions</title>
 
   <!-- Bootstrap Core CSS -->
@@ -26,7 +28,7 @@
         integrity="sha512-Dop/vW3iOtayerlYAqCgkVr2aTr2ErwwTYOvRFUpzl2VhCMJyjQF0Q9TjUXIo6JhuM/3i0vVEt2e/7QQmnHQqw==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <!-- Custom CSS -->
-  <link href="/preview/pr-3/css/grayscale.css?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1" rel="stylesheet">
+  <link href="/preview/pr-3/css/grayscale.css?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1" rel="stylesheet">
   
 
   <!-- Custom Fonts -->
@@ -34,9 +36,9 @@
         integrity="sha512-SfTiTlX6kk+qitfevl/7LibUOeJWlt9rbyDn92a1DqWOw9vWG2MFoays0sgObmWazO5BQPiFucnnEAjpAB+/Sw==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
   <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
-  <link rel="stylesheet" href="/preview/pr-3/css/rrssb.css?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1" />
+  <link rel="stylesheet" href="/preview/pr-3/css/rrssb.css?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1" />
   
-    <link rel="shortcut icon" type="image/x-icon" href="/preview/pr-3/img/favicon.ico?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1">
+    <link rel="shortcut icon" type="image/x-icon" href="/preview/pr-3/img/favicon.ico?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1">
   
 
   
@@ -47,16 +49,16 @@
   <!-- iOS Web App mode -->
 
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <link rel="apple-touch-icon" sizes="36x36" href="/preview/pr-3/img/web-app/icon-36p.png?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1">
-  <link rel="apple-touch-icon" sizes="48x48" href="/preview/pr-3/img/web-app/icon-48p.png?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1">
-  <link rel="apple-touch-icon" sizes="72x72" href="/preview/pr-3/img/web-app/icon-72p.png?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1">
-  <link rel="apple-touch-icon" sizes="96x96" href="/preview/pr-3/img/web-app/icon-96p.png?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1">
-  <link rel="apple-touch-icon" sizes="144x144" href="/preview/pr-3/img/web-app/icon-144p.png?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1">
-  <link rel="apple-touch-icon" sizes="192x192" href="/preview/pr-3/img/web-app/icon-192p.png?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1">
+  <link rel="apple-touch-icon" sizes="36x36" href="/preview/pr-3/img/web-app/icon-36p.png?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1">
+  <link rel="apple-touch-icon" sizes="48x48" href="/preview/pr-3/img/web-app/icon-48p.png?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1">
+  <link rel="apple-touch-icon" sizes="72x72" href="/preview/pr-3/img/web-app/icon-72p.png?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1">
+  <link rel="apple-touch-icon" sizes="96x96" href="/preview/pr-3/img/web-app/icon-96p.png?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1">
+  <link rel="apple-touch-icon" sizes="144x144" href="/preview/pr-3/img/web-app/icon-144p.png?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1">
+  <link rel="apple-touch-icon" sizes="192x192" href="/preview/pr-3/img/web-app/icon-192p.png?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1">
 
   <!-- Android Web App mode -->
 
-  <link rel="manifest" href="/preview/pr-3/manifest.json?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1">
+  <link rel="manifest" href="/preview/pr-3/manifest.json?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1">
 
 
 
@@ -82,14 +84,14 @@
 
 
 
-<meta name="preview-build" content="fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1">
+<meta name="preview-build" content="a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1">
 <style>
 body { padding-bottom: 90px; }
 #preview-status { position: fixed; bottom: 0; left: 0; right: 0; z-index: 10000; padding: 10px 16px; background: #222; color: #fff; border-top: 1px solid #00cdff; font: 14px/1.5 Arial, sans-serif; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
 #preview-status a, #preview-status button { color: #00cdff; }
 #preview-status button { background: transparent; border: 1px solid #00cdff; padding: 4px 10px; }
 </style>
-<script defer src="/preview/pr-3/preview-status.js?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1"></script>
+<script defer src="/preview/pr-3/preview-status.js?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1"></script>
 </head>
 
 <!-- HEAD End -->
@@ -107,11 +109,11 @@ body { padding-bottom: 90px; }
         <i class="fa fa-bars"></i>
       </button>
       
-        <a class="navbar-brand" href="/preview/pr-3/?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1">
+        <a class="navbar-brand" href="/preview/pr-3/?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1">
       
           <div>
             
-              <img src="/preview/pr-3/img/black-lab-glass.ico?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1" alt="">
+              <img src="/preview/pr-3/img/black-lab-glass.ico?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1" alt="">
             
             { IT blog - Waldemar Wosiński }
           </div>
@@ -125,27 +127,27 @@ body { padding-bottom: 90px; }
           
             <li>
             
-                <a href="/preview/pr-3/?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1#about"> About </a>
+                <a href="/preview/pr-3/?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1#about"> About </a>
             
             </li>
           
             <li>
             
               
-                <a href="/preview/pr-3/blog/?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1"> Blog </a>
+                <a href="/preview/pr-3/blog/?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1"> Blog </a>
               
             
             </li>
           
             <li>
             
-                <a href="/preview/pr-3/?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1#timeline"> Timeline </a>
+                <a href="/preview/pr-3/?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1#timeline"> Timeline </a>
             
             </li>
           
             <li>
             
-                <a href="/preview/pr-3/?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1#contact"> Contact </a>
+                <a href="/preview/pr-3/?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1#contact"> Contact </a>
             
             </li>
           
@@ -190,19 +192,19 @@ body { padding-bottom: 90px; }
             <strong>05 Oct 2026</strong>
             <small>
               . category:
-              <a class="category" href="/preview/pr-3/categories/dev.html?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1">
+              <a class="category" href="/preview/pr-3/categories/dev.html?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1">
                 dev
               </a>.
-              <a href="/preview/pr-3/dev/2026/10/05/hocon-my-parser-and-rendering-contributions.html?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1#disqus_thread">Comments</a>
+              <a href="/preview/pr-3/dev/2026/10/05/hocon-my-parser-and-rendering-contributions.html?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1#disqus_thread">Comments</a>
               <br />
               
-                <a class="tag" href="/preview/pr-3/tags/scala.html?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1">#scala</a>
+                <a class="tag" href="/preview/pr-3/tags/scala.html?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1">#scala</a>
               
-                <a class="tag" href="/preview/pr-3/tags/hocon.html?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1">#hocon</a>
+                <a class="tag" href="/preview/pr-3/tags/hocon.html?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1">#hocon</a>
               
-                <a class="tag" href="/preview/pr-3/tags/config.html?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1">#config</a>
+                <a class="tag" href="/preview/pr-3/tags/config.html?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1">#config</a>
               
-                <a class="tag" href="/preview/pr-3/tags/opensource.html?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1">#opensource</a>
+                <a class="tag" href="/preview/pr-3/tags/opensource.html?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1">#opensource</a>
               
             </small>
           </h4>
@@ -210,14 +212,20 @@ body { padding-bottom: 90px; }
           <div style="text-align: left">
 
           
+            <nav class="post-language-switch" aria-label="Language / Język"><a href="#english" lang="en" hreflang="en" data-post-title="HOCON - my parser and rendering contributions">English</a>
+  <a href="/preview/pr-3/pl/dev/2026/10/05/hocon-my-parser-and-rendering-contributions.html?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1" lang="pl" hreflang="pl" data-post-title="HOCON - mój wkład w parser i renderowanie">Polski</a></nav>
 
-          <p><strong>TLDR:</strong> As of 8 October 2026 I have fixed the renderer in <a href="https://github.com/ekrich/sconfig">sconfig</a> (Scala port of HOCON): 43 PRs, 23 merged. The port and the Java original <a href="https://github.com/lightbend/config">lightbend/config</a> share their bugs, so I probe both and send the fix to both: 17 PRs upstream, 3 merged. Bugfixes get merged there, features don’t. AI agents did much of the typing; every claim was checked by running code.</p>
+          
 
-<div class="contribution-banner" data-author="kastoestoramadus" style="margin: 1.5em 0; padding: 12px 16px; border: 2px solid #00cdff; border-radius: 4px;">
+          <div id="english" class="post-language" lang="en">
+
+  <p><strong>TLDR:</strong> As of 8 October 2026 I have fixed the renderer in <a href="https://github.com/ekrich/sconfig">sconfig</a> (Scala port of HOCON): 43 PRs, 23 merged. The port and the Java original <a href="https://github.com/lightbend/config">lightbend/config</a> share their bugs, so I probe both and send the fix to both: 17 PRs upstream, 3 merged. Bugfixes get merged there, features don’t. AI agents did much of the typing; every claim was checked by running code.</p>
+
+  <div class="contribution-banner" data-author="kastoestoramadus" style="margin: 1.5em 0; padding: 12px 16px; border: 2px solid #00cdff; border-radius: 4px;">
   <strong>Open-source PRs by <a href="https://github.com/kastoestoramadus">kastoestoramadus</a>, live from GitHub</strong>
   <div class="cb-repos" style="display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; overflow: hidden; line-height: 1.6em; max-height: calc(2 * 1.6em);"></div>
 </div>
-<script>
+  <script>
 (function () {
   var box = document.querySelector('.contribution-banner[data-author="kastoestoramadus"]');
   if (!box || !window.fetch) return;
@@ -253,124 +261,291 @@ body { padding-bottom: 90px; }
 })();
 </script>
 
-<p>This follows <a href="/preview/pr-3/dev/2026/01/16/hocon-beats-the-competition.html?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1">HOCON - the config format YAML should have been</a>.</p>
+  <p>This follows <a href="/preview/pr-3/dev/2026/01/16/hocon-beats-the-competition.html?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1">HOCON - the config format YAML should have been</a>.</p>
 
-<h2 id="same-bug-in-both">Same bug in both</h2>
-<p>The Scala port sconfig exists because Scala.js and Scala Native have no JVM and cannot run the Java library, and because Lightbend keeps lightbend/config in maintenance only: its README calls the library “feature complete”, promises to keep it running on new JVM versions and to “rarely make any other changes”. The Scala code is a line-by-line port, so a bug found in one is almost always in the other.</p>
+  <h2 id="same-bug-in-both">Same bug in both</h2>
+  <p>The Scala port sconfig exists because Scala.js and Scala Native have no JVM and cannot run the Java library, and because Lightbend keeps lightbend/config in maintenance only: its README calls the library “feature complete”, promises to keep it running on new JVM versions and to “rarely make any other changes”. The Scala code is a line-by-line port, so a bug found in one is almost always in the other.</p>
 
-<p>My process: write a probe (same config, same render options), run it against both. Identical misbehaviour means the bug is upstream, and I open twin PRs. In the other direction, a fix merged upstream has to be ported back (about 16 of my sconfig PRs, 10 of them literally titled “Port …”). Once the loop closed fully: I reported <a href="https://github.com/lightbend/config/issues/829">#829</a>, the maintainer fixed it in <a href="https://github.com/lightbend/config/pull/841">#841</a>, and I ported it as <a href="https://github.com/ekrich/sconfig/pull/590">sconfig#590</a>.</p>
+  <p>My process: write a probe (same config, same render options), run it against both. Identical misbehaviour means the bug is upstream, and I open twin PRs. In the other direction, a fix merged upstream has to be ported back (about 16 of my sconfig PRs, 10 of them literally titled “Port …”). Once the loop closed fully: I reported <a href="https://github.com/lightbend/config/issues/829">#829</a>, the maintainer fixed it in <a href="https://github.com/lightbend/config/pull/841">#841</a>, and I ported it as <a href="https://github.com/ekrich/sconfig/pull/590">sconfig#590</a>.</p>
 
-<p>Twin pairs open now:</p>
+  <p>Twin pairs open now:</p>
 
-<div class="table-responsive">
+  <div class="table-responsive">
 
-  <table class="table">
-    <thead>
-      <tr>
-        <th>sconfig</th>
-        <th>lightbend/config</th>
-        <th>The bug, in one line</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a href="https://github.com/ekrich/sconfig/pull/599">#599</a></td>
-        <td><a href="https://github.com/lightbend/config/pull/869">#869</a></td>
-        <td>partially resolved merges render as text that cannot be re-parsed</td>
-      </tr>
-      <tr>
-        <td><a href="https://github.com/ekrich/sconfig/pull/600">#600</a></td>
-        <td><a href="https://github.com/lightbend/config/pull/870">#870</a></td>
-        <td>merge entries ignore render options (<code>"a" : 1</code> next to <code>sib=0</code>)</td>
-      </tr>
-      <tr>
-        <td><a href="https://github.com/ekrich/sconfig/pull/601">#601</a></td>
-        <td><a href="https://github.com/lightbend/config/pull/871">#871</a> merged</td>
-        <td>a comment above <code>+=</code> is rendered twice</td>
-      </tr>
-      <tr>
-        <td><a href="https://github.com/ekrich/sconfig/pull/634">#634</a></td>
-        <td><a href="https://github.com/lightbend/config/pull/872">#872</a></td>
-        <td>bare <code>Infinity</code>/<code>NaN</code> make the JSON output invalid</td>
-      </tr>
-      <tr>
-        <td><a href="https://github.com/ekrich/sconfig/pull/635">#635</a></td>
-        <td><a href="https://github.com/lightbend/config/pull/873">#873</a></td>
-        <td><code>getLong</code> silently clamps out-of-range values</td>
-      </tr>
-      <tr>
-        <td><a href="https://github.com/ekrich/sconfig/pull/636">#636</a></td>
-        <td><a href="https://github.com/lightbend/config/pull/874">#874</a></td>
-        <td>deep nesting ends in <code>StackOverflowError</code></td>
-      </tr>
-    </tbody>
-  </table>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>sconfig</th>
+          <th>lightbend/config</th>
+          <th>The bug, in one line</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://github.com/ekrich/sconfig/pull/599">#599</a></td>
+          <td><a href="https://github.com/lightbend/config/pull/869">#869</a></td>
+          <td>partially resolved merges render as text that cannot be re-parsed</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/ekrich/sconfig/pull/600">#600</a></td>
+          <td><a href="https://github.com/lightbend/config/pull/870">#870</a></td>
+          <td>merge entries ignore render options (<code>"a" : 1</code> next to <code>sib=0</code>)</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/ekrich/sconfig/pull/601">#601</a></td>
+          <td><a href="https://github.com/lightbend/config/pull/871">#871</a> merged</td>
+          <td>a comment above <code>+=</code> is rendered twice</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/ekrich/sconfig/pull/634">#634</a></td>
+          <td><a href="https://github.com/lightbend/config/pull/872">#872</a></td>
+          <td>bare <code>Infinity</code>/<code>NaN</code> make the JSON output invalid</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/ekrich/sconfig/pull/635">#635</a></td>
+          <td><a href="https://github.com/lightbend/config/pull/873">#873</a></td>
+          <td><code>getLong</code> silently clamps out-of-range values</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/ekrich/sconfig/pull/636">#636</a></td>
+          <td><a href="https://github.com/lightbend/config/pull/874">#874</a></td>
+          <td>deep nesting ends in <code>StackOverflowError</code></td>
+        </tr>
+      </tbody>
+    </table>
 
-</div>
+  </div>
 
-<h2 id="bug-example">Bug example</h2>
-<p><code>ConfigRenderOptions.concise</code> is documented to give valid JSON, but an overflowing double renders as a token no JSON parser accepts (com.typesafe:config 1.4.9):</p>
+  <h2 id="bug-example">Bug example</h2>
+  <p><code>ConfigRenderOptions.concise</code> is documented to give valid JSON, but an overflowing double renders as a token no JSON parser accepts (com.typesafe:config 1.4.9):</p>
 
-<pre><code class="language-plaintext">ConfigFactory.parseString("a = 1e999").root().render(ConfigRenderOptions.concise())
+  <pre><code class="language-plaintext">ConfigFactory.parseString("a = 1e999").root().render(ConfigRenderOptions.concise())
 
 {"a":Infinity}          // before
 {"a":"Infinity"}        // after sconfig#634 / lightbend#872
 </code></pre>
 
-<h2 id="what-gets-merged-upstream">What gets merged upstream</h2>
-<p>Three of my PRs were merged into lightbend/config, all of them ports of sconfig fixes, all bugfixes, each with the full <code>sbt test doc</code> run in the description (593 to 603 tests). #867 and #871 add a test that fails without the fix; #866 only reduces allocations, so the existing tests cover it:</p>
+  <h2 id="what-gets-merged-upstream">What gets merged upstream</h2>
+  <p>Three of my PRs were merged into lightbend/config, all of them ports of sconfig fixes, all bugfixes, each with the full <code>sbt test doc</code> run in the description (593 to 603 tests). #867 and #871 add a test that fails without the fix; #866 only reduces allocations, so the existing tests cover it:</p>
 
-<div class="table-responsive">
+  <div class="table-responsive">
 
-  <table class="table">
-    <thead>
-      <tr>
-        <th>lightbend/config</th>
-        <th>Fix</th>
-        <th>Size</th>
-        <th>Open to merged</th>
-        <th>Ported from</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a href="https://github.com/lightbend/config/pull/867">#867</a></td>
-        <td>list comments get an extra space on every render round trip</td>
-        <td>2 files</td>
-        <td>46 minutes</td>
-        <td><a href="https://github.com/ekrich/sconfig/pull/472">sconfig#472</a></td>
-      </tr>
-      <tr>
-        <td><a href="https://github.com/lightbend/config/pull/871">#871</a></td>
-        <td>a comment above <code>a += 2</code> is rendered twice</td>
-        <td>4 files</td>
-        <td>3 days</td>
-        <td><a href="https://github.com/ekrich/sconfig/pull/601">sconfig#601</a></td>
-      </tr>
-      <tr>
-        <td><a href="https://github.com/lightbend/config/pull/866">#866</a></td>
-        <td><code>getDuration</code> and <code>getMemorySize</code> compile a regex on every read</td>
-        <td>1 file</td>
-        <td>3 days</td>
-        <td><a href="https://github.com/ekrich/sconfig/pull/473">sconfig#473</a></td>
-      </tr>
-    </tbody>
-  </table>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>lightbend/config</th>
+          <th>Fix</th>
+          <th>Size</th>
+          <th>Open to merged</th>
+          <th>Ported from</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://github.com/lightbend/config/pull/867">#867</a></td>
+          <td>list comments get an extra space on every render round trip</td>
+          <td>2 files</td>
+          <td>46 minutes</td>
+          <td><a href="https://github.com/ekrich/sconfig/pull/472">sconfig#472</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/lightbend/config/pull/871">#871</a></td>
+          <td>a comment above <code>a += 2</code> is rendered twice</td>
+          <td>4 files</td>
+          <td>3 days</td>
+          <td><a href="https://github.com/ekrich/sconfig/pull/601">sconfig#601</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/lightbend/config/pull/866">#866</a></td>
+          <td><code>getDuration</code> and <code>getMemorySize</code> compile a regex on every read</td>
+          <td>1 file</td>
+          <td>3 days</td>
+          <td><a href="https://github.com/ekrich/sconfig/pull/473">sconfig#473</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <p>My feature PR <a href="https://github.com/lightbend/config/pull/815">#815</a> (formatting) took five months to get a reply, which called it less intrusive than expected and asked whether I would take it to a full implementation. Three months later: “we at Akka do not have capacity to take this forward”. I closed it myself on 6 October, once <a href="https://github.com/lightbend/config/pull/841">#841</a> had fixed the problem it worked around.</p>
+
+  <h2 id="what-the-reviews-asked-for">What the reviews asked for</h2>
+  <p>From the two reviews that asked for changes (<a href="https://github.com/lightbend/config/pull/871">#871</a>, <a href="https://github.com/lightbend/config/pull/866">#866</a>):</p>
+  <ul>
+    <li>Put the tests into the existing test classes (<code>ConcatenationTest</code>, <code>ConfParserTest</code>, <code>ConfigTest</code>), not into a new single-purpose one.</li>
+    <li>Cover the edge cases the tests missed: a trailing same-line comment (<code>a += 2 # c</code>) and a dotted path (<code>x.a += 2</code>).</li>
+    <li>Follow the code’s conventions: <code>UPPER_SNAKE_CASE</code> for static constants, the helpers the neighbouring tests use.</li>
+    <li>Trim the PR description to the problem and the fix.</li>
+  </ul>
+
+  <p>The formatter that started all this is coming along in <a href="https://github.com/kastoestoramadus/hocon-fmt">hocon-fmt</a> ;)</p>
 
 </div>
 
-<p>My feature PR <a href="https://github.com/lightbend/config/pull/815">#815</a> (formatting) took five months to get a reply, which called it less intrusive than expected and asked whether I would take it to a full implementation. Three months later: “we at Akka do not have capacity to take this forward”. I closed it myself on 6 October, once <a href="https://github.com/lightbend/config/pull/841">#841</a> had fixed the problem it worked around.</p>
+<div id="polski" class="post-language" lang="pl">
 
-<h2 id="what-the-reviews-asked-for">What the reviews asked for</h2>
-<p>From the two reviews that asked for changes (<a href="https://github.com/lightbend/config/pull/871">#871</a>, <a href="https://github.com/lightbend/config/pull/866">#866</a>):</p>
-<ul>
-  <li>Put the tests into the existing test classes (<code>ConcatenationTest</code>, <code>ConfParserTest</code>, <code>ConfigTest</code>), not into a new single-purpose one.</li>
-  <li>Cover the edge cases the tests missed: a trailing same-line comment (<code>a += 2 # c</code>) and a dotted path (<code>x.a += 2</code>).</li>
-  <li>Follow the code’s conventions: <code>UPPER_SNAKE_CASE</code> for static constants, the helpers the neighbouring tests use.</li>
-  <li>Trim the PR description to the problem and the fix.</li>
-</ul>
+  <p><strong>TLDR:</strong> Na dzień 8 października 2026 naprawiłem renderer w <a href="https://github.com/ekrich/sconfig">sconfig</a> (port HOCON na Scalę): 43 PR-y, 23 scalone. Port i javowy oryginał <a href="https://github.com/lightbend/config">lightbend/config</a> mają te same błędy, więc sprawdzam oba i wysyłam poprawkę do obu: 17 PR-ów upstream, 3 scalone. Tam scalają poprawki błędów, nowych funkcji nie. Dużą część pisania zrobiły agenty AI; każde twierdzenie sprawdziłem, uruchamiając kod.</p>
 
-<p>The formatter that started all this is coming along in <a href="https://github.com/kastoestoramadus/hocon-fmt">hocon-fmt</a> ;)</p>
+  <div class="contribution-banner" data-author="kastoestoramadus" style="margin: 1.5em 0; padding: 12px 16px; border: 2px solid #00cdff; border-radius: 4px;">
+  <strong>Open-source PRs by <a href="https://github.com/kastoestoramadus">kastoestoramadus</a>, live from GitHub</strong>
+  <div class="cb-repos" style="display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; overflow: hidden; line-height: 1.6em; max-height: calc(2 * 1.6em);"></div>
+</div>
+  <script>
+(function () {
+  var box = document.querySelector('.contribution-banner[data-author="kastoestoramadus"]');
+  if (!box || !window.fetch) return;
+  var author = box.dataset.author;
+  function repos(state) {
+    var key = 'cb:' + author + ':' + state;
+    try { var c = JSON.parse(sessionStorage.getItem(key)); if (c && Date.now() - c.t < 600000) return Promise.resolve(c.n); } catch (e) {}
+    var q = 'author:' + author + ' -user:' + author + ' is:pr is:' + state, n = {};
+    function page(p) {
+      return fetch('https://api.github.com/search/issues?per_page=100&page=' + p + '&q=' + encodeURIComponent(q))
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (j) {
+          j.items.forEach(function (i) { var r = i.repository_url.split('/repos/')[1]; n[r] = (n[r] || 0) + 1; });
+          return j.items.length === 100 && p < 3 ? page(p + 1) : n;
+        });
+    }
+    return page(1).then(function (n) { try { sessionStorage.setItem(key, JSON.stringify({t: Date.now(), n: n})); } catch (e) {} return n; });
+  }
+  Promise.all([repos('merged'), repos('open')]).then(function (r) {
+    var names = Object.keys(r[0]).concat(Object.keys(r[1]).filter(function (k) { return !(k in r[0]); }));
+    names.sort(function (a, b) { return ((r[0][b] || 0) - (r[0][a] || 0)) || ((r[1][b] || 0) - (r[1][a] || 0)); });
+    var out = box.querySelector('.cb-repos');
+    names.forEach(function (name) {
+      var s = document.createElement('span'), a = document.createElement('a');
+      a.href = 'https://github.com/' + name + '/pulls?q=is%3Apr+author%3A' + author;
+      a.textContent = name;
+      s.appendChild(a);
+      s.appendChild(document.createTextNode(' ' + (r[0][name] || 0) + ' merged, ' + (r[1][name] || 0) + ' open'));
+      s.style.whiteSpace = 'nowrap';
+      out.appendChild(s);
+    });
+  }).catch(function () {});
+})();
+</script>
+
+  <p>Nawiązuje do <a href="/preview/pr-3/dev/2026/01/16/hocon-beats-the-competition.html?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1">HOCON - formatu konfiguracyjnego, którym YAML powinien był być</a>.</p>
+
+  <h2 id="ten-sam-bd-w-obu">Ten sam błąd w obu</h2>
+  <p>Port na Scalę, sconfig, istnieje, bo Scala.js i Scala Native nie mają JVM i nie mogą uruchomić javowej biblioteki, a także dlatego, że Lightbend trzyma lightbend/config tylko w utrzymaniu: jego README nazywa bibliotekę „ukończoną funkcjonalnie”, obiecuje, że będzie dalej działać na nowych wersjach JVM i że „rzadko wprowadzi jakiekolwiek inne zmiany”. Kod Scali to port linia po linii, więc błąd znaleziony w jednym prawie zawsze jest w drugim.</p>
+
+  <p>Mój proces: piszę sondę (ta sama konfiguracja, te same opcje renderowania), uruchamiam ją na obu. Identyczne błędne zachowanie znaczy, że błąd jest upstream, i wtedy otwieram bliźniacze PR-y. W drugą stronę poprawka scalona upstream musi wrócić do portu (około 16 z moich PR-ów sconfig, 10 z nich dosłownie zatytułowanych „Port …”). Raz pętla zamknęła się w całości: zgłosiłem <a href="https://github.com/lightbend/config/issues/829">#829</a>, maintainer naprawił to w <a href="https://github.com/lightbend/config/pull/841">#841</a>, a ja sportowałem to jako <a href="https://github.com/ekrich/sconfig/pull/590">sconfig#590</a>.</p>
+
+  <p>Aktualnie otwarte bliźniacze pary:</p>
+
+  <div class="table-responsive">
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>sconfig</th>
+          <th>lightbend/config</th>
+          <th>Błąd, w jednym zdaniu</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://github.com/ekrich/sconfig/pull/599">#599</a></td>
+          <td><a href="https://github.com/lightbend/config/pull/869">#869</a></td>
+          <td>częściowo rozwiązane scalenia renderują się jako tekst, którego nie da się ponownie sparsować</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/ekrich/sconfig/pull/600">#600</a></td>
+          <td><a href="https://github.com/lightbend/config/pull/870">#870</a></td>
+          <td>wpisy scalenia ignorują opcje renderowania (<code>"a" : 1</code> obok <code>sib=0</code>)</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/ekrich/sconfig/pull/601">#601</a></td>
+          <td><a href="https://github.com/lightbend/config/pull/871">#871</a> scalony</td>
+          <td>komentarz nad <code>+=</code> renderuje się dwa razy</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/ekrich/sconfig/pull/634">#634</a></td>
+          <td><a href="https://github.com/lightbend/config/pull/872">#872</a></td>
+          <td>gołe <code>Infinity</code>/<code>NaN</code> dają niepoprawne wyjście JSON</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/ekrich/sconfig/pull/635">#635</a></td>
+          <td><a href="https://github.com/lightbend/config/pull/873">#873</a></td>
+          <td><code>getLong</code> po cichu przycina wartości poza zakresem</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/ekrich/sconfig/pull/636">#636</a></td>
+          <td><a href="https://github.com/lightbend/config/pull/874">#874</a></td>
+          <td>głębokie zagnieżdżenie kończy się <code>StackOverflowError</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <h2 id="przykad-bdu">Przykład błędu</h2>
+  <p><code>ConfigRenderOptions.concise</code> jest udokumentowane jako dające poprawny JSON, ale przepełniony double renderuje się jako token, którego żaden parser JSON nie przyjmie (com.typesafe:config 1.4.9):</p>
+
+  <pre><code class="language-plaintext">ConfigFactory.parseString("a = 1e999").root().render(ConfigRenderOptions.concise())
+
+{"a":Infinity}          // before
+{"a":"Infinity"}        // after sconfig#634 / lightbend#872
+</code></pre>
+
+  <h2 id="co-jest-scalane-upstream">Co jest scalane upstream</h2>
+  <p>Trzy z moich PR-ów zostały scalone do lightbend/config, wszystkie to porty poprawek z sconfig, wszystkie to poprawki błędów, każda z pełnym przebiegiem <code>sbt test doc</code> w opisie (od 593 do 603 testów). #867 i #871 dodają test, który bez poprawki nie przechodzi; #866 tylko zmniejsza liczbę alokacji, więc pokrywają go istniejące testy:</p>
+
+  <div class="table-responsive">
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>lightbend/config</th>
+          <th>Poprawka</th>
+          <th>Rozmiar</th>
+          <th>Od otwarcia do scalenia</th>
+          <th>Port z</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://github.com/lightbend/config/pull/867">#867</a></td>
+          <td>komentarze list dostają dodatkową spację przy każdym przebiegu renderowania</td>
+          <td>2 pliki</td>
+          <td>46 minut</td>
+          <td><a href="https://github.com/ekrich/sconfig/pull/472">sconfig#472</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/lightbend/config/pull/871">#871</a></td>
+          <td>komentarz nad <code>a += 2</code> renderuje się dwa razy</td>
+          <td>4 pliki</td>
+          <td>3 dni</td>
+          <td><a href="https://github.com/ekrich/sconfig/pull/601">sconfig#601</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/lightbend/config/pull/866">#866</a></td>
+          <td><code>getDuration</code> i <code>getMemorySize</code> kompilują regex przy każdym odczycie</td>
+          <td>1 plik</td>
+          <td>3 dni</td>
+          <td><a href="https://github.com/ekrich/sconfig/pull/473">sconfig#473</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <p>Mój PR z funkcją <a href="https://github.com/lightbend/config/pull/815">#815</a> (formatowanie) czekał pięć miesięcy na odpowiedź, która nazwała go mniej inwazyjnym, niż się spodziewano, i zapytała, czy wezmę go do pełnej implementacji. Trzy miesiące później: „my w Akce nie mamy mocy przerobowych, by pociągnąć to dalej”. Zamknąłem go sam 6 października, gdy <a href="https://github.com/lightbend/config/pull/841">#841</a> naprawił problem, który ten PR obchodził.</p>
+
+  <h2 id="o-co-prosiy-recenzje">O co prosiły recenzje</h2>
+  <p>Z dwóch recenzji, które prosiły o zmiany (<a href="https://github.com/lightbend/config/pull/871">#871</a>, <a href="https://github.com/lightbend/config/pull/866">#866</a>):</p>
+  <ul>
+    <li>Umieść testy w istniejących klasach testowych (<code>ConcatenationTest</code>, <code>ConfParserTest</code>, <code>ConfigTest</code>), a nie do nowej, służącej jednemu celowi.</li>
+    <li>Pokryj przypadki brzegowe, których testy nie łapały: komentarz kończący linię (<code>a += 2 # c</code>) i ścieżkę kropkowaną (<code>x.a += 2</code>).</li>
+    <li>Trzymaj się konwencji kodu: <code>UPPER_SNAKE_CASE</code> dla stałych statycznych, funkcje pomocnicze, których używają sąsiednie testy.</li>
+    <li>Skróć opis PR do problemu i poprawki.</li>
+  </ul>
+
+  <p>Formatter, od którego wszystko się zaczęło, rośnie w <a href="https://github.com/kastoestoramadus/hocon-fmt">hocon-fmt</a> ;)</p>
+
+</div>
 
 
           </div>
@@ -503,7 +678,7 @@ body { padding-bottom: 90px; }
 
           
           <div class="author row">
-            <img class="col-xs-4 col-sm-3 col-md-2" src="/preview/pr-3/img/author.png?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1" alt="Me" />
+            <img class="col-xs-4 col-sm-3 col-md-2" src="/preview/pr-3/img/author.png?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1" alt="Me" />
             <p class="col-xs-8 col-sm-9 col-md-10">
               Waldemar Wosiński - Scala & Big Data engineer, father and motorcyclist ;)
             </p>
@@ -525,7 +700,7 @@ body { padding-bottom: 90px; }
     
     <li><a href="https://github.com/kastoestoramadus" target="_blank"><i class="fa fa-github fa-fw"></i></a></li>
     
-    <li><a href="/preview/pr-3/feed.xml?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1" target="_blank"><i class="fa fa-rss fa-fw"></i></a></li>
+    <li><a href="/preview/pr-3/feed.xml?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1" target="_blank"><i class="fa fa-rss fa-fw"></i></a></li>
     
     
 </ul>
@@ -583,7 +758,7 @@ $(window).scroll(toggleNavCollapse);$(function(){$("a.page-scroll").on("click",f
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/scala.min.js"
           integrity="sha512-QDjsxmhxTkR3eTrb+6avQGa8cm1A7MjYAt8kslf2yXKJpdpNtMcEF6l5SrCoeVzsJbUyR1j1y4ofU+QSLi0QXg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <!-- highlight.js has no HOCON grammar, this one registers `hocon` and `conf` -->
-  <script src="/preview/pr-3/js/highlight-hocon.js?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1"></script>
+  <script src="/preview/pr-3/js/highlight-hocon.js?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1"></script>
   <script>
     hljs.highlightAll();
   </script>
@@ -598,7 +773,7 @@ $(window).scroll(toggleNavCollapse);$(function(){$("a.page-scroll").on("click",f
 
   <!-- Share buttons Start -->
 
-  <script src="/preview/pr-3/js/rrssb.min.js?preview=fc9287b30ad15bd748b7b490d632e26ccd8d7300-45400819323-1"></script>
+  <script src="/preview/pr-3/js/rrssb.min.js?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1"></script>
 
   <!-- Share buttons End -->
 
@@ -621,9 +796,11 @@ function addTohistory() {
 
 
     
+      <script src="/preview/pr-3/js/post-language-switch.js?preview=a7ab57d55a795c0281d52bb51ac706cf9c4f9706-52381402558-1"></script>
+    
 
-  <aside id="preview-status" aria-label="Pull request preview" data-revision="fc9287b30ad15bd748b7b490d632e26ccd8d7300" data-repository="kastoestoramadus/blog-src" data-pr="3">
-  <span>Preview PR #3 · revision fc9287b</span>
+  <aside id="preview-status" aria-label="Pull request preview" data-revision="a7ab57d55a795c0281d52bb51ac706cf9c4f9706" data-repository="kastoestoramadus/blog-src" data-pr="3">
+  <span>Preview PR #3 · revision a7ab57d</span>
   <span id="preview-freshness" role="status">Freshness not checked (JavaScript required).</span>
   <button type="button" id="preview-refresh" hidden>Refresh preview</button>
 </aside>

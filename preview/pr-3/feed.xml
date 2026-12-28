@@ -7,10 +7,10 @@
 		<atom:link href="https://blog.ww86.eu/preview/pr-3/feed.xml" rel="self" type="application/rss+xml" />
 		
 			<item>
-				<title>Masz publiczny adres IPv6 i nie wiesz o tym. Poradnik: sprawdź i zabezpiecz</title>
+				<title>You have a public IPv6 address and don&apos;t know it: how to check and secure it</title>
 				
 				
-					<description>&lt;p&gt;Masz duże szanse, że twój internet od dawna przydziela twoim urządzeniom publiczne adresy IPv6 — także wtedy, gdy za publiczny IPv4 osobno dopłacasz. Ten poradnik przeprowadzi cię przez sprawdzenie tego w kilkanaście minut, przez ustawienia routera, które naprawdę mają znaczenie, i przez pułapki DNS. Nie musisz być ekspertem od sieci: wystarczą komendy z tego tekstu i telefon z internetem mobilnym.&lt;/p&gt;
+					<description>&lt;div id=&quot;english&quot; class=&quot;post-language&quot; lang=&quot;en&quot;&gt;&lt;/div&gt;
 </description>
 				
 				<pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
@@ -36,7 +36,7 @@
 				<title>Who subsidises my AI? 5.73 billion tokens later</title>
 				
 				
-					<description>&lt;p&gt;&lt;strong&gt;TLDR:&lt;/strong&gt; From &lt;strong&gt;5 September to 11 October 2026&lt;/strong&gt;, I logged &lt;strong&gt;5.73 billion tokens&lt;/strong&gt;, mostly cached context; 11 October is partial. Subscriptions give me a huge discount against API prices; cheap Chinese models lower what I will pay for delegated work. Claude remains worth a premium as my trusted orchestrator.&lt;/p&gt;
+					<description>&lt;div id=&quot;english&quot; class=&quot;post-language&quot; lang=&quot;en&quot;&gt;&lt;/div&gt;
 </description>
 				
 				<pubDate>Sun, 11 Oct 2026 00:00:00 +0000</pubDate>
@@ -60,7 +60,7 @@
 				<title>HOCON - my parser and rendering contributions</title>
 				
 				
-					<description>&lt;p&gt;&lt;strong&gt;TLDR:&lt;/strong&gt; As of 8 October 2026 I have fixed the renderer in &lt;a href=&quot;https://github.com/ekrich/sconfig&quot;&gt;sconfig&lt;/a&gt; (Scala port of HOCON): 43 PRs, 23 merged. The port and the Java original &lt;a href=&quot;https://github.com/lightbend/config&quot;&gt;lightbend/config&lt;/a&gt; share their bugs, so I probe both and send the fix to both: 17 PRs upstream, 3 merged. Bugfixes get merged there, features don’t. AI agents did much of the typing; every claim was checked by running code.&lt;/p&gt;
+					<description>&lt;div id=&quot;english&quot; class=&quot;post-language&quot; lang=&quot;en&quot;&gt;&lt;/div&gt;
 </description>
 				
 				<pubDate>Mon, 05 Oct 2026 00:00:00 +0000</pubDate>
@@ -72,7 +72,7 @@
 				<title>Two screens never add up to one</title>
 				
 				
-					<description>&lt;p&gt;&lt;strong&gt;TLDR:&lt;/strong&gt; Two 27-inch monitors have less panel and fewer pixels than one 40-inch monitor, plus a seam nobody can move. I use a 40-inch 16:9 standing upright on an arm. 16:9 is the only ratio that works both lying down and standing up, and on a laptop, where you cannot rotate, the ratio decides how much height you get.&lt;/p&gt;
+					<description>&lt;div id=&quot;english&quot; class=&quot;post-language&quot; lang=&quot;en&quot;&gt;&lt;/div&gt;
 </description>
 				
 				<pubDate>Tue, 18 Aug 2026 00:00:00 +0000</pubDate>
@@ -84,7 +84,7 @@
 				<title>HOCON - the config format YAML should have been</title>
 				
 				
-					<description>&lt;p&gt;Every project I’ve worked on in banking and big data ends up with a config zoo: JSON for APIs, YAML for Kubernetes, properties for Spark, TOML for some Python tool. For application configuration there is one format I always come back to: HOCON (Human-Optimized Config Object Notation). Akka, Pekko, Play and scalafmt use it, and after years with it I think it simply beats the competition. Instead of listing features, let me show them.&lt;/p&gt;
+					<description>&lt;div id=&quot;english&quot; class=&quot;post-language&quot; lang=&quot;en&quot;&gt;&lt;/div&gt;
 </description>
 				
 				<pubDate>Fri, 16 Jan 2026 00:00:00 +0000</pubDate>
@@ -96,7 +96,7 @@
 				<title>Using ZIO 2, Scala 3 and more</title>
 				
 				
-					<description>&lt;p&gt;I wanted to learn the basics of ZIO 2 and Scala 3, so I built a small project with them.&lt;/p&gt;
+					<description>&lt;div id=&quot;english&quot; class=&quot;post-language&quot; lang=&quot;en&quot;&gt;&lt;/div&gt;
 </description>
 				
 				<pubDate>Sat, 31 Dec 2022 00:00:00 +0000</pubDate>
@@ -108,7 +108,7 @@
 				<title>A screen that has no successor</title>
 				
 				
-					<description>&lt;p&gt;This is a side story about how computer displays follow the TV mainstream.&lt;/p&gt;
+					<description>&lt;div id=&quot;english&quot; class=&quot;post-language&quot; lang=&quot;en&quot;&gt;&lt;/div&gt;
 </description>
 				
 				<pubDate>Thu, 10 Feb 2022 00:00:00 +0000</pubDate>
@@ -120,7 +120,7 @@
 				<title>Strict restrictions in big banks don&apos;t serve their purpose</title>
 				
 				
-					<description>&lt;p&gt;This whole post is a complaint about the useless security practices of a bank I’ve worked for. I believe most of them apply to other banks as well.&lt;/p&gt;
+					<description>&lt;div id=&quot;english&quot; class=&quot;post-language&quot; lang=&quot;en&quot;&gt;&lt;/div&gt;
 </description>
 				
 				<pubDate>Sat, 12 Dec 2020 00:00:00 +0000</pubDate>
