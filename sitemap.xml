@@ -164,6 +164,12 @@
     
   
     
+  
+    
+  
+    
+  
+    
       <url>
         <loc>https://blog.ww86.eu/blog/page2/</loc>
         
@@ -189,6 +195,10 @@
        </url>
     
   
+  
+    
+  
+    
   
     
   
@@ -485,9 +495,27 @@
     
   
     
+      <url>
+        <loc>https://blog.ww86.eu/pl/hardware/2026/12/28/public-ipv6-homelab.html</loc>
+        <lastmod>2026-12-28T00:00:00+00:00</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+      </url>
+    
   
     
   
+    
+  
+  
+    <url>
+      <loc>https://blog.ww86.eu/hardware/2026/12/28/public-ipv6-homelab.html</loc>
+      
+        <lastmod>2026-12-28T00:00:00+00:00</lastmod>
+      
+      <changefreq>weekly</changefreq>
+      <priority>1.0</priority>
+    </url>
   
     <url>
       <loc>https://blog.ww86.eu/hardware/2026/11/19/x1-tablet-25w-throttling.html</loc>
